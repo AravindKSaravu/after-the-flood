@@ -1,0 +1,62 @@
+# After the Flood
+
+Rank known roads for verification after a flood using labeled historical imagery. The decision budget is 20 segments. The research comparison is image change versus a frozen post-event encoder versus the same encoder with paired imagery.
+
+## Architecture
+
+- `fetch.py` downloads the public SpaceNet 8 Germany archive and verifies its SHA-256. The extracted dataset is under `data/Germany`.
+- `dataset.py` resolves the official mapping, freezes the geographic split, applies SpaceNet road and label rules, aligns image pairs, audits duplicate geometry and source IDs, and caches 128-pixel crops.
+- `benchmark.py` caches pooled MobileNetV3-Small features, selects model settings on validation data, and writes held-out predictions and metrics. Both deep baselines train a 64-feature logistic head.
+- `export_demo.py` packages saved results and imagery into a standalone browser demo. `run.py` exposes the pipeline stages. Setup and the protocol are in `README.md`.
+
+## Completed milestones
+
+- Verified archive SHA-256 `2401e167864cd94637d4a88068311edf1f06218f74ccc9641291d724c918a737`. Archive size was 1,357,293,885 bytes and extraction was 1,824,674,858 bytes.
+- Rendered and visually checked aligned train examples. Flooded `way/847406279` is from tile `0_18_63`. Unflooded `way/847402035` is from tile `0_15_63`. Both include original image IDs.
+- Froze west/train, central/validation, and east/test. Source annotation counts were inspected for split feasibility before fitting any model. Verified 202 mapped tiles, 20 excluded boundary tiles, zero overlapping pre-grid footprints, and zero eligible source IDs spanning splits.
+- Preprocessed 825 eligible segments into 6,083 paired crops in 164.8 seconds on the local machine. Train has 385 segments (95 flooded), validation 207 (43 flooded), and test 233 (84 flooded). No unexpected flood values were found.
+
+- Verified the exported demo in Edge over localhost. Method switching preserves the 20-road budget, queue selection updates the map and evidence, and label reveal matches the saved metrics. All loaded assets came from the export.
+
+## Experiments
+
+Germany east was the only held-out area. The three methods scored the same 233 eligible segments, of which 84 were labeled flooded.
+
+| Method | Flooded found in 20 | Precision at 20 | Recall at 20 | Average precision |
+| --- | ---: | ---: | ---: | ---: |
+| Image change | 4 | 20% | 4.8% | 0.377 |
+| Post-event model | 15 | 75% | 17.9% | 0.674 |
+| Paired-image model | 10 | 50% | 11.9% | 0.476 |
+
+The paired model found five fewer flooded segments than the post-event model and six more than image change. Validation selected the median-adjusted image-change score and L2 regularization C = 0.1 for both heads. Feature extraction took 178.6 seconds, including the first weight download. Fitting and validation selection took 0.43 seconds. The crop and evidence cache used 439 MB before demo export. Checkpoints and the embedding cache are under work/. Verified that CSV ranks and independent top-20 label counts match the metrics. A rerun with cached embeddings in the isolated environment produced byte-identical predictions.
+
+### Held-out error review
+
+- Paired false positive, way/847406367, tile 0_42_58, paired rank 2. The crop changes from dark and textured to brighter and blurrier. The road itself is hard to distinguish. Illumination or spatial-resolution differences are plausible confounders.
+- Paired miss, way/847406832, tile 0_40_60, paired rank 23. A broad, pale area appears beside the road in the after crop. The annotated line follows its edge. Pooling the crop into one embedding could make an on-road signal hard to distinguish from adjacent change.
+- Paired-only hit, way/847406371, tile 0_39_62, paired rank 1 and post-event rank 94. It illustrates that the paired model added some useful candidates even though its total was lower.
+
+The overlays show the visible evidence. The explanations are hypotheses about the errors. The results describe one held-out area within a single event.
+
+### Paired-model follow-up
+
+- Audited the saved test rankings and paired crops. The shortlists shared five segments. The paired model dropped 11 flooded roads and gained six, and 52 of 84 flooded roads ranked lower. The visual evidence and all rank shifts are linked in `FOLLOWUP.md`.
+- Added `followup.py` and `road_features.py` for read-only holdout diagnosis and development-only training. Candidate heads preserve a post-event branch and regularize road-focused temporal features. The selected candidate masks suspected black fill and approximates a common native resolution in its temporal branch.
+- On the original 207-road validation set, the selected candidate found 13 of 20 (65% precision, 0.528 AP). Original paired found 6 (30%, 0.310 AP) and original post-event found 12 (60%, 0.546 AP). The shortlist gain did not hold within the eastern validation strip. Results are development estimates.
+- Outputs are under `results/followup/` and the fitted development head is under `work/followup/`. The original Germany split, predictions, and metrics retain their original hashes. The follow-up produced no revised test scores.
+
+### Louisiana East external test
+
+- Evaluated the original post-event and selected revised paired checkpoints on the full SpaceNet 8 Louisiana East area with no Louisiana fitting or tuning. Both scored the same 2,704 eligible roads, including 558 labeled flooded. Used one budget of 20 for the region.
+- The revised paired model found 12 of 20 (60% precision, 0.492 AP), versus 11 of 20 (55%, 0.409 AP) for the original post-event model. The lists shared 15 road segments.
+- Verified the full ranked exports and both top-20 CSVs against the metrics. The original Germany split, manifest, predictions, metrics, and checkpoint hashes matched the frozen reference. The external protocol, metrics, and rankings are under `results/louisiana/`. Reproduction commands are in `README.md`.
+
+- Audited the Louisiana shortlist difference from frozen ranks. Nine flooded segments were shared, three were paired-only, and two were post-event-only. Regenerated aligned evidence for all ten unique shortlist picks in `results/louisiana/review/` and verified both evaluations by hash.
+
+## Next steps
+
+- If extending the comparison, predefine the next evaluation area and retain both published region results.
+
+## Session handoff
+
+Update this file when a milestone is reached, an experiment changes the plan, or a long session ends with work in progress. Keep architecture, verification status, next steps, and open decisions current.

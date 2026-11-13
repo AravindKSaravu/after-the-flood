@@ -1,0 +1,8 @@
+/.venv/
+/data/
+/work/
+/results/demo/
+/results/evidence/
+__pycache__/
+*.pyc
+/results/overlays/qa/

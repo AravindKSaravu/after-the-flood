@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Flood · Road Inspection</title>
+<link rel="icon" href="data:,">
+<style>
+:root {color-scheme:dark; --bg:#121919; --panel:#192323; --line:#334341; --text:#e9f0eb; --muted:#aebfba; --accent:#f5dc72; --flood:#f49686;}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Geist",system-ui,sans-serif}
+main {max-width:1460px;margin:auto;padding:clamp(16px,4vw,56px)}
+h1,h2,p {margin:0} h1 {font-size:clamp(29px,4vw,48px);line-height:1.08;letter-spacing:-.045em}
+h2 {font-size:17px}
+header p,footer,.muted {color:var(--muted)}
+header p {margin-top:8px}
+.controls {display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:24px 0 14px}
+select,button {background:#243130;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+button {cursor:pointer}
+select {margin-left:8px}
+input {accent-color:var(--accent)}
+.layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,330px);gap:12px}
+.panel {border:1px solid var(--line);background:var(--panel);border-radius:10px;overflow:hidden}
+.bar {padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.map {display:block;background:#222a28;width:100%;height:clamp(330px,47vw,580px)}
+.road {fill:none;stroke:#c7d7d0;stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none}
+.road.top {stroke:var(--accent);stroke-width:3}
+.road.active {stroke:#fff;stroke-width:5}
+.hit {fill:none;stroke:transparent;stroke-width:14;vector-effect:non-scaling-stroke;cursor:pointer}
+.dot {color:var(--accent)}
+.scroll {max-height:clamp(330px,47vw,580px);overflow:auto;padding:0 12px 12px}
+#queue {list-style:none;margin:0;padding:0}
+#queue button {border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;width:100%;display:grid;grid-template-columns:32px 1fr auto;gap:8px}
+#queue button[aria-current=true] {background:#35433b}
+.detail,.results {margin-top:12px;padding:16px}
+.detail .bar {padding:0 0 12px;flex-wrap:wrap}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:12px}
+figure {margin:0}
+figure img {width:100%;display:block;aspect-ratio:1;background:#253331}
+figcaption {padding-bottom:5px}
+table {border-collapse:collapse;width:100%;margin-top:8px}
+td,th {text-align:left;padding:7px;border-bottom:1px solid var(--line)}
+footer {padding-top:20px;font-size:13px}
+a {color:var(--accent)}
+[hidden] {display:none!important}
+:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:790px) {.layout{grid-template-columns:1fr}.scroll{max-height:285px}}
+</style>
+<script src="data.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <h1>After the Flood</h1>
+  <p>Which 20 roads should we check first? Review possible inundation using historical SpaceNet 8 imagery.</p>
+</header>
+<div class="controls">
+  <label>Ranking method <select id="method"></select></label>
+  <label><input id="reveal" type="checkbox"> Reveal benchmark labels</label>
+</div>
+<div class="layout">
+  <section class="panel" aria-labelledby="area">
+    <div class="bar"><h2 id="area">Germany · eastern holdout</h2><span class="muted"><span class="dot">●</span> Top 20</span></div>
+    <svg class="map" id="map" role="group" aria-label="Post-event imagery with selectable road segments"></svg>
+  </section>
+  <section class="panel" aria-labelledby="queue-title">
+    <div class="bar"><h2 id="queue-title">Inspection queue</h2><span class="muted" id="total"></span></div>
+    <div class="scroll"><ol id="queue"></ol></div>
+  </section>
+</div>
+<section class="panel detail" aria-labelledby="road-title">
+  <div class="bar">
+    <div><h2 id="road-title">Road evidence</h2><p id="road-meta" class="muted" aria-live="polite"></p></div>
+    <label>Evidence crop <select id="crop"></select></label>
+  </div>
+  <div class="pair">
+    <figure><figcaption>Before flood</figcaption><img id="before" alt="Before imagery with selected road outlined"></figure>
+    <figure><figcaption>After flood</figcaption><img id="after" alt="After imagery with selected road outlined"></figure>
+  </div>
+</section>
+<section class="panel results" id="results" hidden>
+  <h2>Held-out results</h2>
+  <table><thead><tr><th scope="col">Method</th><th scope="col">Flooded found</th><th scope="col">Missed</th></tr></thead>
+    <tbody id="method-results"></tbody></table>
+  <label>Missed flood-labeled segments <select id="missed" aria-label="Missed flood-labeled segments"></select></label>
+</section>
+<footer>SpaceNet 8 imagery and annotations © SpaceNet Partners · CC BY-SA 4.0 · Scores rank historical imagery for verification.</footer>
+<noscript>Enable JavaScript to use the local inspection map.</noscript>
+</main>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const data = window.INSPECTION;
+  if (!data) {
+    document.querySelector("header p").textContent = "Run the demo export and open results/demo/index.html.";
+    return;
+  }
+  const get = id => document.getElementById(id);
+  const svg = get("map");
+  const method = get("method");
+  const reveal = get("reveal");
+  const crop = get("crop");
+  const queue = get("queue");
+  const missed = get("missed");
+  const byId = new Map(data.roads.map(road => [road.segment_id, road]));
+  let selected;
+  let cropIndex = 0;
+  const paths = new Map();
+  const ns = "http://www.w3.org/2000/svg";
+  function svgNode(tag, attributes) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  }
+  function option(select, value, label) {
+    select.add(new Option(label, value));
+  }
+  for (const [key, label] of Object.entries(data.methods)) option(method, key, label);
+  method.value = "paired";
+  get("total").textContent = data.budget + " of " + data.roads.length;
+  const west = Math.min(...data.tiles.map(tile => tile.bounds[0]));
+  const south = Math.min(...data.tiles.map(tile => tile.bounds[1]));
+  const east = Math.max(...data.tiles.map(tile => tile.bounds[2]));
+  const north = Math.max(...data.tiles.map(tile => tile.bounds[3]));
+  const longitudeScale = Math.cos((north + south) * Math.PI / 360);
+  const scale = 1000 / Math.max((east - west) * longitudeScale, north - south);
+  const xy = ([x,y]) => [(x - west) * longitudeScale * scale, (north - y) * scale];
+  const [width, height] = xy([east, south]);
+  svg.setAttribute("viewBox", [-5,-5,width+10,height+10].join(" "));
+  for (const tile of data.tiles) {
+    const [left,bottom,right,top] = tile.bounds;
+    const [x,y] = xy([left,top]);
+    const [ex,ey] = xy([right,bottom]);
+    svg.append(svgNode("image", {x,y,width:ex-x,height:ey-y,href:"assets/"+tile.image,preserveAspectRatio:"none"}));
+  }
+  const roadLayer = svgNode("g", {});
+  const hitLayer = svgNode("g", {});
+  svg.append(roadLayer, hitLayer);
+  for (const road of data.roads) {
+    const lines = road.geometry.type === "LineString" ? [road.geometry.coordinates] : road.geometry.coordinates;
+    const d = lines.map(line => "M" + line.map(point => xy(point).join(",")).join("L")).join("");
+    const path = svgNode("path", {d,class:"road"});
+    const hit = svgNode("path", {d,class:"hit","data-segment":road.segment_id});
+    hit.addEventListener("click", () => select(road.segment_id));
+    paths.set(road.segment_id, path);
+    roadLayer.append(path);
+    hitLayer.append(hit);
+  }
+  function select(id) {
+    if (selected !== id) cropIndex = 0;
+    selected = id;
+    render();
+  }
+  function showCrop(road) {
+    const [before,after] = road.crops[cropIndex];
+    get("before").src = "assets/" + before;
+    get("after").src = "assets/" + after;
+  }
+  function render() {
+    const key = method.value;
+    const ranked = [...data.roads].sort((a,b) => a.ranks[key] - b.ranks[key]);
+    if (!selected) selected = ranked[0].segment_id;
+    const road = byId.get(selected);
+    queue.replaceChildren();
+    for (const item of ranked.slice(0,data.budget)) {
+      const li = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.segment = item.segment_id;
+      button.setAttribute("aria-current", String(item.segment_id === selected));
+      for (const text of [item.ranks[key], item.source_road_id + " · " + item.tile_id,
+             reveal.checked ? (item.label ? "Flooded" : "Unflooded") : item.scores[key].toFixed(3)]) {
+        const span = document.createElement("span");
+        span.textContent = text;
+        button.append(span);
+      }
+      button.addEventListener("click", () => {
+        select(item.segment_id);
+        queue.querySelector('[aria-current="true"]').focus({preventScroll:true});
+      });
+      li.append(button);
+      queue.append(li);
+    }
+    for (const item of ranked.slice().reverse()) {
+      const path = paths.get(item.segment_id);
+      path.classList.toggle("top", item.ranks[key] <= data.budget);
+      path.classList.toggle("active", item.segment_id === selected);
+      roadLayer.append(path);
+    }
+    roadLayer.append(paths.get(selected));
+    get("road-title").textContent = road.source_road_id + " · " + road.tile_id;
+    get("road-meta").textContent = "Rank " + road.ranks[key] + " of " + ranked.length +
+      " · Score " + road.scores[key].toFixed(3) + (reveal.checked ?
+        " · SpaceNet label " + (road.label ? "flooded" : "unflooded") : "");
+    crop.replaceChildren();
+    road.crops.forEach((_,index) => option(crop, index, (index+1) + " of " + road.crops.length));
+    crop.value = cropIndex;
+    showCrop(road);
+    get("results").hidden = !reveal.checked;
+    if (reveal.checked) {
+      const table = get("method-results");
+      table.replaceChildren();
+      for (const [id,label] of Object.entries(data.methods)) {
+        const result = data.metrics.methods[id];
+        const row = table.insertRow();
+        for (const value of [label, result.found + " / " + data.budget, data.metrics.flooded - result.found]) {
+          row.insertCell().textContent = value;
+        }
+      }
+      missed.replaceChildren();
+      option(missed, "", "Choose a segment");
+      for (const item of ranked.filter(item => item.label && item.ranks[key] > data.budget)) {
+        option(missed, item.segment_id, "#" + item.ranks[key] + " · " + item.source_road_id);
+      }
+      missed.value = road.label && road.ranks[key] > data.budget ? selected : "";
+    }
+  }
+  method.addEventListener("change", render);
+  reveal.addEventListener("change", render);
+  missed.addEventListener("change", () => { if (missed.value) select(missed.value); });
+  crop.addEventListener("change", () => {
+    cropIndex = Number(crop.value);
+    showCrop(byId.get(selected));
+  });
+  render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+  "evaluation_sha256": {
+    "germany": {
+      "split.json": "8bc058e17b9679d20b00e2bf8da39451c10f66d87e36d134b97a052711fc6107",
+      "predictions.csv": "4e653b577c8aaeb4c0affeb1fc7550ef52a0241136f1fb4955710129a58e4ca7",
+      "predictions.json": "2e56377b6bf7ac53692cef7b8fb87aa32c433bd13273a15c63e8407452aafe8f",
+      "metrics.json": "c9e65356a2e20968035307b14f576a64dd4d5fc7a4a5d4fb666d61a6c985c260"
+    },
+    "louisiana": {
+      "metrics.json": "2b6515299c684b41125256340fde7c0512e33bec0de2b0caedd77608a9396c97",
+      "protocol.json": "e79e22f77c6ef46857b88c2b1b56c8582acc17d6cf799d33ae4728d7ae4b72c4",
+      "predictions.csv": "6c8f163eb01a4a0a87f1e3e7262658ba5486e0df64a4a583fb9d088b8f29ae64",
+      "top20_original_post.csv": "b2b9f60c8ad1065f402b0c0a3f1638e278a3d3e3ba811bd76a1d2897632894ed",
+      "top20_revised_paired.csv": "7b69d5d744e6fb3f33ee3debc671d06a9da5f7590068fad1023109da71521985"
+    }
+  },
+  "shared_segments": 15,
+  "shared_flooded": 9,
+  "cohorts": {
+    "paired_only": [
+      {
+        "segment_id": "54b04b4d7b57e08cbb",
+        "source_road_id": "way/847378616",
+        "tile_id": "1_7_86",
+        "label": "0",
+        "crops": "1",
+        "original_post_score": "1.0929213762283325",
+        "revised_paired_score": "2.8516459465026855",
+        "original_post_rank": "76",
+        "revised_paired_rank": "9"
+      },
+      {
+        "segment_id": "3623de0a0130ba385d",
+        "source_road_id": "way/847378419",
+        "tile_id": "2_20_55",
+        "label": "1",
+        "crops": "2",
+        "original_post_score": "1.6683763265609741",
+        "revised_paired_score": "2.4517011642456055",
+        "original_post_rank": "31",
+        "revised_paired_rank": "12"
+      },
+      {
+        "segment_id": "1f7f11cf2f52b884c7",
+        "source_road_id": "way/847378306",
+        "tile_id": "2_19_62",
+        "label": "1",
+        "crops": "3",
+        "original_post_score": "1.7742201089859009",
+        "revised_paired_score": "2.4329919815063477",
+        "original_post_rank": "29",
+        "revised_paired_rank": "13"
+      },
+      {
+        "segment_id": "0e82a10df0c1ea5993",
+        "source_road_id": "way/847390310",
+        "tile_id": "0_18_14",
+        "label": "0",
+        "crops": "3",
+        "original_post_score": "1.0915321111679077",
+        "revised_paired_score": "2.384082317352295",
+        "original_post_rank": "77",
+        "revised_paired_rank": "16"
+      },
+      {
+        "segment_id": "4712f7d3de7bc21374",
+        "source_road_id": "way/847378115",
+        "tile_id": "0_21_20",
+        "label": "1",
+        "crops": "3",
+        "original_post_score": "1.9778724908828735",
+        "revised_paired_score": "2.341848373413086",
+        "original_post_rank": "23",
+        "revised_paired_rank": "19"
+      }
+    ],
+    "post_only": [
+      {
+        "segment_id": "70d0fb9725d091cb10",
+        "source_road_id": "way/847390317",
+        "tile_id": "0_18_16",
+        "label": "1",
+        "crops": "8",
+        "original_post_score": "2.610217571258545",
+        "revised_paired_score": "2.100778579711914",
+        "original_post_rank": "7",
+        "revised_paired_rank": "26"
+      },
+      {
+        "segment_id": "52aea9c87013dc4599",
+        "source_road_id": "way/847390318",
+        "tile_id": "0_18_16",
+        "label": "0",
+        "crops": "6",
+        "original_post_score": "2.5727767944335938",
+        "revised_paired_score": "1.9061695337295532",
+        "original_post_rank": "8",
+        "revised_paired_rank": "32"
+      },
+      {
+        "segment_id": "819b7eb783f6a7477d",
+        "source_road_id": "way/847378803",
+        "tile_id": "0_17_12",
+        "label": "0",
+        "crops": "1",
+        "original_post_score": "2.339768409729004",
+        "revised_paired_score": "1.8710464239120483",
+        "original_post_rank": "16",
+        "revised_paired_rank": "34"
+      },
+      {
+        "segment_id": "22d76bb40e881d9551",
+        "source_road_id": "way/847378481",
+        "tile_id": "0_18_13",
+        "label": "0",
+        "crops": "4",
+        "original_post_score": "2.2121076583862305",
+        "revised_paired_score": "1.5846823453903198",
+        "original_post_rank": "18",
+        "revised_paired_rank": "48"
+      },
+      {
+        "segment_id": "7cfc331ca3aad76171",
+        "source_road_id": "way/847378377",
+        "tile_id": "2_16_50",
+        "label": "1",
+        "crops": "5",
+        "original_post_score": "2.1683335304260254",
+        "revised_paired_score": "2.3168296813964844",
+        "original_post_rank": "20",
+        "revised_paired_rank": "22"
+      }
+    ]
+  },
+  "illustrated_crop_indices_zero_based": {
+    "54b04b4d7b57e08cbb": [
+      0
+    ],
+    "3623de0a0130ba385d": [
+      1,
+      0
+    ],
+    "1f7f11cf2f52b884c7": [
+      1,
+      2
+    ],
+    "0e82a10df0c1ea5993": [
+      1,
+      0
+    ],
+    "4712f7d3de7bc21374": [
+      1,
+      0
+    ],
+    "70d0fb9725d091cb10": [
+      4,
+      6
+    ],
+    "52aea9c87013dc4599": [
+      3,
+      5
+    ],
+    "819b7eb783f6a7477d": [
+      0
+    ],
+    "22d76bb40e881d9551": [
+      2,
+      3
+    ],
+    "7cfc331ca3aad76171": [
+      2,
+      1
+    ]
+  }
+}

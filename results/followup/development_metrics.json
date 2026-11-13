@@ -1,0 +1,357 @@
+{
+  "selection": "Validation flooded found at 20, then validation average precision",
+  "train": {
+    "eligible": 385,
+    "flooded": 95
+  },
+  "native_resolution_regimes": {
+    "train": {
+      "1.66": 228,
+      "0.75": 157
+    },
+    "validation": {
+      "1.66": 207
+    }
+  },
+  "validation": {
+    "eligible": 207,
+    "flooded": 43
+  },
+  "selected": "paired_matched_resolution",
+  "selected_paired": "paired_matched_resolution",
+  "methods": {
+    "original_post": {
+      "flooded_found": 12,
+      "precision": 0.6,
+      "recall": 0.27906976744186046,
+      "average_precision": 0.5455042611312508,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 13,
+          "precision": 0.65,
+          "recall": 0.4482758620689655,
+          "average_precision": 0.6649049335222356
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 5,
+          "precision": 0.25,
+          "recall": 0.35714285714285715,
+          "average_precision": 0.287194680632316
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "validation_ap": 0.5455042611312508,
+        "trials": [
+          {
+            "C": 0.01,
+            "ap": 0.5312332566488905
+          },
+          {
+            "C": 0.1,
+            "ap": 0.5455042611312508
+          },
+          {
+            "C": 1.0,
+            "ap": 0.42991779224547666
+          },
+          {
+            "C": 10.0,
+            "ap": 0.33348616506450046
+          }
+        ]
+      }
+    },
+    "original_paired": {
+      "flooded_found": 6,
+      "precision": 0.3,
+      "recall": 0.13953488372093023,
+      "average_precision": 0.31000953723230706,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 7,
+          "precision": 0.35,
+          "recall": 0.2413793103448276,
+          "average_precision": 0.3748741954097335
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 5,
+          "precision": 0.25,
+          "recall": 0.35714285714285715,
+          "average_precision": 0.20696720805908125
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "validation_ap": 0.31000953723230706,
+        "trials": [
+          {
+            "C": 0.01,
+            "ap": 0.3088835558394235
+          },
+          {
+            "C": 0.1,
+            "ap": 0.31000953723230706
+          },
+          {
+            "C": 1.0,
+            "ap": 0.2959605638556237
+          },
+          {
+            "C": 10.0,
+            "ap": 0.28944556903404517
+          }
+        ]
+      }
+    },
+    "post_road_focused": {
+      "flooded_found": 12,
+      "precision": 0.6,
+      "recall": 0.27906976744186046,
+      "average_precision": 0.531533311132291,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 13,
+          "precision": 0.65,
+          "recall": 0.4482758620689655,
+          "average_precision": 0.6519127771909812
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 4,
+          "precision": 0.2,
+          "recall": 0.2857142857142857,
+          "average_precision": 0.299158713863922
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "branch_weights": {
+          "after": 1.0,
+          "road_after": 0.5,
+          "road_rgb_after": 0.5
+        },
+        "fitting_roads": 385
+      }
+    },
+    "paired_global_residual": {
+      "flooded_found": 12,
+      "precision": 0.6,
+      "recall": 0.27906976744186046,
+      "average_precision": 0.5489415343399129,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 13,
+          "precision": 0.65,
+          "recall": 0.4482758620689655,
+          "average_precision": 0.6641677792751844
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 5,
+          "precision": 0.25,
+          "recall": 0.35714285714285715,
+          "average_precision": 0.31197798997406156
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "branch_weights": {
+          "after": 1.0,
+          "global_delta": 0.25
+        },
+        "fitting_roads": 385
+      }
+    },
+    "paired_road_residual": {
+      "flooded_found": 13,
+      "precision": 0.65,
+      "recall": 0.3023255813953488,
+      "average_precision": 0.5269869736515194,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 13,
+          "precision": 0.65,
+          "recall": 0.4482758620689655,
+          "average_precision": 0.6637757409498068
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 4,
+          "precision": 0.2,
+          "recall": 0.2857142857142857,
+          "average_precision": 0.2824694600735831
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "branch_weights": {
+          "after": 1.0,
+          "road_after": 0.5,
+          "road_rgb_after": 0.5,
+          "road_delta": 0.25,
+          "road_rgb_change": 0.25
+        },
+        "fitting_roads": 385
+      }
+    },
+    "paired_matched_resolution": {
+      "flooded_found": 13,
+      "precision": 0.65,
+      "recall": 0.3023255813953488,
+      "average_precision": 0.5283692664831007,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 13,
+          "precision": 0.65,
+          "recall": 0.4482758620689655,
+          "average_precision": 0.6652086795548069
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 4,
+          "precision": 0.2,
+          "recall": 0.2857142857142857,
+          "average_precision": 0.2683831655516882
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "branch_weights": {
+          "after": 1.0,
+          "road_after": 0.5,
+          "road_rgb_after": 0.5,
+          "matched_road_delta": 0.25,
+          "matched_road_rgb_change": 0.25
+        },
+        "fitting_roads": 385
+      }
+    },
+    "paired_road_residual_stronger": {
+      "flooded_found": 11,
+      "precision": 0.55,
+      "recall": 0.2558139534883721,
+      "average_precision": 0.48238671516730103,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 14,
+          "precision": 0.7,
+          "recall": 0.4827586206896552,
+          "average_precision": 0.6786275683656782
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 5,
+          "precision": 0.25,
+          "recall": 0.35714285714285715,
+          "average_precision": 0.25547962205351066
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "branch_weights": {
+          "after": 1.0,
+          "road_after": 0.5,
+          "road_rgb_after": 0.5,
+          "road_delta": 0.5,
+          "road_rgb_change": 0.5
+        },
+        "fitting_roads": 385
+      }
+    },
+    "post_same_resolution_regime": {
+      "flooded_found": 13,
+      "precision": 0.65,
+      "recall": 0.3023255813953488,
+      "average_precision": 0.4735207677925465,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 14,
+          "precision": 0.7,
+          "recall": 0.4827586206896552,
+          "average_precision": 0.5533020788740184
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 5,
+          "precision": 0.25,
+          "recall": 0.35714285714285715,
+          "average_precision": 0.3132144219352637
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "branch_weights": {
+          "after": 1.0
+        },
+        "fitting_roads": 228
+      }
+    },
+    "paired_same_resolution_regime": {
+      "flooded_found": 12,
+      "precision": 0.6,
+      "recall": 0.27906976744186046,
+      "average_precision": 0.4610882868501419,
+      "geographic_breakdown": {
+        "central-west": {
+          "eligible": 141,
+          "flooded": 29,
+          "flooded_found": 11,
+          "precision": 0.55,
+          "recall": 0.3793103448275862,
+          "average_precision": 0.5638688893596694
+        },
+        "central-east": {
+          "eligible": 66,
+          "flooded": 14,
+          "flooded_found": 5,
+          "precision": 0.25,
+          "recall": 0.35714285714285715,
+          "average_precision": 0.26506279478099787
+        }
+      },
+      "settings": {
+        "C": 0.1,
+        "branch_weights": {
+          "after": 1.0,
+          "road_after": 0.5,
+          "road_rgb_after": 0.5,
+          "matched_road_delta": 0.25,
+          "matched_road_rgb_change": 0.25
+        },
+        "fitting_roads": 228
+      }
+    }
+  },
+  "roads_with_no_matched_temporal_coverage": 2,
+  "road_feature_extraction_seconds": {
+    "original_grid": 58.99363390007056,
+    "matched_resolution": 74.37909310008399
+  }
+}

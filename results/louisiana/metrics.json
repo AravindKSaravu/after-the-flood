@@ -1,0 +1,72 @@
+{
+  "dataset": "Louisiana-East_Training_Public",
+  "archive_sha256": "fa44512d4aec2518581967c03c9103e6d3d793d90821105330465343cea18273",
+  "budget": 20,
+  "paired_candidate": "paired_matched_resolution",
+  "germany_reference_sha256": {
+    "split.json": "8bc058e17b9679d20b00e2bf8da39451c10f66d87e36d134b97a052711fc6107",
+    "predictions.csv": "4e653b577c8aaeb4c0affeb1fc7550ef52a0241136f1fb4955710129a58e4ca7",
+    "predictions.json": "2e56377b6bf7ac53692cef7b8fb87aa32c433bd13273a15c63e8407452aafe8f",
+    "metrics.json": "c9e65356a2e20968035307b14f576a64dd4d5fc7a4a5d4fb666d61a6c985c260"
+  },
+  "checkpoint_sha256": {
+    "post.joblib": "a6aea4775855e6c4413e312973405c3f43ddfe49f724d3669e1dabcecb3b9b52",
+    "development_heads.joblib": "baa9c56aa18dad28d6af13fa2f6ee88a980a1b2639ae0a99c818632347a0cc77"
+  },
+  "metric_epsg": 32616,
+  "ranking_scope": "One top-20 ranking for the entire Louisiana East area",
+  "tie_break": "Ascending segment ID",
+  "mapped_tiles": 599,
+  "eligible": 2704,
+  "flooded": 558,
+  "top20_overlap": 15,
+  "methods": {
+    "original_post": {
+      "flooded_found": 11,
+      "precision_at_20": 0.55,
+      "recall_at_20": 0.01971326164874552,
+      "average_precision": 0.40890488642668515
+    },
+    "revised_paired": {
+      "flooded_found": 12,
+      "precision_at_20": 0.6,
+      "recall_at_20": 0.021505376344086023,
+      "average_precision": 0.49162456608288485
+    }
+  },
+  "revised_paired_minus_original_post": 1,
+  "preprocessing_counts": [
+    {
+      "status": "duplicate_segment",
+      "label": 0,
+      "count": 2
+    },
+    {
+      "status": "eligible",
+      "label": 0,
+      "count": 2146
+    },
+    {
+      "status": "eligible",
+      "label": 1,
+      "count": 558
+    },
+    {
+      "status": "invalid_or_short_line",
+      "label": 0,
+      "count": 4
+    },
+    {
+      "status": "invalid_or_short_line",
+      "label": 1,
+      "count": 2
+    },
+    {
+      "status": "no_valid_paired_crop",
+      "label": 0,
+      "count": 1
+    }
+  ],
+  "roads_without_usable_matched_temporal_crops": 1,
+  "seconds": 2121.5445063998923
+}

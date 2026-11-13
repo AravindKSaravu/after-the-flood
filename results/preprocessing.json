@@ -1,0 +1,121 @@
+{
+  "seconds": 164.78622750006616,
+  "counts": [
+    {
+      "split": "excluded",
+      "status": "boundary_tile",
+      "label": 0,
+      "count": 81
+    },
+    {
+      "split": "excluded",
+      "status": "boundary_tile",
+      "label": 1,
+      "count": 26
+    },
+    {
+      "split": "excluded",
+      "status": "source_road_crosses_split",
+      "label": 0,
+      "count": 9
+    },
+    {
+      "split": "excluded",
+      "status": "source_road_crosses_split",
+      "label": 1,
+      "count": 2
+    },
+    {
+      "split": "test",
+      "status": "eligible",
+      "label": 0,
+      "count": 149
+    },
+    {
+      "split": "test",
+      "status": "eligible",
+      "label": 1,
+      "count": 84
+    },
+    {
+      "split": "test",
+      "status": "invalid_or_short_line",
+      "label": 1,
+      "count": 1
+    },
+    {
+      "split": "test",
+      "status": "source_road_crosses_split",
+      "label": 0,
+      "count": 2
+    },
+    {
+      "split": "train",
+      "status": "eligible",
+      "label": 0,
+      "count": 290
+    },
+    {
+      "split": "train",
+      "status": "eligible",
+      "label": 1,
+      "count": 95
+    },
+    {
+      "split": "train",
+      "status": "invalid_or_short_line",
+      "label": 0,
+      "count": 1
+    },
+    {
+      "split": "train",
+      "status": "invalid_or_short_line",
+      "label": 1,
+      "count": 1
+    },
+    {
+      "split": "train",
+      "status": "source_road_crosses_split",
+      "label": 0,
+      "count": 7
+    },
+    {
+      "split": "train",
+      "status": "source_road_crosses_split",
+      "label": 1,
+      "count": 3
+    },
+    {
+      "split": "validation",
+      "status": "eligible",
+      "label": 0,
+      "count": 164
+    },
+    {
+      "split": "validation",
+      "status": "eligible",
+      "label": 1,
+      "count": 43
+    },
+    {
+      "split": "validation",
+      "status": "invalid_or_short_line",
+      "label": 0,
+      "count": 1
+    },
+    {
+      "split": "validation",
+      "status": "source_road_crosses_split",
+      "label": 0,
+      "count": 6
+    },
+    {
+      "split": "validation",
+      "status": "source_road_crosses_split",
+      "label": 1,
+      "count": 1
+    }
+  ],
+  "crops": 6083,
+  "unexpected_flood_values": []
+}

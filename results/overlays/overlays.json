@@ -1,0 +1,332 @@
+[
+  {
+    "segment_id": "022de3b103cd3414c3",
+    "tile_id": "0_15_63",
+    "feature_index": 0,
+    "source_road_id": "way/847402035",
+    "alternate_source_road_id": null,
+    "source_pre_image_id": "10500500C4DD7000",
+    "group": "germany-west",
+    "split": "train",
+    "label": 0,
+    "raw_flooded": null,
+    "unexpected_flood_value": false,
+    "pre": "PRE-event/10500500C4DD7000_0_15_63.tif",
+    "post": "POST-event/10500500E6DD3C00_0_15_63.tif",
+    "annotation": "annotations/0_15_63.geojson",
+    "status": "eligible",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          6.9157822,
+          50.5092459
+        ],
+        [
+          6.9159405,
+          50.5093124
+        ],
+        [
+          6.9160947,
+          50.509425
+        ],
+        [
+          6.916135,
+          50.5095001
+        ],
+        [
+          6.9160545,
+          50.50986
+        ],
+        [
+          6.9158936,
+          50.5100254
+        ],
+        [
+          6.9157568,
+          50.5100954
+        ],
+        [
+          6.915502,
+          50.5102003
+        ],
+        [
+          6.9152646,
+          50.5102907
+        ],
+        [
+          6.9149521,
+          50.5104075
+        ]
+      ]
+    },
+    "crops": [
+      {
+        "images": [
+          "022de3b103cd3414c3_000_before.png",
+          "022de3b103cd3414c3_000_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_000_before.png",
+          "022de3b103cd3414c3_000_after.png"
+        ],
+        "window": [
+          534,
+          272,
+          128,
+          128
+        ],
+        "raw": 0.19869281351566315,
+        "adjusted": 0.18300653994083405,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "022de3b103cd3414c3_001_before.png",
+          "022de3b103cd3414c3_001_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_001_before.png",
+          "022de3b103cd3414c3_001_after.png"
+        ],
+        "window": [
+          607,
+          300,
+          128,
+          128
+        ],
+        "raw": 0.18300653994083405,
+        "adjusted": 0.21176470816135406,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "022de3b103cd3414c3_002_before.png",
+          "022de3b103cd3414c3_002_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_002_before.png",
+          "022de3b103cd3414c3_002_after.png"
+        ],
+        "window": [
+          679,
+          328,
+          128,
+          128
+        ],
+        "raw": 0.23006536066532135,
+        "adjusted": 0.23006536066532135,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "022de3b103cd3414c3_003_before.png",
+          "022de3b103cd3414c3_003_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_003_before.png",
+          "022de3b103cd3414c3_003_after.png"
+        ],
+        "window": [
+          747,
+          360,
+          128,
+          128
+        ],
+        "raw": 0.239215686917305,
+        "adjusted": 0.26274511218070984,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "022de3b103cd3414c3_004_before.png",
+          "022de3b103cd3414c3_004_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_004_before.png",
+          "022de3b103cd3414c3_004_after.png"
+        ],
+        "window": [
+          754,
+          554,
+          128,
+          128
+        ],
+        "raw": 0.2679738700389862,
+        "adjusted": 0.24575163424015045,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "022de3b103cd3414c3_005_before.png",
+          "022de3b103cd3414c3_005_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_005_before.png",
+          "022de3b103cd3414c3_005_after.png"
+        ],
+        "window": [
+          792,
+          406,
+          128,
+          128
+        ],
+        "raw": 0.20915032923221588,
+        "adjusted": 0.19346405565738678,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "022de3b103cd3414c3_006_before.png",
+          "022de3b103cd3414c3_006_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_006_before.png",
+          "022de3b103cd3414c3_006_after.png"
+        ],
+        "window": [
+          804,
+          460,
+          128,
+          128
+        ],
+        "raw": 0.1908496767282486,
+        "adjusted": 0.18169935047626495,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "022de3b103cd3414c3_007_before.png",
+          "022de3b103cd3414c3_007_after.png"
+        ],
+        "evidence": [
+          "022de3b103cd3414c3_007_before.png",
+          "022de3b103cd3414c3_007_after.png"
+        ],
+        "window": [
+          807,
+          513,
+          128,
+          128
+        ],
+        "raw": 0.21830065548419952,
+        "adjusted": 0.23307164013385773,
+        "valid_fraction": 1.0
+      }
+    ],
+    "qa": true
+  },
+  {
+    "segment_id": "05789d948facba6f58",
+    "tile_id": "0_18_63",
+    "feature_index": 0,
+    "source_road_id": "way/847406279",
+    "alternate_source_road_id": null,
+    "source_pre_image_id": "10500500C4DD7000",
+    "group": "germany-west",
+    "split": "train",
+    "label": 1,
+    "raw_flooded": "yes",
+    "unexpected_flood_value": false,
+    "pre": "PRE-event/10500500C4DD7000_0_18_63.tif",
+    "post": "POST-event/10500500E6DD3C00_0_18_63.tif",
+    "annotation": "annotations/0_18_63.geojson",
+    "status": "eligible",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          6.931158,
+          50.5096758
+        ],
+        [
+          6.9317588,
+          50.5096553
+        ],
+        [
+          6.932315714758985,
+          50.509621069022295
+        ]
+      ]
+    },
+    "crops": [
+      {
+        "images": [
+          "05789d948facba6f58_000_before.png",
+          "05789d948facba6f58_000_after.png"
+        ],
+        "evidence": [
+          "05789d948facba6f58_000_before.png",
+          "05789d948facba6f58_000_after.png"
+        ],
+        "window": [
+          965,
+          456,
+          128,
+          128
+        ],
+        "raw": 0.3032679855823517,
+        "adjusted": 0.2209150344133377,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "05789d948facba6f58_001_before.png",
+          "05789d948facba6f58_001_after.png"
+        ],
+        "evidence": [
+          "05789d948facba6f58_001_before.png",
+          "05789d948facba6f58_001_after.png"
+        ],
+        "window": [
+          1043,
+          458,
+          128,
+          128
+        ],
+        "raw": 0.29542484879493713,
+        "adjusted": 0.24052287638187408,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "05789d948facba6f58_002_before.png",
+          "05789d948facba6f58_002_after.png"
+        ],
+        "evidence": [
+          "05789d948facba6f58_002_before.png",
+          "05789d948facba6f58_002_after.png"
+        ],
+        "window": [
+          1120,
+          462,
+          128,
+          128
+        ],
+        "raw": 0.27973857522010803,
+        "adjusted": 0.1993464231491089,
+        "valid_fraction": 1.0
+      },
+      {
+        "images": [
+          "05789d948facba6f58_003_before.png",
+          "05789d948facba6f58_003_after.png"
+        ],
+        "evidence": [
+          "05789d948facba6f58_003_before.png",
+          "05789d948facba6f58_003_after.png"
+        ],
+        "window": [
+          1172,
+          466,
+          128,
+          128
+        ],
+        "raw": 0.2733331620693207,
+        "adjusted": 0.20274491608142853,
+        "valid_fraction": 1.0
+      }
+    ],
+    "qa": true
+  }
+]

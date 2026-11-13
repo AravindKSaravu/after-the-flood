@@ -1,0 +1,70 @@
+# After the Flood
+
+Rank known road segments for verification using before-and-after SpaceNet 8 imagery. The experiment compares how many SpaceNet-labeled flooded segments three methods find in the first 20 checks in the same held-out area. The inspection map uses historical imagery and shows possible inundation for verification.
+
+[Start with the project overview and results](OVERVIEW.md).
+
+## Run on Windows
+
+From this folder with Python 3.13:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python fetch.py
+.\.venv\Scripts\python run.py all --threads 4
+```
+
+The first download is 1,357,293,885 bytes. Extraction requires about 1.83 GB. Allow additional room for the environment, crop cache, and generated evidence. The encoder weights download on the first evaluation. Set `--data`, `--work`, and `--output` to put the extracted dataset, cache, or results on another drive. `fetch.py` also accepts `--archive`.
+
+Run stages individually with `run.py overlays`, `run.py prepare`, `run.py evaluate`, or `run.py demo`. `prepare` writes the split before any crops. `evaluate` reuses embeddings tied to the manifest and encoder. Use a fresh work directory for an independent run or after changing preprocessing. The generated demo opens directly from `results/demo/index.html`. Keep that folder together when copying it. It runs with JavaScript enabled and requires no network or Python process.
+
+## Dataset and split
+
+- Inputs are the public `Germany_Training_Public` archive and its image-to-label mapping. Prefer the first official post-event slot and use the second only when the first is blank. Read RGB channels and warp the chosen post-event raster to the exact pre-event transform, dimensions, and CRS with bilinear resampling.
+- Follow official road selection and labeling where applicable. A road record has a highway attribute and non-null lanes. `"yes"`, numeric 1, and true map to flooded. Other values, including null, map to unflooded. The manifest flags values outside the expected set and records other exclusions. The eligible geometry is a LineString or MultiLineString with a source ID.
+- Fixed longitude bands define west/train, central/validation, and east/test. The two cuts are at 46% and 74% of the mapped longitude extent. Drop tiles that straddle a cut. Check pre-grid footprint overlaps and exclude all otherwise eligible pieces of a source road if it appears in more than one retained split. Remove nearly coincident copies by a symmetric metric-geometry overlap test and exclude conflicting duplicate labels. Adjacent, geometrically distinct annotated pieces can remain separate segments of a single source way in the same split.
+- Sample a 128 × 128 native pre-grid window at the midpoint of each at-most-25 m interval along the road. Shift windows inward at tile edges. Require 85% shared valid pixels and at least 25 valid corridor pixels. Fill jointly invalid pixels with gray in both images. Segments without valid crops are excluded from all methods.
+
+## Comparison
+
+Image change computes mean absolute RGB change per pixel in the 4 m road corridor, then takes the 90th percentile per crop and the mean across crops. Select raw change or change with a local median RGB offset removed by validation average precision.
+
+Both neural methods use a frozen ImageNet MobileNetV3-Small encoder at 128 × 128 with ImageNet RGB normalization. Mean-pool crop embeddings per road and date. The post-event model uses the after embedding. The paired model concatenates before, after, and signed after-minus-before. Both use 64 PCA components, feature standardization, and an equally sized L2 logistic head. Fit PCA and scaling on train only and select the regularization parameter by validation average precision.
+
+Rank raw scores in descending order, breaking ties by segment ID. Report flooded found, precision, and recall at 20 per held-out area and average precision for the full held-out candidate set. Raw classifier margins and change scores are method-specific ranking values.
+
+## Outputs
+
+| Output | Contents |
+| --- | --- |
+| `results/overlays/` | One flooded and one unflooded development example with original road, tile, and image IDs |
+| `results/split.json` | Geographic cuts, tile assignment, and overlapping footprint pairs |
+| `results/manifest.jsonl` | Source IDs, files, geometry, label, split, crop windows, and status per road record |
+| `results/preprocessing.json` | Counts, exclusions, and preprocessing runtime |
+| `results/metrics.json` | Held-out metrics, validation choices, and measured runtimes |
+| `results/predictions.csv` | Shared held-out candidates with scores and ranks from all three methods |
+| `results/evidence/` | Paired overlays for representative held-out cases |
+| `results/demo/index.html` | Offline inspection map, shortlist, evidence, and optional benchmark labels |
+| `work/` | Aligned crops, compact embedding cache, and fitted model heads |
+
+
+## Paired-model follow-up
+
+[Read the error audit and development comparison](FOLLOWUP.md). After the original pipeline completes, run `python followup.py all --threads 4` using the project environment. The follow-up reads the frozen predictions for diagnosis, trains and selects variants using the existing training and validation areas, and writes separate outputs under `results/followup/`.
+
+
+## Louisiana East external evaluation
+
+Run the Germany pipeline and paired-model follow-up first to produce the two checkpoints. Then download the official Louisiana East archive and run the inference-only evaluation:
+
+```powershell
+.\.venv\Scripts\python -m pip install indexed_gzip==1.10.3
+curl.exe -fL --retry 3 -C - -o data/Louisiana-East_Training_Public.tar.gz https://spacenet-dataset.s3.amazonaws.com/spacenet/SN8_floods/tarballs/Louisiana-East_Training_Public.tar.gz
+.\.venv\Scripts\python louisiana_test.py --threads 4
+```
+
+Keep at least 450 MiB of free scratch space beyond the 3.34 GB archive. Indexed reads stage only one batch of TIFFs and crops at a time under `work/louisiana/`. Both models score the same unique eligible segments. Louisiana East is treated as one inspection area, with one top-20 list per model. The run saves a protocol, full predictions, both shortlists, and metrics in `results/louisiana/`. It records the archive, checkpoint, and original Germany result hashes.
+
+SpaceNet imagery and annotations are licensed CC BY-SA 4.0. [SpaceNet 8 data and license](https://www.spacenet.ai/sn8-challenge/) · [Official label preparation](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/data_prep/geojson_prep.py) · [Official image alignment](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/datasets/datasets.py)

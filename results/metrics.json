@@ -1,0 +1,93 @@
+{
+  "budget": 20,
+  "areas": {
+    "germany-east": {
+      "eligible": 233,
+      "flooded": 84,
+      "methods": {
+        "change": {
+          "found": 4,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.047619047619047616,
+          "average_precision": 0.3769143185371305
+        },
+        "post": {
+          "found": 15,
+          "precision_at_20": 0.75,
+          "recall_at_20": 0.17857142857142858,
+          "average_precision": 0.6741624425319432
+        },
+        "paired": {
+          "found": 10,
+          "precision_at_20": 0.5,
+          "recall_at_20": 0.11904761904761904,
+          "average_precision": 0.47636258950362415
+        }
+      }
+    }
+  },
+  "overall_average_precision": {
+    "change": 0.3769143185371305,
+    "post": 0.6741624425319432,
+    "paired": 0.47636258950362415
+  },
+  "selection": {
+    "change": {
+      "selected": "adjusted",
+      "validation_ap": {
+        "raw": 0.1445130173323579,
+        "adjusted": 0.1844731413452584
+      }
+    },
+    "post": {
+      "C": 0.1,
+      "validation_ap": 0.5455042611312508,
+      "trials": [
+        {
+          "C": 0.01,
+          "ap": 0.5312332566488905
+        },
+        {
+          "C": 0.1,
+          "ap": 0.5455042611312508
+        },
+        {
+          "C": 1.0,
+          "ap": 0.42991779224547666
+        },
+        {
+          "C": 10.0,
+          "ap": 0.33348616506450046
+        }
+      ]
+    },
+    "paired": {
+      "C": 0.1,
+      "validation_ap": 0.31000953723230706,
+      "trials": [
+        {
+          "C": 0.01,
+          "ap": 0.3088835558394235
+        },
+        {
+          "C": 0.1,
+          "ap": 0.31000953723230706
+        },
+        {
+          "C": 1.0,
+          "ap": 0.2959605638556237
+        },
+        {
+          "C": 10.0,
+          "ap": 0.28944556903404517
+        }
+      ]
+    }
+  },
+  "encoder": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+  "seed": 2026,
+  "timings_seconds": {
+    "feature_extraction": 178.60974749992602,
+    "model_fitting": 0.42922389996238053
+  }
+}
