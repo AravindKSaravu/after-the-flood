@@ -1,0 +1,866 @@
+{
+  "scope": "Germany validation only; selected checkpoints; one seed",
+  "methods": {
+    "original_post": {
+      "eligible": 207,
+      "flooded": 43,
+      "found": 12,
+      "precision_at_20": 0.6,
+      "recall_at_20": 0.27906976744186046,
+      "average_precision": 0.5455042611312508,
+      "top20": [
+        "fc799816ffef6cd7d7",
+        "f7e886f5204e5c18f6",
+        "27f8ace93aaea5d2c5",
+        "b8621e0e769e755916",
+        "af992b52268a157c48",
+        "dd8ec16c49523eee0e",
+        "615fae41a57bc6fec0",
+        "be9355d48a0ffe1256",
+        "05c4ef10c75eb11552",
+        "4399a12dfc4781b59c",
+        "917dd586834b00d743",
+        "dbcfb3ba78b142cb39",
+        "10a7f27c4353edb5a3",
+        "c73091f7bd9ee43f2a",
+        "7de89a3695d247c8bd",
+        "31fe1c084e3c07cc40",
+        "0df7acbee6374de876",
+        "d516ce14b5e38b709c",
+        "5b4fe449a7e5efa1e5",
+        "f8c048d0eb4725d0fa"
+      ]
+    },
+    "original_paired": {
+      "eligible": 207,
+      "flooded": 43,
+      "found": 6,
+      "precision_at_20": 0.3,
+      "recall_at_20": 0.13953488372093023,
+      "average_precision": 0.31000953723230706,
+      "top20": [
+        "75f5a12dc9f7b0a164",
+        "64734c30e43fe70253",
+        "7aa53da93c237f8076",
+        "2d6b389c5711d4a7cc",
+        "05c4ef10c75eb11552",
+        "d516ce14b5e38b709c",
+        "be9355d48a0ffe1256",
+        "917dd586834b00d743",
+        "10a7f27c4353edb5a3",
+        "674dd2885b46d7f3f1",
+        "182439f93b4b894203",
+        "dd8ec16c49523eee0e",
+        "5b4fe449a7e5efa1e5",
+        "d959cbadeb15f581ee",
+        "b11b065f868b5d2e81",
+        "c5bed4556db891a51d",
+        "27f0de985c9f1bbe2e",
+        "87e90e423d6819aa58",
+        "af992b52268a157c48",
+        "d960bdb072a7e7895a"
+      ]
+    },
+    "paired_matched_resolution": {
+      "eligible": 207,
+      "flooded": 43,
+      "found": 13,
+      "precision_at_20": 0.65,
+      "recall_at_20": 0.3023255813953488,
+      "average_precision": 0.5283692664831007,
+      "top20": [
+        "f7e886f5204e5c18f6",
+        "fc799816ffef6cd7d7",
+        "dd8ec16c49523eee0e",
+        "be9355d48a0ffe1256",
+        "b8621e0e769e755916",
+        "27f8ace93aaea5d2c5",
+        "af992b52268a157c48",
+        "05c4ef10c75eb11552",
+        "3bce530cb4027311d4",
+        "10a7f27c4353edb5a3",
+        "d516ce14b5e38b709c",
+        "dbcfb3ba78b142cb39",
+        "917dd586834b00d743",
+        "830129cfb2e4570232",
+        "182439f93b4b894203",
+        "615fae41a57bc6fec0",
+        "5dc6af12dcafb7d4b4",
+        "7de89a3695d247c8bd",
+        "f8c048d0eb4725d0fa",
+        "4399a12dfc4781b59c"
+      ]
+    },
+    "gpu_post": {
+      "eligible": 207,
+      "flooded": 43,
+      "found": 14,
+      "precision_at_20": 0.7,
+      "recall_at_20": 0.32558139534883723,
+      "average_precision": 0.6006107670699913,
+      "top20": [
+        "615fae41a57bc6fec0",
+        "fc799816ffef6cd7d7",
+        "3bce530cb4027311d4",
+        "27f8ace93aaea5d2c5",
+        "5dc6af12dcafb7d4b4",
+        "0b0b958d2ae283abad",
+        "b8621e0e769e755916",
+        "f7e886f5204e5c18f6",
+        "75f5a12dc9f7b0a164",
+        "05c4ef10c75eb11552",
+        "af992b52268a157c48",
+        "4399a12dfc4781b59c",
+        "dd8ec16c49523eee0e",
+        "be9355d48a0ffe1256",
+        "dbcfb3ba78b142cb39",
+        "c5bed4556db891a51d",
+        "0df7acbee6374de876",
+        "d516ce14b5e38b709c",
+        "8ff9ef826defc0889f",
+        "10a7f27c4353edb5a3"
+      ]
+    },
+    "gpu_paired": {
+      "eligible": 207,
+      "flooded": 43,
+      "found": 11,
+      "precision_at_20": 0.55,
+      "recall_at_20": 0.2558139534883721,
+      "average_precision": 0.41993123160289636,
+      "top20": [
+        "75f5a12dc9f7b0a164",
+        "735c1abd3f30c3998d",
+        "f8c048d0eb4725d0fa",
+        "64734c30e43fe70253",
+        "fc799816ffef6cd7d7",
+        "7aa53da93c237f8076",
+        "8d3fb836889f55f526",
+        "dd8ec16c49523eee0e",
+        "af992b52268a157c48",
+        "182439f93b4b894203",
+        "674dd2885b46d7f3f1",
+        "895fe962712f84cd99",
+        "8ff9ef826defc0889f",
+        "05c4ef10c75eb11552",
+        "be9355d48a0ffe1256",
+        "5b4fe449a7e5efa1e5",
+        "830129cfb2e4570232",
+        "27f8ace93aaea5d2c5",
+        "351c7c0d271163d6f6",
+        "d516ce14b5e38b709c"
+      ]
+    }
+  },
+  "gpu_runs": {
+    "post": {
+      "best_epoch": 5,
+      "epochs_run": 9,
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.5837925554870012,
+          "found": 8,
+          "precision_at_20": 0.4,
+          "average_precision": 0.29075605659824755
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.5218641990190976,
+          "found": 11,
+          "precision_at_20": 0.55,
+          "average_precision": 0.5223906319973567
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.47957194687484145,
+          "found": 14,
+          "precision_at_20": 0.7,
+          "average_precision": 0.552177747072605
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.4578391409539557,
+          "found": 14,
+          "precision_at_20": 0.7,
+          "average_precision": 0.5781479609645171
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.4376249226656827,
+          "found": 14,
+          "precision_at_20": 0.7,
+          "average_precision": 0.6006107670699913
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.41652351850039,
+          "found": 14,
+          "precision_at_20": 0.7,
+          "average_precision": 0.5603935387968602
+        },
+        {
+          "epoch": 7,
+          "training_loss": 0.4131279490210793,
+          "found": 14,
+          "precision_at_20": 0.7,
+          "average_precision": 0.5778236968766913
+        },
+        {
+          "epoch": 8,
+          "training_loss": 0.3852941252968528,
+          "found": 14,
+          "precision_at_20": 0.7,
+          "average_precision": 0.599094429345641
+        },
+        {
+          "epoch": 9,
+          "training_loss": 0.377798960425637,
+          "found": 14,
+          "precision_at_20": 0.7,
+          "average_precision": 0.5294447554642469
+        }
+      ],
+      "config": {
+        "work": "work",
+        "output": "work/finetune/1356620-post",
+        "method": "post",
+        "epochs": 15,
+        "patience": 4,
+        "batch_size": 32,
+        "workers": 2,
+        "seed": 2026,
+        "device": "cuda",
+        "manifest_sha256": "0d7e0e433a64c8093c97177903abb6b8993825750e390e4c06f0342a74ddb944",
+        "train_roads": 385,
+        "validation_roads": 207,
+        "selection": "validation hits at 20, then AP",
+        "torch": "2.13.0+cu126",
+        "gpu": "NVIDIA RTX A4500"
+      },
+      "checkpoint_verification": {
+        "found": 14,
+        "average_precision": 0.6007890160898003,
+        "max_absolute_score_difference_gpu_to_cpu": 0.008031060298284043,
+        "score_correlation_gpu_to_cpu": 0.9999950479919254,
+        "ap_difference_cpu_minus_saved_gpu": 0.00017824901980900698,
+        "top20_segment_overlap": 20,
+        "parameters": 964001,
+        "trainable_parameters": 681633
+      }
+    },
+    "paired": {
+      "best_epoch": 2,
+      "epochs_run": 6,
+      "history": [
+        {
+          "epoch": 1,
+          "training_loss": 0.5587954490215747,
+          "found": 8,
+          "precision_at_20": 0.4,
+          "average_precision": 0.3175696150940397
+        },
+        {
+          "epoch": 2,
+          "training_loss": 0.42832897220339095,
+          "found": 11,
+          "precision_at_20": 0.55,
+          "average_precision": 0.41993123160289636
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.3721612180982317,
+          "found": 9,
+          "precision_at_20": 0.45,
+          "average_precision": 0.35526446413708246
+        },
+        {
+          "epoch": 4,
+          "training_loss": 0.3463251051964698,
+          "found": 10,
+          "precision_at_20": 0.5,
+          "average_precision": 0.3579283663666992
+        },
+        {
+          "epoch": 5,
+          "training_loss": 0.3318930180041821,
+          "found": 9,
+          "precision_at_20": 0.45,
+          "average_precision": 0.3808317765803504
+        },
+        {
+          "epoch": 6,
+          "training_loss": 0.3188667498625718,
+          "found": 9,
+          "precision_at_20": 0.45,
+          "average_precision": 0.33518918110992707
+        }
+      ],
+      "config": {
+        "work": "work",
+        "output": "work/finetune/1356620-paired",
+        "method": "paired",
+        "epochs": 15,
+        "patience": 4,
+        "batch_size": 32,
+        "workers": 2,
+        "seed": 2026,
+        "device": "cuda",
+        "manifest_sha256": "0d7e0e433a64c8093c97177903abb6b8993825750e390e4c06f0342a74ddb944",
+        "train_roads": 385,
+        "validation_roads": 207,
+        "selection": "validation hits at 20, then AP",
+        "torch": "2.13.0+cu126",
+        "gpu": "NVIDIA RTX A4500"
+      },
+      "checkpoint_verification": {
+        "found": 11,
+        "average_precision": 0.42017887928912057,
+        "max_absolute_score_difference_gpu_to_cpu": 0.00893712043762207,
+        "score_correlation_gpu_to_cpu": 0.9999953089742923,
+        "ap_difference_cpu_minus_saved_gpu": 0.0002476476862242061,
+        "top20_segment_overlap": 20,
+        "parameters": 1037729,
+        "trainable_parameters": 755361
+      }
+    }
+  },
+  "geographic_breakdown": {
+    "central-west": {
+      "original_post": {
+        "eligible": 141,
+        "flooded": 29,
+        "found": 13,
+        "precision_at_20": 0.65,
+        "recall_at_20": 0.4482758620689655,
+        "average_precision": 0.6649049335222356,
+        "top20": [
+          "fc799816ffef6cd7d7",
+          "f7e886f5204e5c18f6",
+          "27f8ace93aaea5d2c5",
+          "b8621e0e769e755916",
+          "af992b52268a157c48",
+          "dd8ec16c49523eee0e",
+          "615fae41a57bc6fec0",
+          "05c4ef10c75eb11552",
+          "4399a12dfc4781b59c",
+          "917dd586834b00d743",
+          "dbcfb3ba78b142cb39",
+          "10a7f27c4353edb5a3",
+          "7de89a3695d247c8bd",
+          "0df7acbee6374de876",
+          "d516ce14b5e38b709c",
+          "5b4fe449a7e5efa1e5",
+          "75f5a12dc9f7b0a164",
+          "5dc6af12dcafb7d4b4",
+          "830129cfb2e4570232",
+          "b11b065f868b5d2e81"
+        ]
+      },
+      "original_paired": {
+        "eligible": 141,
+        "flooded": 29,
+        "found": 7,
+        "precision_at_20": 0.35,
+        "recall_at_20": 0.2413793103448276,
+        "average_precision": 0.3748741954097335,
+        "top20": [
+          "75f5a12dc9f7b0a164",
+          "64734c30e43fe70253",
+          "7aa53da93c237f8076",
+          "2d6b389c5711d4a7cc",
+          "05c4ef10c75eb11552",
+          "d516ce14b5e38b709c",
+          "917dd586834b00d743",
+          "10a7f27c4353edb5a3",
+          "dd8ec16c49523eee0e",
+          "5b4fe449a7e5efa1e5",
+          "d959cbadeb15f581ee",
+          "b11b065f868b5d2e81",
+          "c5bed4556db891a51d",
+          "87e90e423d6819aa58",
+          "af992b52268a157c48",
+          "93ec87c9446d823ef4",
+          "920c84f9acb9e6cba7",
+          "e051b56a5bfafa887a",
+          "5def9cf7b2b2de74a2",
+          "c15cd2af5140aa5682"
+        ]
+      },
+      "paired_matched_resolution": {
+        "eligible": 141,
+        "flooded": 29,
+        "found": 13,
+        "precision_at_20": 0.65,
+        "recall_at_20": 0.4482758620689655,
+        "average_precision": 0.6652086795548069,
+        "top20": [
+          "f7e886f5204e5c18f6",
+          "fc799816ffef6cd7d7",
+          "dd8ec16c49523eee0e",
+          "b8621e0e769e755916",
+          "27f8ace93aaea5d2c5",
+          "af992b52268a157c48",
+          "05c4ef10c75eb11552",
+          "10a7f27c4353edb5a3",
+          "d516ce14b5e38b709c",
+          "dbcfb3ba78b142cb39",
+          "917dd586834b00d743",
+          "830129cfb2e4570232",
+          "615fae41a57bc6fec0",
+          "5dc6af12dcafb7d4b4",
+          "7de89a3695d247c8bd",
+          "4399a12dfc4781b59c",
+          "0df7acbee6374de876",
+          "696b45dd83f4cb1ed6",
+          "2d6b389c5711d4a7cc",
+          "5b4fe449a7e5efa1e5"
+        ]
+      },
+      "gpu_post": {
+        "eligible": 141,
+        "flooded": 29,
+        "found": 14,
+        "precision_at_20": 0.7,
+        "recall_at_20": 0.4827586206896552,
+        "average_precision": 0.7188788201452889,
+        "top20": [
+          "615fae41a57bc6fec0",
+          "fc799816ffef6cd7d7",
+          "27f8ace93aaea5d2c5",
+          "5dc6af12dcafb7d4b4",
+          "0b0b958d2ae283abad",
+          "b8621e0e769e755916",
+          "f7e886f5204e5c18f6",
+          "75f5a12dc9f7b0a164",
+          "05c4ef10c75eb11552",
+          "af992b52268a157c48",
+          "4399a12dfc4781b59c",
+          "dd8ec16c49523eee0e",
+          "dbcfb3ba78b142cb39",
+          "c5bed4556db891a51d",
+          "0df7acbee6374de876",
+          "d516ce14b5e38b709c",
+          "10a7f27c4353edb5a3",
+          "917dd586834b00d743",
+          "c7f7d65a75f4faab32",
+          "59ec7c56c74316667a"
+        ]
+      },
+      "gpu_paired": {
+        "eligible": 141,
+        "flooded": 29,
+        "found": 14,
+        "precision_at_20": 0.7,
+        "recall_at_20": 0.4827586206896552,
+        "average_precision": 0.611797478603533,
+        "top20": [
+          "75f5a12dc9f7b0a164",
+          "735c1abd3f30c3998d",
+          "64734c30e43fe70253",
+          "fc799816ffef6cd7d7",
+          "7aa53da93c237f8076",
+          "8d3fb836889f55f526",
+          "dd8ec16c49523eee0e",
+          "af992b52268a157c48",
+          "05c4ef10c75eb11552",
+          "5b4fe449a7e5efa1e5",
+          "830129cfb2e4570232",
+          "27f8ace93aaea5d2c5",
+          "351c7c0d271163d6f6",
+          "d516ce14b5e38b709c",
+          "917dd586834b00d743",
+          "10a7f27c4353edb5a3",
+          "9bd6be63ae96b925c2",
+          "5dc6af12dcafb7d4b4",
+          "615fae41a57bc6fec0",
+          "2d6b389c5711d4a7cc"
+        ]
+      }
+    },
+    "central-east": {
+      "original_post": {
+        "eligible": 66,
+        "flooded": 14,
+        "found": 5,
+        "precision_at_20": 0.25,
+        "recall_at_20": 0.35714285714285715,
+        "average_precision": 0.287194680632316,
+        "top20": [
+          "be9355d48a0ffe1256",
+          "c73091f7bd9ee43f2a",
+          "31fe1c084e3c07cc40",
+          "f8c048d0eb4725d0fa",
+          "3bce530cb4027311d4",
+          "b710a69a4c66f9406f",
+          "f51c45855850896aaf",
+          "dce1b0d2d84d5ce0ce",
+          "182439f93b4b894203",
+          "2526d72ea599cf75e5",
+          "66609c276c89a3de42",
+          "550f85587944fdba3d",
+          "27f0de985c9f1bbe2e",
+          "539dd174f493ccf687",
+          "9213530a14bd6ebd91",
+          "020707cdb151df98de",
+          "7fef715dfd9957961e",
+          "895fe962712f84cd99",
+          "b9e3af74183146d3fd",
+          "674dd2885b46d7f3f1"
+        ]
+      },
+      "original_paired": {
+        "eligible": 66,
+        "flooded": 14,
+        "found": 5,
+        "precision_at_20": 0.25,
+        "recall_at_20": 0.35714285714285715,
+        "average_precision": 0.20696720805908125,
+        "top20": [
+          "be9355d48a0ffe1256",
+          "674dd2885b46d7f3f1",
+          "182439f93b4b894203",
+          "27f0de985c9f1bbe2e",
+          "d960bdb072a7e7895a",
+          "6b73c99fb8860d64b5",
+          "8d2154b1d7ca7282c3",
+          "007549bfdb5a42a798",
+          "539dd174f493ccf687",
+          "3d9b592725be0dd74b",
+          "dce1b0d2d84d5ce0ce",
+          "9213530a14bd6ebd91",
+          "550f85587944fdba3d",
+          "fe810ed9553002e97f",
+          "f51c45855850896aaf",
+          "469cf7deec88764d9e",
+          "3bce530cb4027311d4",
+          "42f9ec0616b44d8c86",
+          "3bd05b148602c05ba8",
+          "020707cdb151df98de"
+        ]
+      },
+      "paired_matched_resolution": {
+        "eligible": 66,
+        "flooded": 14,
+        "found": 4,
+        "precision_at_20": 0.2,
+        "recall_at_20": 0.2857142857142857,
+        "average_precision": 0.2683831655516882,
+        "top20": [
+          "be9355d48a0ffe1256",
+          "3bce530cb4027311d4",
+          "182439f93b4b894203",
+          "f8c048d0eb4725d0fa",
+          "31fe1c084e3c07cc40",
+          "f51c45855850896aaf",
+          "c73091f7bd9ee43f2a",
+          "dce1b0d2d84d5ce0ce",
+          "020707cdb151df98de",
+          "27f0de985c9f1bbe2e",
+          "9213530a14bd6ebd91",
+          "469cf7deec88764d9e",
+          "b710a69a4c66f9406f",
+          "7fef715dfd9957961e",
+          "550f85587944fdba3d",
+          "539dd174f493ccf687",
+          "674dd2885b46d7f3f1",
+          "8b283615a821a6c242",
+          "895fe962712f84cd99",
+          "dc9ae9337b5f97d3ee"
+        ]
+      },
+      "gpu_post": {
+        "eligible": 66,
+        "flooded": 14,
+        "found": 6,
+        "precision_at_20": 0.3,
+        "recall_at_20": 0.42857142857142855,
+        "average_precision": 0.3449695778163445,
+        "top20": [
+          "3bce530cb4027311d4",
+          "be9355d48a0ffe1256",
+          "8ff9ef826defc0889f",
+          "f8c048d0eb4725d0fa",
+          "f51c45855850896aaf",
+          "550f85587944fdba3d",
+          "b710a69a4c66f9406f",
+          "895fe962712f84cd99",
+          "182439f93b4b894203",
+          "539dd174f493ccf687",
+          "42f9ec0616b44d8c86",
+          "70e4e93fa391157e52",
+          "56a9656bdedd616b87",
+          "674dd2885b46d7f3f1",
+          "020707cdb151df98de",
+          "e31be22823b010eae6",
+          "c73091f7bd9ee43f2a",
+          "b9e3af74183146d3fd",
+          "66609c276c89a3de42",
+          "9213530a14bd6ebd91"
+        ]
+      },
+      "gpu_paired": {
+        "eligible": 66,
+        "flooded": 14,
+        "found": 3,
+        "precision_at_20": 0.15,
+        "recall_at_20": 0.21428571428571427,
+        "average_precision": 0.18274936390212992,
+        "top20": [
+          "f8c048d0eb4725d0fa",
+          "182439f93b4b894203",
+          "674dd2885b46d7f3f1",
+          "895fe962712f84cd99",
+          "8ff9ef826defc0889f",
+          "be9355d48a0ffe1256",
+          "d960bdb072a7e7895a",
+          "550f85587944fdba3d",
+          "31fe1c084e3c07cc40",
+          "3d9b592725be0dd74b",
+          "539dd174f493ccf687",
+          "dc9ae9337b5f97d3ee",
+          "56a9656bdedd616b87",
+          "9213530a14bd6ebd91",
+          "6b73c99fb8860d64b5",
+          "fe810ed9553002e97f",
+          "f51c45855850896aaf",
+          "42f9ec0616b44d8c86",
+          "c73091f7bd9ee43f2a",
+          "35488a4168cdf0b137"
+        ]
+      }
+    }
+  },
+  "post_shortlist_changes": {
+    "shared": 14,
+    "added": [
+      {
+        "segment_id": "75f5a12dc9f7b0a164",
+        "source_road_id": "way/847402190",
+        "tile_id": "0_30_62",
+        "label": "0"
+      },
+      {
+        "segment_id": "0b0b958d2ae283abad",
+        "source_road_id": "way/847402117",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "5dc6af12dcafb7d4b4",
+        "source_road_id": "way/847402125",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "c5bed4556db891a51d",
+        "source_road_id": "way/847402127",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "3bce530cb4027311d4",
+        "source_road_id": "way/847402088",
+        "tile_id": "0_34_61",
+        "label": "1"
+      },
+      {
+        "segment_id": "8ff9ef826defc0889f",
+        "source_road_id": "way/847402007",
+        "tile_id": "0_36_61",
+        "label": "0"
+      }
+    ],
+    "dropped": [
+      {
+        "segment_id": "5b4fe449a7e5efa1e5",
+        "source_road_id": "way/847402103",
+        "tile_id": "0_30_62",
+        "label": "0"
+      },
+      {
+        "segment_id": "917dd586834b00d743",
+        "source_road_id": "way/847402130",
+        "tile_id": "0_30_63",
+        "label": "0"
+      },
+      {
+        "segment_id": "7de89a3695d247c8bd",
+        "source_road_id": "way/847406354",
+        "tile_id": "0_32_62",
+        "label": "1"
+      },
+      {
+        "segment_id": "f8c048d0eb4725d0fa",
+        "source_road_id": "way/847402016",
+        "tile_id": "0_35_60",
+        "label": "0"
+      },
+      {
+        "segment_id": "31fe1c084e3c07cc40",
+        "source_road_id": "way/847406838",
+        "tile_id": "0_35_62",
+        "label": "0"
+      },
+      {
+        "segment_id": "c73091f7bd9ee43f2a",
+        "source_road_id": "way/847406839",
+        "tile_id": "0_35_62",
+        "label": "1"
+      }
+    ]
+  },
+  "paired_shortlist_changes": {
+    "shared": 10,
+    "added": [
+      {
+        "segment_id": "735c1abd3f30c3998d",
+        "source_road_id": "way/847402100",
+        "tile_id": "0_30_62",
+        "label": "1"
+      },
+      {
+        "segment_id": "64734c30e43fe70253",
+        "source_road_id": "way/847402102",
+        "tile_id": "0_30_62",
+        "label": "1"
+      },
+      {
+        "segment_id": "5b4fe449a7e5efa1e5",
+        "source_road_id": "way/847402103",
+        "tile_id": "0_30_62",
+        "label": "0"
+      },
+      {
+        "segment_id": "75f5a12dc9f7b0a164",
+        "source_road_id": "way/847402190",
+        "tile_id": "0_30_62",
+        "label": "0"
+      },
+      {
+        "segment_id": "7aa53da93c237f8076",
+        "source_road_id": "way/847406306",
+        "tile_id": "0_30_62",
+        "label": "1"
+      },
+      {
+        "segment_id": "351c7c0d271163d6f6",
+        "source_road_id": "way/847406317",
+        "tile_id": "0_30_62",
+        "label": "1"
+      },
+      {
+        "segment_id": "8d3fb836889f55f526",
+        "source_road_id": "way/847406306",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "895fe962712f84cd99",
+        "source_road_id": "way/847402015",
+        "tile_id": "0_35_60",
+        "label": "0"
+      },
+      {
+        "segment_id": "674dd2885b46d7f3f1",
+        "source_road_id": "way/847402017",
+        "tile_id": "0_36_60",
+        "label": "0"
+      },
+      {
+        "segment_id": "8ff9ef826defc0889f",
+        "source_road_id": "way/847402007",
+        "tile_id": "0_36_61",
+        "label": "0"
+      }
+    ],
+    "dropped": [
+      {
+        "segment_id": "dbcfb3ba78b142cb39",
+        "source_road_id": "way/847401956",
+        "tile_id": "0_30_60",
+        "label": "0"
+      },
+      {
+        "segment_id": "b8621e0e769e755916",
+        "source_road_id": "way/847402124",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "5dc6af12dcafb7d4b4",
+        "source_road_id": "way/847402125",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "f7e886f5204e5c18f6",
+        "source_road_id": "way/847402126",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "917dd586834b00d743",
+        "source_road_id": "way/847402130",
+        "tile_id": "0_30_63",
+        "label": "0"
+      },
+      {
+        "segment_id": "615fae41a57bc6fec0",
+        "source_road_id": "way/847406317",
+        "tile_id": "0_30_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "10a7f27c4353edb5a3",
+        "source_road_id": "way/847402175",
+        "tile_id": "0_30_70",
+        "label": "0"
+      },
+      {
+        "segment_id": "4399a12dfc4781b59c",
+        "source_road_id": "way/847402128",
+        "tile_id": "0_31_63",
+        "label": "1"
+      },
+      {
+        "segment_id": "7de89a3695d247c8bd",
+        "source_road_id": "way/847406354",
+        "tile_id": "0_32_62",
+        "label": "1"
+      },
+      {
+        "segment_id": "3bce530cb4027311d4",
+        "source_road_id": "way/847402088",
+        "tile_id": "0_34_61",
+        "label": "1"
+      }
+    ]
+  },
+  "input_sha256": {
+    "baseline_predictions": "500fe3424aa917394e77bda867b41c1958336820b210d898ea511062182d94b3",
+    "post/config.json": "d0634283479ab7903e4e2e1ea44f4c0bb4cefda03e86b259ff85175499375183",
+    "post/history.json": "caeb9c2d51719cb97dc8b4e8e6859072f2c6d856b953150bc7943dbf0637936f",
+    "post/validation_predictions.csv": "9e746ea4a6f6f3812bfa5ebf1e481e230658da2f557b7f7c13cdc45fd05e2993",
+    "post/best.pt": "47353c66e76a4e32ce74b100761ce610eaca62c529f208db38e52afd851b64ae",
+    "paired/config.json": "ad1337d583c169b5ca4575458680325b3d2613f220e9738529fce9c1e62dc5fd",
+    "paired/history.json": "025316dc666f84bb71d907678137e825e3322f03b29a3642db54303e500a51b9",
+    "paired/validation_predictions.csv": "d75287233205ed35d38195a89046a18708e738ad63610a85a97dac4473e9dd6f",
+    "paired/best.pt": "1b4ab87bd0a90269f238ec1d33012e3816bb98a529673965904ea89e9d5fa084"
+  },
+  "frozen_evaluations_sha256": {
+    "germany": {
+      "split.json": "8bc058e17b9679d20b00e2bf8da39451c10f66d87e36d134b97a052711fc6107",
+      "predictions.csv": "4e653b577c8aaeb4c0affeb1fc7550ef52a0241136f1fb4955710129a58e4ca7",
+      "predictions.json": "2e56377b6bf7ac53692cef7b8fb87aa32c433bd13273a15c63e8407452aafe8f",
+      "metrics.json": "c9e65356a2e20968035307b14f576a64dd4d5fc7a4a5d4fb666d61a6c985c260"
+    },
+    "louisiana": {
+      "metrics.json": "2b6515299c684b41125256340fde7c0512e33bec0de2b0caedd77608a9396c97",
+      "protocol.json": "e79e22f77c6ef46857b88c2b1b56c8582acc17d6cf799d33ae4728d7ae4b72c4",
+      "predictions.csv": "6c8f163eb01a4a0a87f1e3e7262658ba5486e0df64a4a583fb9d088b8f29ae64",
+      "top20_original_post.csv": "b2b9f60c8ad1065f402b0c0a3f1638e278a3d3e3ba811bd76a1d2897632894ed",
+      "top20_revised_paired.csv": "7b69d5d744e6fb3f33ee3debc671d06a9da5f7590068fad1023109da71521985"
+    }
+  }
+}

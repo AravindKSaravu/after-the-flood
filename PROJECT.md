@@ -61,9 +61,18 @@ The overlays show the visible evidence. The explanations are hypotheses about th
 
 - Rutgers Slurm job 1356620 completed successfully with exit code 0:0 in 1 minute 12 seconds on iLab2 with an RTX A4500. Both runs saved best.pt, config.json, history.json, and validation_predictions.csv under /common/users/aks291/after-the-flood/work/finetune/1356620-post and 1356620-paired. Artifacts currently reside on Rutgers storage.
 
+### GPU results analysis
+
+- Downloaded and archived job 1356620's histories, configurations, and validation predictions. The post-event checkpoint selected epoch 5 and found 14/20 (70%, AP 0.601), compared with the original post-event model's 12/20 (60%, AP 0.546). The paired checkpoint selected epoch 2 and found 11/20 (55%, AP 0.420), below the revised frozen paired model's 13/20 (65%, AP 0.528).
+- The GPU paired implementation uses whole-crop fusion and does not include the revised frozen model's road focus or resolution matching. Training loss continued decreasing while its validation performance declined after epoch 2. Candidate conclusions are limited to this implementation, validation area, and seed.
+- Reloaded both checkpoints locally. Top-20 segment sets and hit counts matched the saved GPU predictions. Small CPU/GPU score differences are quantified in results/gpu_analysis/analysis.json. Both published evaluation hash sets matched the original audit.
+- Added GPU_RESULTS.md, analyze_gpu.py, and the comparison chart. The downloaded checkpoints are under work/finetune/rutgers/. The archived analysis is under results/gpu_analysis/.
+
 ## Next steps
 
-- If extending the comparison, predefine the next evaluation area and retain both published region results.
+- Repeat the fixed post-event fine-tuning run with two additional seeds and add the same neural head with a frozen encoder as a control.
+- Before expanding paired experiments, test retention of the post-event branch and the revised baseline's road focus under the same training protocol.
+- Designate a new independent evaluation area after development selection. Keep the existing published region results as historical references.
 
 ## Session handoff
 

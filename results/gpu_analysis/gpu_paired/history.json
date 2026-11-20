@@ -1,0 +1,44 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.5587954490215747,
+    "found": 8,
+    "precision_at_20": 0.4,
+    "average_precision": 0.3175696150940397
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.42832897220339095,
+    "found": 11,
+    "precision_at_20": 0.55,
+    "average_precision": 0.41993123160289636
+  },
+  {
+    "epoch": 3,
+    "training_loss": 0.3721612180982317,
+    "found": 9,
+    "precision_at_20": 0.45,
+    "average_precision": 0.35526446413708246
+  },
+  {
+    "epoch": 4,
+    "training_loss": 0.3463251051964698,
+    "found": 10,
+    "precision_at_20": 0.5,
+    "average_precision": 0.3579283663666992
+  },
+  {
+    "epoch": 5,
+    "training_loss": 0.3318930180041821,
+    "found": 9,
+    "precision_at_20": 0.45,
+    "average_precision": 0.3808317765803504
+  },
+  {
+    "epoch": 6,
+    "training_loss": 0.3188667498625718,
+    "found": 9,
+    "precision_at_20": 0.45,
+    "average_precision": 0.33518918110992707
+  }
+]
