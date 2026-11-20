@@ -1,0 +1,14 @@
+{
+  "synthetic_extent_labels_georeferenced": true,
+  "ambiguous_and_unobserved_roads_excluded": true,
+  "road_masks_independent_of_extent_labels": true,
+  "event_balanced_validation_selection_verified": true,
+  "spatial_deduplication_and_conflicts_verified": true,
+  "unchanged_model_gradient_and_geometry_path_verified": true,
+  "historical": {
+    "historical_files_checked": 3948,
+    "not_mirrored_on_server": 0,
+    "checkpoints_checked": 16
+  },
+  "limitation": "Source full scenes and expanded manifests must pass CPU data-job checks before GPU training; no new test scores exist."
+}

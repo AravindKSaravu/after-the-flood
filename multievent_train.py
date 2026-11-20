@@ -104,24 +104,28 @@ def predict(model, rows, device):
             for sid, scene, label, value in zip(ids, scenes, labels, logits):
                 item = aggregated.setdefault(sid, {'label': int(label), 'scene': scene, 'scores': []})
                 item['scores'].append(float(value))
-    return sorted([{'segment_id': sid, 'scene': v['scene'], 'label': v['label'], 'score': float(np.mean(v['scores']))}
+    events = {r['segment_id']: r['event'] for r in rows}
+    return sorted([{'segment_id': sid, 'scene': v['scene'], 'event': events[sid], 'label': v['label'], 'score': float(np.mean(v['scores']))}
                    for sid, v in aggregated.items()], key=lambda r: (-r['score'], r['segment_id']))
 
 
-def validation_metrics(predictions):
+def validation_metrics(predictions, group='scene'):
     metrics = ranked_metrics(predictions)
     scene_ap = {}
-    for scene in sorted({r['scene'] for r in predictions}):
-        subset = [r for r in predictions if r['scene'] == scene]
+    group_hits = []
+    for scene in sorted({r[group] for r in predictions}):
+        subset = [r for r in predictions if r[group] == scene]
         if any(r['label'] for r in subset):
             scene_ap[scene] = float(average_precision_score([r['label'] for r in subset], [r['score'] for r in subset]))
+            group_hits.append(sum(r['label'] for r in sorted(subset, key=lambda r: (-r['score'], r['segment_id']))[:20]))
     assert scene_ap
-    return {**metrics, 'mean_scene_ap': float(np.mean(list(scene_ap.values()))), 'scene_ap': scene_ap}
+    return {**metrics, 'mean_scene_ap': float(np.mean(list(scene_ap.values()))), 'scene_ap': scene_ap,
+            'mean_group_found': float(np.mean(group_hits))}
 
 
 def write_predictions(path, rows):
     with path.open('w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=['segment_id', 'scene', 'label', 'score', 'rank'])
+        writer = csv.DictWriter(f, fieldnames=['segment_id', 'scene', 'label', 'score', 'rank'], extrasaction='ignore')
         writer.writeheader()
         writer.writerows({**r, 'rank': i} for i, r in enumerate(rows, 1))
 
@@ -135,8 +139,8 @@ def train(method, seed, output, device):
     train_rows = read_rows(WORK / 'train.jsonl')
     val_rows = read_rows(WORK / 'validation.jsonl')
     assert not (WORK / 'test.jsonl').exists(), 'Test is unavailable throughout training and checkpoint selection'
-    assert {r['event'] for r in train_rows} == {'Germany flood 2021', 'Hurricane Harvey 2017', 'Hurricane Laura 2020'}
-    assert {r['event'] for r in val_rows} == {'Hurricane Ian 2022'}
+    assert {r['event'] for r in train_rows} == set(p.get('train_event_names', ['Germany flood 2021', 'Hurricane Harvey 2017', 'Hurricane Laura 2020']))
+    assert {r['event'] for r in val_rows} == set(p.get('validation_event_names', ['Hurricane Ian 2022']))
     assert not {r['segment_id'] for r in train_rows} & {r['segment_id'] for r in val_rows}
     counts = Counter((r['event'], r['label']) for r in train_rows)
     for event in {r['event'] for r in train_rows}:
@@ -167,11 +171,11 @@ def train(method, seed, output, device):
             optimizer.step()
             loss_total += loss.item() * len(x)
         predictions = predict(model, val_rows, device)
-        metrics = validation_metrics(predictions)
+        metrics = validation_metrics(predictions, p.get('selection_group', 'scene'))
         history.append({'epoch': epoch, 'loss': loss_total / len(sampler), **metrics})
         print(json.dumps({'method': method, 'seed': seed, **history[-1]}), flush=True)
         save(output / 'history.json', history)
-        key = metrics['mean_scene_ap'], metrics['found']
+        key = metrics['mean_scene_ap'], metrics['mean_group_found'] if p.get('selection_group') == 'event' else metrics['found']
         if key > best:
             best, stale = key, 0
             torch.save({'model': model.state_dict(), 'config': config, 'epoch': epoch, 'validation': metrics}, output / 'best.pt')

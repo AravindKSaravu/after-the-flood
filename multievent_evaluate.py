@@ -18,6 +18,11 @@ from finetune import RoadModel
 
 def previous_predictions(name, path, rows, device):
     original = name == 'original_post_logistic'
+    if name.startswith('multievent_'):
+        model = RoadFocused(name.startswith('multievent_road_'), pretrained=False).to(device)
+        checkpoint = torch.load(path, map_location='cpu', weights_only=True)
+        model.load_state_dict(checkpoint['model'])
+        return predict(model, rows, device)
     if original:
         model = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.IMAGENET1K_V1).features.to(device).eval()
     else:
@@ -50,7 +55,8 @@ def main():
     destination = WORK / 'evaluation'
     destination.mkdir(exist_ok=False)
     rows = read_rows(WORK / 'test.jsonl')
-    assert {r['event'] for r in rows} == {'Hurricane Michael 2018'}
+    test_event = 'Hurricane Florence 2018' if p.get('version') == 2 else 'Hurricane Michael 2018'
+    assert {r['event'] for r in rows} == {test_event}
     selected = json.loads((WORK / 'selected_checkpoints.json').read_text())
     metrics, verified = {}, {}
     labels = {r['segment_id']: r['label'] for r in rows}
@@ -81,7 +87,10 @@ def main():
         print(json.dumps({'test': name, **metrics[name]}), flush=True)
     flooded = sum(labels.values())
     groups = {}
-    for group in ['road', 'global', 'Germany_only', 'frozen_head', 'FloodNet']:
+    group_names = ['road', 'global', 'Germany_only', 'frozen_head', 'FloodNet']
+    if p.get('version') == 2:
+        group_names += ['multievent_road', 'multievent_global']
+    for group in group_names:
         members = [metrics[f'{group}_{seed}'] for seed in p['seeds']]
         groups[group] = {'found_by_seed': [m['found'] for m in members],
                          'mean_precision_at_20': float(np.mean([m['precision_at_20'] for m in members])),
@@ -91,10 +100,14 @@ def main():
          'random_expected_hits_at_20': 20 * flooded / len(rows), 'budget': 20, 'models': metrics, 'groups': groups})
     save(destination / 'test_manifest.json', rows)
     qa_panel(rows, destination / 'test_input_qa.jpg')
+    source_provenance = json.loads((WORK / 'scenes/10132018-MexicoBeach/provenance.json').read_text()) if p.get('version') != 2 else {
+        'label_standard': p['new_source']['test_label_standard'],
+        'sites': [json.loads(f.read_text()) for f in (WORK / 'extent_sites').glob('*/provenance.json')
+                  if json.loads(f.read_text())['event'] == test_event]}
     save(destination / 'verification.json', {'checkpoint_sha256': verified, 'selected_checkpoints': selected,
          'protocol_sha256': sha(SPEC / 'protocol.json'), 'supplement_sha256': sha(SPEC / 'supplement.json'),
          'test_manifest_sha256': sha(WORK / 'test.jsonl'), 'same_candidates': True,
-         'source_test_provenance': json.loads((WORK / 'scenes/10132018-MexicoBeach/provenance.json').read_text()),
+         'source_test_provenance': source_provenance,
          'device': str(device)})
     save(destination / 'frozen_outputs.json', {f.name: sha(f) for f in sorted(destination.iterdir()) if f.is_file()})
 

@@ -28,9 +28,10 @@ def analyze(job, verify_only=False):
     rows = read_rows(run / 'test.jsonl')
     train_rows = read_rows(run / 'train.jsonl')
     validation_rows = read_rows(run / 'validation.jsonl')
-    assert {r['event'] for r in train_rows} == {'Germany flood 2021', 'Hurricane Harvey 2017', 'Hurricane Laura 2020'}
-    assert {r['event'] for r in validation_rows} == {'Hurricane Ian 2022'}
-    assert {r['event'] for r in rows} == {'Hurricane Michael 2018'}
+    assert {r['event'] for r in train_rows} == set(p.get('train_event_names', ['Germany flood 2021', 'Hurricane Harvey 2017', 'Hurricane Laura 2020']))
+    assert {r['event'] for r in validation_rows} == set(p.get('validation_event_names', ['Hurricane Ian 2022']))
+    test_event = 'Hurricane Florence 2018' if p.get('version') == 2 else 'Hurricane Michael 2018'
+    assert {r['event'] for r in rows} == {test_event}
     id_sets = [{r['segment_id'] for r in group} for group in (train_rows, validation_rows, rows)]
     assert not (id_sets[0] & id_sets[1] or id_sets[0] & id_sets[2] or id_sets[1] & id_sets[2])
     labels = {r['segment_id']: r['label'] for r in rows}
@@ -55,7 +56,7 @@ def analyze(job, verify_only=False):
         assert config['train_manifest_sha256'] == sha(run / 'train.jsonl')
         assert config['validation_manifest_sha256'] == sha(run / 'validation.jsonl')
         history = json.loads((folder / 'history.json').read_text())
-        chosen = max(history, key=lambda h: (h['mean_scene_ap'], h['found']))
+        chosen = max(history, key=lambda h: (h['mean_scene_ap'], h.get('mean_group_found', h['found']) if p.get('selection_group') == 'event' else h['found']))
         import torch
         checkpoint = torch.load(folder / 'best.pt', map_location='cpu', weights_only=True)
         assert checkpoint['epoch'] == chosen['epoch']
@@ -69,7 +70,7 @@ def analyze(job, verify_only=False):
         for name, digest in json.loads((target / 'frozen_outputs.json').read_text()).items():
             assert sha(target / name) == digest, name
         assert sha(target / 'metrics.json') == sha(evaluation / 'metrics.json')
-        print(f'Verified {n:,} historical files, all 16 rankings, six selected checkpoint epochs/hashes, ten prior checkpoints, event separation, and frozen Michael outputs. No files changed.')
+        print(f'Verified {n:,} historical files, all {len(metrics["models"])} rankings, six selected checkpoint epochs/hashes, {len(p["prior_models"])} prior checkpoints, event separation, and frozen {test_event} outputs. No files changed.')
         return
     if target.exists():
         raise RuntimeError('Held-out comparison already published; refusing overwrite')
@@ -97,27 +98,31 @@ A random shortlist would find {metrics['random_expected_hits_at_20']:.2f} floode
 Report recall at 20 and AP alongside precision; an 80–85% target may be mathematically impossible on this event.
 The three seeds reuse the same test event and are not independent geographic replications. No winner should be chosen using these test scores.
 
-Training used the original Germany training roads plus CRASAR Hurricane Harvey and Laura scenes. Hurricane Ian alone selected checkpoints.
+Training events: {', '.join(p.get('train_event_names', ['Germany flood 2021', 'Hurricane Harvey 2017', 'Hurricane Laura 2020']))}. Validation events: {', '.join(p.get('validation_event_names', ['Hurricane Ian 2022']))}.
 The road-focused model pools features using known road geometry; its input masks contain no flooding labels. The global control shares the architecture and training data but uses all-ones masks.
 CRASAR training crops use localized polygon/road-overlap targets; Germany retains its source-road labels. Test labels describe any flooding along the full source road, with fixed mean-logit aggregation.
 The dataset is aerial imagery with annotation rules and road units different from SpaceNet. This is one event and does not establish broad reliability or satellite deployment performance.
 
 All {n:,} earlier result-file hashes and every prior checkpoint matched their frozen reference. Full rankings and top-20 exports passed independent count, ID, label, sort, and AP audits.
-The Michael evaluation is now frozen; preserve it outside future fitting and model selection.
+The {test_event} evaluation is now frozen; preserve it outside future fitting and model selection.
 
 Read [MULTIEVENT_PLAN.md](MULTIEVENT_PLAN.md), [metrics](results/multievent/heldout/metrics.json), [input QA](results/multievent/heldout/test_input_qa.jpg), and [verification](results/multievent/heldout/verification.json).
 '''
-    report = ROOT / 'MULTIEVENT_RESULTS.md'
+    if p.get('version') == 2:
+        text = text.replace('# Multi-event road-focused results', '# Expanded-event results: Florence road-inundation exposure\n\n**Label standard:** reviewed extent-derived road exposure, authorized by the user. This is not direct human road-flood ground truth or vehicle passability.')
+        text = text.replace('MULTIEVENT_PLAN.md', 'EVENT_EXPANSION_PLAN.md').replace('results/multievent/', 'results/event_expansion/')
+        text += '\nThe new test labels measure reviewed extent-derived road inundation exposure, not direct human road labels or vehicle passability. Extent mapping used model assistance plus visual review; positional errors, bridges and image timing can affect these labels. Do not compare this score as if it had the same label standard as the older road-annotation tests.\n'
+    report = ROOT / ('EVENT_EXPANSION_RESULTS.md' if p.get('version') == 2 else 'MULTIEVENT_RESULTS.md')
     assert not report.exists()
     report.write_text(text, encoding='utf-8')
     save(SPEC / 'completion_audit.json', {'job': str(job), 'historical_files_unchanged': n,
-         'all_16_rankings_verified': True, 'new_checkpoints_verified': 6, 'prior_checkpoints_verified': 10})
+         'all_rankings_verified': len(metrics['models']), 'new_checkpoints_verified': 6, 'prior_checkpoints_verified': len(p['prior_models'])})
     with (ROOT / 'PROJECT.md').open('a', encoding='utf-8') as project:
-        project.write(f'\n## Multi-event GPU result milestone\n\n- Rutgers job {job} completed all six runs and the one-time Michael test. '
+        project.write(f'\n## Multi-event GPU result milestone\n\n- Rutgers job {job} completed all six runs and the one-time {test_event} test. '
                       f'Road-focused precision averaged {road["mean_precision_at_20"]:.1%}, versus {control["mean_precision_at_20"]:.1%} '
                       f'for the matched global control. {metrics["eligible"]} candidates, {metrics["flooded"]} flooded. '
-                      f'All {n:,} prior result hashes are unchanged. See MULTIEVENT_RESULTS.md and results/multievent/heldout/. '
-                      'Keep Michael frozen from this milestone onward.\n')
+                      f'All {n:,} prior result hashes are unchanged. See {report.name} and {SPEC.relative_to(ROOT)}/heldout/. '
+                      f'Keep {test_event} frozen from this milestone onward.\n')
     print(text)
 
 

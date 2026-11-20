@@ -11,6 +11,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
+EXPERIMENT = os.environ.get('FLOOD_EXPERIMENT', 'multievent')
+assert EXPERIMENT in ('multievent', 'event_expansion')
 
 
 def parse_quota(report, device):
@@ -63,9 +65,9 @@ def prepare(base=None, job=None):
                 break
     if parent is None:
         raise RuntimeError('Need >=512 MiB filesystem/quota headroom for a small job-local environment.')
-    raw = ROOT / 'data/multievent'
+    raw = ROOT / 'data' / EXPERIMENT
     raw.mkdir(parents=True, exist_ok=True)
-    raw_available = require_capacity(raw, 16 * 1024 ** 3)
+    raw_available = require_capacity(raw, (32 if EXPERIMENT == 'event_expansion' else 16) * 1024 ** 3)
     scratch = Path(tempfile.mkdtemp(prefix=f'flood-multievent-{job}-', dir=parent))
     (scratch / '.owned-by-multievent').write_text(job)
     runtime = scratch / 'venv'
@@ -82,7 +84,7 @@ def prepare(base=None, job=None):
               'scratch_free_bytes': shutil.disk_usage(parent).free,
               'raw_quota_and_disk_headroom_bytes': raw_available,
               'raw_files_on_project_filesystem': raw.stat().st_dev == home_device}
-    output = ROOT / 'work/multievent'
+    output = ROOT / 'work' / EXPERIMENT
     output.mkdir(parents=True, exist_ok=True)
     (output / f'runtime-{job}.json').write_text(json.dumps(record, indent=2) + '\n')
     env = {'FLOOD_RAW_DIR': record['raw'], 'FLOOD_VENV': record['venv'],
@@ -92,8 +94,10 @@ def prepare(base=None, job=None):
     return record
 
 
-def preflight():
+def preflight(require_cuda=True):
     packages = ['PIL', 'numpy', 'rasterio', 'shapely', 'pyproj', 'sklearn', 'joblib', 'torch', 'torchvision']
+    if EXPERIMENT == 'event_expansion':
+        packages.append('shapefile')
     versions = {}
     for name in packages:
         module = importlib.import_module(name)
@@ -102,11 +106,12 @@ def preflight():
     from multievent_data import RAW, WORK, specs, sha
     from multievent_train import RoadFocused
     from finetune import RoadModel
-    assert torch.cuda.is_available(), 'CUDA is required for the GPU experiment'
+    assert not require_cuda or torch.cuda.is_available(), 'CUDA is required for the GPU experiment'
+    device = 'cuda' if require_cuda else 'cpu'
     p, _ = specs()
     with torch.inference_mode():
-        model = RoadFocused(pretrained=False).cuda().eval()
-        value = model(torch.zeros(2, 3, 128, 128, device='cuda'), torch.ones(2, 1, 128, 128, device='cuda'))
+        model = RoadFocused(pretrained=False).to(device).eval()
+        value = model(torch.zeros(2, 3, 128, 128, device=device), torch.ones(2, 1, 128, 128, device=device))
         assert value.shape == (2,) and torch.isfinite(value).all()
     for name, original in p['prior_models'].items():
         path = WORK / 'baselines' / (name + ('.joblib' if original.endswith('.joblib') else '.pt'))
@@ -118,18 +123,18 @@ def preflight():
     fitted = joblib.load(WORK / 'baselines/original_post_logistic.joblib')
     import numpy as np
     assert np.isfinite(fitted['head'].decision_function(fitted['reducer'].transform(np.zeros((1, 576), dtype=np.float32)))).all()
-    assert RAW.resolve() == (ROOT / 'data/multievent').resolve()
-    raw_available = require_capacity(RAW, 16 * 1024 ** 3)
-    record = {'packages': versions, 'gpu': torch.cuda.get_device_name(),
+    assert RAW.resolve() == (ROOT / 'data' / EXPERIMENT).resolve()
+    raw_available = require_capacity(RAW, (32 if EXPERIMENT == 'event_expansion' else 16) * 1024 ** 3)
+    record = {'packages': versions, 'gpu': torch.cuda.get_device_name() if require_cuda else None,
               'raw_directory': str(RAW), 'raw_quota_and_disk_headroom_bytes': raw_available,
-              'cuda_forward_verified': True, 'prior_checkpoint_and_logistic_load_verified': True}
+              'cuda_forward_verified': require_cuda, 'prior_checkpoint_and_logistic_load_verified': True}
     (WORK / f'preflight-{os.environ["SLURM_JOB_ID"]}.json').write_text(json.dumps(record, indent=2) + '\n')
     print('ENVIRONMENT PREFLIGHT PASSED ' + json.dumps(record), flush=True)
 
 
 def cleanup():
     job = os.environ['SLURM_JOB_ID']
-    record = json.loads((ROOT / f'work/multievent/runtime-{job}.json').read_text())
+    record = json.loads((ROOT / 'work' / EXPERIMENT / f'runtime-{job}.json').read_text())
     scratch = Path(record['scratch'])
     assert not scratch.is_symlink()
     scratch = scratch.resolve()
@@ -142,6 +147,6 @@ def cleanup():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=['prepare', 'preflight', 'cleanup'])
+    parser.add_argument('stage', choices=['prepare', 'preflight', 'preflight-data', 'cleanup'])
     args = parser.parse_args()
-    {'prepare': prepare, 'preflight': preflight, 'cleanup': cleanup}[args.stage]()
+    {'prepare': prepare, 'preflight': preflight, 'preflight-data': lambda: preflight(False), 'cleanup': cleanup}[args.stage]()

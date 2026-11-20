@@ -83,4 +83,8 @@ Keep at least 450 MiB of free scratch space beyond the 3.34 GB archive. Indexed 
 
 [Read the completed multi-event results](MULTIEVENT_RESULTS.md). Rutgers job 1357150 trained on Germany west plus Harvey and Laura, selected on Ian, and tested once on Michael. Road-focused seeds found 3/3/2 flooded roads in 20 checks, versus 1/0/1 for matched global controls; previous FloodNet seeds found none. Mean focused recall was 44.4% on the six flooded Michael roads. All historical and Michael evaluations remain frozen. [Protocol and training details](MULTIEVENT_PLAN.md). Verify the saved comparison without rerunning training or inference using `python analyze_multievent.py --job 1357150 --verify-only`.
 
+## Expanded validation and new events
+
+[Expanded-event plan](EVENT_EXPANSION_PLAN.md): add Matthew training data, expand validation to all Ian road scenes and Laura, and reserve Florence as a new test. The user authorized reviewed extent-derived road exposure labels for the new source; these have a different label standard from direct road annotations. CPU preparation precedes a dependent six-run GPU comparison. The implementation is verified locally and awaits Rutgers login via `rutgers_expansion.py`; no new training or test score is claimed yet.
+
 SpaceNet imagery and annotations are licensed CC BY-SA 4.0. [SpaceNet 8 data and license](https://www.spacenet.ai/sn8-challenge/) · [Official label preparation](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/data_prep/geojson_prep.py) · [Official image alignment](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/datasets/datasets.py)

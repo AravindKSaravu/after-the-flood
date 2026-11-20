@@ -24,9 +24,11 @@ from shapely import transform as shapely_transform
 from shapely import unary_union
 
 ROOT = Path(__file__).resolve().parent
-SPEC = ROOT / 'results/multievent'
-WORK = ROOT / 'work/multievent'
-RAW = Path(os.environ.get('FLOOD_RAW_DIR', str(ROOT / 'data/multievent'))).resolve()
+EXPERIMENT = os.environ.get('FLOOD_EXPERIMENT', 'multievent')
+assert EXPERIMENT in ('multievent', 'event_expansion')
+SPEC = ROOT / 'results' / EXPERIMENT
+WORK = ROOT / 'work' / EXPERIMENT
+RAW = Path(os.environ.get('FLOOD_RAW_DIR', str(ROOT / 'data' / EXPERIMENT))).resolve()
 
 
 def transform(function, geometry):

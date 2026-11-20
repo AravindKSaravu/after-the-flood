@@ -1,0 +1,151 @@
+{
+  "dataset": "CRASAR/CRASAR-U-DROIDs",
+  "revision": "5b7d32ca39ec441edcf79390c04ff61a34763417",
+  "version": 2,
+  "training_events": [
+    "Germany flood 2021",
+    "Hurricane Harvey 2017",
+    "Hurricane Matthew 2016"
+  ],
+  "train_event_names": [
+    "Germany flood 2021",
+    "Hurricane Harvey 2017",
+    "Hurricane Matthew 2016"
+  ],
+  "validation_event_names": [
+    "Hurricane Ian 2022",
+    "Hurricane Laura 2020"
+  ],
+  "held_out_event": "Hurricane Florence 2018, all three Inundation2Depth sites",
+  "selection_group": "event",
+  "selection": "Mean of full-event AP on Ian and Laura, then mean hits at20. Each event has equal weight.",
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "epochs": 20,
+  "patience": 5,
+  "batch_size": 32,
+  "selection_reason": "Reserve all Florence sites as a new event before target-label inspection/model results. Matthew is new auxiliary training; all Ian road scenes and both Laura scenes expand event-separated validation.",
+  "new_source": {
+    "record": 17308287,
+    "doi": "10.5281/zenodo.17308287",
+    "archive": "Raw Data.zip",
+    "bytes": 13125756399,
+    "md5": "314b586c1d29067c8b5f539560cb3288",
+    "url": "https://zenodo.org/api/records/17308287/files/Raw%20Data.zip/content",
+    "training_sites": [
+      "Lumberton",
+      "Kinston 1",
+      "Kinston 2",
+      "Goldsboro 1",
+      "Goldsboro 2",
+      "Greenville 1",
+      "Greenville 2",
+      "Princeville",
+      "Nichols"
+    ],
+    "test_sites": [
+      "Hancheys Store",
+      "Chinquapin",
+      "Wallace"
+    ],
+    "test_label_standard": "User explicitly authorized reviewed extent-derived road-inundation exposure labels; not road-specific human ground truth or vehicle passability."
+  },
+  "road_source": {
+    "source": "US Census TIGER/Line 2016 all roads, before both new flood events",
+    "counties": [
+      "37155",
+      "37107",
+      "37191",
+      "37147",
+      "37065",
+      "45067",
+      "37141",
+      "37061"
+    ],
+    "mtfcc": [
+      "S1100",
+      "S1200",
+      "S1400"
+    ]
+  },
+  "sampling_step_m": 25,
+  "crop_pixels": 128,
+  "meters_per_pixel": 0.3,
+  "minimum_valid_fraction": 0.85,
+  "minimum_road_length_m": 1,
+  "road_mask_radius_m": 4,
+  "positive_labels": [
+    "Partial Flooding",
+    "Total Flooding",
+    "Passable with Difficulty (Flooding)",
+    "Not Passable (Flooding)"
+  ],
+  "exclude_unknown": [
+    "Not Able To Determine"
+  ],
+  "budget": 20,
+  "aggregation": "Mean crop logits; same unique candidate roads for all checkpoints. One shared budget20 for the complete Florence event.",
+  "derived_road_labels": {
+    "minimum_clipped_length_m": 10,
+    "positive_min_flood_length_m": 5,
+    "positive_min_flood_fraction": 0.1,
+    "negative_flood_length_m": 0,
+    "ambiguous": "Exclude nonzero flood overlaps below positive criteria; do not treat them as clear.",
+    "training_crop_positive_min_flood_length_m": 3,
+    "notes": "CRASAR keeps its original any-flood road target; derived exposure uses conservative extent-overlap rules to reduce one-pixel boundary noise."
+  },
+  "initialization": "Every new run starts from ImageNet. No old model trained on Laura initializes the new models.",
+  "architectures": [
+    "road-focused, unchanged",
+    "matched global all-ones-mask control"
+  ],
+  "frozen_model_selection": "All six chosen hashes fixed before any Florence label processing/scoring. Report all seeds; no test-driven winner selection.",
+  "prior_models": {
+    "original_post_logistic": "work/post.joblib",
+    "Germany_only_2026": "work/finetune/rutgers/1356620-post/best.pt",
+    "frozen_head_2026": "work/repeats/1356789-frozen-2026/best.pt",
+    "FloodNet_2026": "work/expanded/1356821-floodnet/best.pt",
+    "Germany_only_2027": "work/repeats/1356789-tuned-2027/best.pt",
+    "frozen_head_2027": "work/repeats/1356789-frozen-2027/best.pt",
+    "FloodNet_2027": "work/expanded_repeats/1357051-floodnet-2027/best.pt",
+    "Germany_only_2028": "work/repeats/1356789-tuned-2028/best.pt",
+    "frozen_head_2028": "work/repeats/1356789-frozen-2028/best.pt",
+    "FloodNet_2028": "work/expanded_repeats/1357051-floodnet-2028/best.pt",
+    "multievent_road_2026": "work/multievent/rutgers/1357150/runs/road-2026/best.pt",
+    "multievent_road_2027": "work/multievent/rutgers/1357150/runs/road-2027/best.pt",
+    "multievent_road_2028": "work/multievent/rutgers/1357150/runs/road-2028/best.pt",
+    "multievent_global_2026": "work/multievent/rutgers/1357150/runs/global-2026/best.pt",
+    "multievent_global_2027": "work/multievent/rutgers/1357150/runs/global-2027/best.pt",
+    "multievent_global_2028": "work/multievent/rutgers/1357150/runs/global-2028/best.pt"
+  },
+  "prior_sha256": {
+    "original_post_logistic": "a6aea4775855e6c4413e312973405c3f43ddfe49f724d3669e1dabcecb3b9b52",
+    "Germany_only_2026": "47353c66e76a4e32ce74b100761ce610eaca62c529f208db38e52afd851b64ae",
+    "frozen_head_2026": "8d2f1364c8b8742892fb8eeb67fe6a6634c5a78460ff3b7fafea01f17ea155ef",
+    "FloodNet_2026": "f9db8aa21b4f21055919d9c7a7b8140ec7fbb3ae2387f667af9b7d23c1acbfb2",
+    "Germany_only_2027": "7b9c84f19a2d44245cea1cb5a9b42461e0acf1bd19a856ee6ac67d5e6d10d1c1",
+    "frozen_head_2027": "81ae33b15b74e78b6ff0e3b2f29d086c2923e4883b0c7fb8e287421b451e44e7",
+    "FloodNet_2027": "8ea95de6433504fc8345bac3db8a1057b7d3fed9f180da5f20cc3f7e8ea2d110",
+    "Germany_only_2028": "f7972b75c83ef60a73005c8b7530afe83afd5d5acf5c2aa7175a2154adf6f082",
+    "frozen_head_2028": "2a5c40bf31bd1281382b1064599a3b37a4078afe71c10a3e2d119b624b846f90",
+    "FloodNet_2028": "83017afaad4099c7fa3650872147f5bf58eb549b4cfd8741c7d82b2ae8138c78",
+    "multievent_road_2026": "93977f80e6d08e95284a52426686f5f16e53a72a036cc0a112a03296086ffae9",
+    "multievent_road_2027": "c267097e1dba07e9be034cc35d6d08dc58cf072fc695e69ae3478a7d207b6aff",
+    "multievent_road_2028": "811ac81834c303478ba42b3442ea560d7be2df1ccf09724cd483196571cc52f6",
+    "multievent_global_2026": "8b2876190f50fbcf817577c72e228389d6b93cbbff7853fbb0a50b4a6d662c27",
+    "multievent_global_2027": "73748b08cd0cb9aedb728da6e070e00b7308b5a7d3bdb42041bb2ac591550f4f",
+    "multievent_global_2028": "a0b96421495c1ac02d118f03c9fa4d089c17faa2e9579497f75f30d41d29d039"
+  },
+  "historical_files": 3948,
+  "min_raw_headroom_GiB": 32,
+  "test_failure_policy": "Stop if source layout/classes/coverage cannot support the declared event; never substitute another event based on scores.",
+  "protected_events": [
+    "Idalia all imagery",
+    "Michael all imagery",
+    "Ida/Louisiana East",
+    "Germany original validation/test"
+  ]
+}
