@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import hashlib
+import errno
 import json
 import math
 import os
@@ -81,6 +82,8 @@ def download(record, path, p):
             if valid():
                 return
         except OSError as error:
+            if error.errno in (errno.EDQUOT, errno.ENOSPC):
+                raise RuntimeError(f'Raster storage is out of quota/space at {path}: {error}. No retry or alternate test selection.') from error
             print(str(error), flush=True)
         time.sleep(2)
     raise RuntimeError(f'Download checksum failed: {path}')

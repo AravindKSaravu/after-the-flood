@@ -1,0 +1,63 @@
+{
+  "job": "1357137",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "phase": "first raster download, before preprocessing/training",
+  "environment_preflight": {
+    "packages": {
+      "PIL": {
+        "version": "12.0.0",
+        "file": "/tmp/flood-multievent-1357137-w29wl3pg/venv/lib/python3.13/site-packages/PIL/__init__.py"
+      },
+      "numpy": {
+        "version": "2.3.3",
+        "file": "/tmp/flood-multievent-1357137-w29wl3pg/venv/lib/python3.13/site-packages/numpy/__init__.py"
+      },
+      "rasterio": {
+        "version": "1.5.2",
+        "file": "/tmp/flood-multievent-1357137-w29wl3pg/venv/lib/python3.13/site-packages/rasterio/__init__.py"
+      },
+      "shapely": {
+        "version": "2.2.0",
+        "file": "/tmp/flood-multievent-1357137-w29wl3pg/venv/lib/python3.13/site-packages/shapely/__init__.py"
+      },
+      "pyproj": {
+        "version": "3.8.0",
+        "file": "/tmp/flood-multievent-1357137-w29wl3pg/venv/lib/python3.13/site-packages/pyproj/__init__.py"
+      },
+      "sklearn": {
+        "version": "1.9.1",
+        "file": "/tmp/flood-multievent-1357137-w29wl3pg/venv/lib/python3.13/site-packages/sklearn/__init__.py"
+      },
+      "joblib": {
+        "version": "1.5.3",
+        "file": "/common/system/venv/python313/lib/python3.13/site-packages/joblib/__init__.py"
+      },
+      "torch": {
+        "version": "2.13.0+cu126",
+        "file": "/common/system/venv/python313/lib/python3.13/site-packages/torch/__init__.py"
+      },
+      "torchvision": {
+        "version": "0.28.0+cu126",
+        "file": "/common/system/venv/python313/lib/python3.13/site-packages/torchvision/__init__.py"
+      }
+    },
+    "gpu": "NVIDIA RTX A4500",
+    "raw_directory": "/tmp/flood-multievent-1357137-w29wl3pg/raw",
+    "scratch_free_bytes": 94420262912,
+    "cuda_forward_verified": true,
+    "prior_checkpoint_and_logistic_load_verified": true
+  },
+  "exception": "EDQUOT 122: local /tmp per-user hard quota about 2GiB despite filesystem free space about88GiB",
+  "quota_report": {
+    "local_tmp_hard_limit_GiB": 2,
+    "project_users_used_MiB": 13464,
+    "project_users_limit_GiB": 100,
+    "home_used_MiB": 2520,
+    "home_limit_GiB": 50
+  },
+  "new_model_training_completed": false,
+  "existing_evaluations_changed": false,
+  "log_attachment_sha256": "00fe069f7b507d6b6719a46f436c71e9d9e3203dd161865f37aedf0ede46e747",
+  "correction": "Store raw rasters on project volume; verify per-filesystem quota and disk headroom before download; keep small inherited environment on local tmp."
+}
