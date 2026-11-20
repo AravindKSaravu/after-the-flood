@@ -1,0 +1,309 @@
+{
+  "event": "Valencia flood October 2024",
+  "area": "Algemesi, CEMS AOI04 intersected with published GeoEye footprint",
+  "label_standard": "Reviewed CEMS extent-derived road inundation exposure; not direct road/passability annotation",
+  "unit": "100m intervals along each complete source way before any AOI/extent intersections; tails <10m excluded",
+  "roads": 3966,
+  "flooded": 61,
+  "clear": 3905,
+  "prevalence": 0.015380736258194654,
+  "random_expected_hits_at_20": 0.3076147251638931,
+  "maximum_precision_at_20": 1.0,
+  "models": {
+    "original_post_logistic": {
+      "found": 2,
+      "precision_at_20": 0.1,
+      "recall_at_20": 0.03278688524590164,
+      "average_precision": 0.04036792007219281,
+      "top20_unique_source_ways": 18,
+      "distinct_way_found": 2,
+      "distinct_way_precision_at_20": 0.1,
+      "seconds": 36.97176909999689
+    },
+    "Germany_only_2026": {
+      "found": 2,
+      "precision_at_20": 0.1,
+      "recall_at_20": 0.03278688524590164,
+      "average_precision": 0.03655909727731901,
+      "top20_unique_source_ways": 19,
+      "distinct_way_found": 1,
+      "distinct_way_precision_at_20": 0.05,
+      "seconds": 44.31607900001109
+    },
+    "frozen_head_2026": {
+      "found": 2,
+      "precision_at_20": 0.1,
+      "recall_at_20": 0.03278688524590164,
+      "average_precision": 0.04427840951075848,
+      "top20_unique_source_ways": 18,
+      "distinct_way_found": 1,
+      "distinct_way_precision_at_20": 0.05,
+      "seconds": 46.32213259997661
+    },
+    "FloodNet_2026": {
+      "found": 10,
+      "precision_at_20": 0.5,
+      "recall_at_20": 0.16393442622950818,
+      "average_precision": 0.27243449591098307,
+      "top20_unique_source_ways": 15,
+      "distinct_way_found": 5,
+      "distinct_way_precision_at_20": 0.25,
+      "seconds": 49.63163300001179
+    },
+    "Germany_only_2027": {
+      "found": 3,
+      "precision_at_20": 0.15,
+      "recall_at_20": 0.04918032786885246,
+      "average_precision": 0.04253909211810581,
+      "top20_unique_source_ways": 19,
+      "distinct_way_found": 2,
+      "distinct_way_precision_at_20": 0.1,
+      "seconds": 43.286248599993996
+    },
+    "frozen_head_2027": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.01639344262295082,
+      "average_precision": 0.04347611376397642,
+      "top20_unique_source_ways": 18,
+      "distinct_way_found": 1,
+      "distinct_way_precision_at_20": 0.05,
+      "seconds": 44.51813989999937
+    },
+    "FloodNet_2027": {
+      "found": 10,
+      "precision_at_20": 0.5,
+      "recall_at_20": 0.16393442622950818,
+      "average_precision": 0.2798121103458571,
+      "top20_unique_source_ways": 16,
+      "distinct_way_found": 6,
+      "distinct_way_precision_at_20": 0.3,
+      "seconds": 43.06684809998842
+    },
+    "Germany_only_2028": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.01639344262295082,
+      "average_precision": 0.03447187463728146,
+      "top20_unique_source_ways": 19,
+      "distinct_way_found": 1,
+      "distinct_way_precision_at_20": 0.05,
+      "seconds": 48.124757999990834
+    },
+    "frozen_head_2028": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.01639344262295082,
+      "average_precision": 0.036981054227155245,
+      "top20_unique_source_ways": 19,
+      "distinct_way_found": 1,
+      "distinct_way_precision_at_20": 0.05,
+      "seconds": 51.03599740000209
+    },
+    "FloodNet_2028": {
+      "found": 9,
+      "precision_at_20": 0.45,
+      "recall_at_20": 0.14754098360655737,
+      "average_precision": 0.2626088144421713,
+      "top20_unique_source_ways": 14,
+      "distinct_way_found": 5,
+      "distinct_way_precision_at_20": 0.25,
+      "seconds": 44.78051559999585
+    },
+    "multievent_road_2026": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.04834659650291794,
+      "top20_unique_source_ways": 20,
+      "distinct_way_found": 0,
+      "distinct_way_precision_at_20": 0.0,
+      "seconds": 44.54502980000689
+    },
+    "multievent_road_2027": {
+      "found": 11,
+      "precision_at_20": 0.55,
+      "recall_at_20": 0.18032786885245902,
+      "average_precision": 0.3109737229209162,
+      "top20_unique_source_ways": 13,
+      "distinct_way_found": 5,
+      "distinct_way_precision_at_20": 0.25,
+      "seconds": 42.8385729000147
+    },
+    "multievent_road_2028": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.02652206519701401,
+      "top20_unique_source_ways": 20,
+      "distinct_way_found": 0,
+      "distinct_way_precision_at_20": 0.0,
+      "seconds": 40.504598100000294
+    },
+    "multievent_global_2026": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.03399016814277141,
+      "top20_unique_source_ways": 20,
+      "distinct_way_found": 0,
+      "distinct_way_precision_at_20": 0.0,
+      "seconds": 40.04621499998029
+    },
+    "multievent_global_2027": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.024224170698803858,
+      "top20_unique_source_ways": 20,
+      "distinct_way_found": 0,
+      "distinct_way_precision_at_20": 0.0,
+      "seconds": 38.177024500007974
+    },
+    "multievent_global_2028": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.02776513290922154,
+      "top20_unique_source_ways": 20,
+      "distinct_way_found": 0,
+      "distinct_way_precision_at_20": 0.0,
+      "seconds": 43.68403210001998
+    },
+    "expanded_road_2026": {
+      "found": 18,
+      "precision_at_20": 0.9,
+      "recall_at_20": 0.29508196721311475,
+      "average_precision": 0.508681801553349,
+      "top20_unique_source_ways": 11,
+      "distinct_way_found": 14,
+      "distinct_way_precision_at_20": 0.7,
+      "seconds": 45.638036999996984
+    },
+    "expanded_road_2027": {
+      "found": 18,
+      "precision_at_20": 0.9,
+      "recall_at_20": 0.29508196721311475,
+      "average_precision": 0.492413670424667,
+      "top20_unique_source_ways": 11,
+      "distinct_way_found": 13,
+      "distinct_way_precision_at_20": 0.65,
+      "seconds": 38.7759579999838
+    },
+    "expanded_road_2028": {
+      "found": 19,
+      "precision_at_20": 0.95,
+      "recall_at_20": 0.3114754098360656,
+      "average_precision": 0.5164309090610578,
+      "top20_unique_source_ways": 10,
+      "distinct_way_found": 14,
+      "distinct_way_precision_at_20": 0.7,
+      "seconds": 40.09153009997681
+    },
+    "expanded_global_2026": {
+      "found": 17,
+      "precision_at_20": 0.85,
+      "recall_at_20": 0.2786885245901639,
+      "average_precision": 0.4576684830763273,
+      "top20_unique_source_ways": 11,
+      "distinct_way_found": 10,
+      "distinct_way_precision_at_20": 0.5,
+      "seconds": 40.95998389998567
+    },
+    "expanded_global_2027": {
+      "found": 18,
+      "precision_at_20": 0.9,
+      "recall_at_20": 0.29508196721311475,
+      "average_precision": 0.4596486384436142,
+      "top20_unique_source_ways": 10,
+      "distinct_way_found": 11,
+      "distinct_way_precision_at_20": 0.55,
+      "seconds": 48.60747919999994
+    },
+    "expanded_global_2028": {
+      "found": 16,
+      "precision_at_20": 0.8,
+      "recall_at_20": 0.26229508196721313,
+      "average_precision": 0.4763490168594603,
+      "top20_unique_source_ways": 11,
+      "distinct_way_found": 12,
+      "distinct_way_precision_at_20": 0.6,
+      "seconds": 39.48252679998404
+    }
+  },
+  "groups": {
+    "Germany_only": {
+      "found_by_seed": [
+        2,
+        3,
+        1
+      ],
+      "mean_precision_at_20": 0.09999999999999999,
+      "mean_recall_at_20": 0.03278688524590164,
+      "mean_average_precision": 0.03785668801090209
+    },
+    "frozen_head": {
+      "found_by_seed": [
+        2,
+        1,
+        1
+      ],
+      "mean_precision_at_20": 0.06666666666666667,
+      "mean_recall_at_20": 0.02185792349726776,
+      "mean_average_precision": 0.04157852583396338
+    },
+    "FloodNet": {
+      "found_by_seed": [
+        10,
+        10,
+        9
+      ],
+      "mean_precision_at_20": 0.48333333333333334,
+      "mean_recall_at_20": 0.15846994535519124,
+      "mean_average_precision": 0.27161847356633717
+    },
+    "multievent_road": {
+      "found_by_seed": [
+        0,
+        11,
+        0
+      ],
+      "mean_precision_at_20": 0.18333333333333335,
+      "mean_recall_at_20": 0.06010928961748634,
+      "mean_average_precision": 0.12861412820694937
+    },
+    "multievent_global": {
+      "found_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean_precision_at_20": 0.0,
+      "mean_recall_at_20": 0.0,
+      "mean_average_precision": 0.028659823916932267
+    },
+    "expanded_road": {
+      "found_by_seed": [
+        18,
+        18,
+        19
+      ],
+      "mean_precision_at_20": 0.9166666666666666,
+      "mean_recall_at_20": 0.3005464480874317,
+      "mean_average_precision": 0.5058421270130246
+    },
+    "expanded_global": {
+      "found_by_seed": [
+        17,
+        18,
+        16
+      ],
+      "mean_precision_at_20": 0.85,
+      "mean_recall_at_20": 0.27868852459016397,
+      "mean_average_precision": 0.4645553794598006
+    }
+  },
+  "device": "CPU",
+  "training_performed": false,
+  "evaluated_utc": "2026-11-20T21:10:50.682006+00:00"
+}

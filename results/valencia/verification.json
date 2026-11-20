@@ -1,0 +1,32 @@
+{
+  "historical_result_files_unchanged": 4008,
+  "checkpoint_hashes_unchanged": 22,
+  "rankings_audited": 22,
+  "same_candidates_and_labels": true,
+  "counts_ranks_sort_top20_and_independent_ap": true,
+  "protocol_and_prepared_inputs_locked": true,
+  "no_training_or_checkpoint_selection": true,
+  "protocol_sha256": "6aa77a1a767d247899e4164272951cda8bfdd979cda2814d8668ad31538e242f",
+  "input_manifest_sha256": "005bff82fd2bf354b2df70a16a0979e1883da2be3b054a016dbb5f9438d1c3c2",
+  "development_separation": {
+    "train": {
+      "rows": 2037,
+      "events": [
+        "Germany flood 2021",
+        "Hurricane Harvey 2017",
+        "Hurricane Matthew 2016"
+      ],
+      "manifest_sha256": "6557ef46d7ae0813bd6f9bbfeda7c90b97878022c33c739d1652f51945f2332f",
+      "overlapping_segment_ids": 0
+    },
+    "validation": {
+      "rows": 17364,
+      "events": [
+        "Hurricane Ian 2022",
+        "Hurricane Laura 2020"
+      ],
+      "manifest_sha256": "47dcc87a09406fb27649948682f31bb90689c65b2ae83b50f5cb60b823e38b73",
+      "overlapping_segment_ids": 0
+    }
+  }
+}

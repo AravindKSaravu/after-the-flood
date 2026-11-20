@@ -4,6 +4,12 @@ Rank known road segments for verification using before-and-after SpaceNet 8 imag
 
 [Start with the project overview and results](OVERVIEW.md).
 
+## Latest independent event: Valencia
+
+[Read the full new-event comparison](VALENCIA_RESULTS.md). All 22 saved post-event checkpoints scored 3,966 untouched Algemesí road segments, including 61 mapped flood exposures. Expanded road-focused seeds found 18/18/19 in 20 checks (91.7% mean), versus 17/18/16 for matched global controls (85.0%) and 10/10/9 for FloodNet-assisted models (48.3%). Restricting the queue to one checked segment per source road gives mean precisions of 68.3%, 55.0% and 26.7%. These are extent-derived exposure targets and correlated 100 m units on one event, not verified passability or universal accuracy.
+
+The protocol, inputs and checkpoints were fixed before inference. All 4,008 earlier result hashes matched. [Protocol](VALENCIA_TEST_PLAN.md), [visual error review](results/valencia/review/README.md), and [comparison chart](results/valencia/comparison.png). Audit the completed study using local source/checkpoint caches with `python valencia_test.py audit`; do not rerun completed inference. Optional source-inspection/figure dependencies are in `requirements-analysis.txt`.
+
 ## Run on Windows
 
 From this folder with Python 3.13:

@@ -1,5 +1,15 @@
 # After the Flood
 
+## Latest milestone: independent Valencia comparison
+
+- Selected EMSR773 AOI04 Algemesí, Spain, after label-only feasibility checks. GeoEye-1 RGB and CEMS polygons use the 31 October 2024 acquisition around 10:22 UTC. OSM road geometry predates the flood (28 October). See VALENCIA_TEST_PLAN.md.
+- Cut 100 m road units before flood intersections. Require 95% observed length; positives need at least 5 m and 10% current-flood overlap; clear targets have zero flood/trace overlap. Exclude ambiguous targets, tagged bridges/tunnels and duplicate physical lines. Units differ from earlier whole-source-road tests and neighboring units are correlated. Targets describe mapped exposure, not passability truth.
+- The protocol froze all 4,008 prior result-file hashes, all 22 checkpoints, source bytes, candidates and rules before inference. No fitting or selection uses Valencia. Native RGB GSD is approximately 0.75–0.76 m, delivered on a 0.305 m grid and resampled to the existing 0.3 m grid. Resampling does not create native detail.
+- One CPU comparison scored 3,966 segments: 61 positive, 3,905 clear, 15,932 crops and 1,096 source ways. Positives belong to 25 ways. Expanded focused seeds found 18/18/19 in 20 (91.7% mean precision, AP 0.506), matched global controls 17/18/16 (85.0%, AP 0.465), and FloodNet 10/10/9 (48.3%). Original post-event found 2/20. The mean focused/global difference was 6.7 percentage points; no checkpoint was chosen using the test.
+- The pre-inference supplement limits the queue to one checked segment per source way: focused 14/13/14 (68.3%), global 10/11/12 (55.0%), FloodNet 5/6/5 (26.7%). Report this alongside the 91.7% segment result. Three seeds reuse one event.
+- Independent audits passed all 22 full rankings, top-20 and distinct-source-road exports, ID/label equality, sorting, AP, all 4,008 historical hashes, all 22 checkpoint hashes, and training/validation event/ID separation. Prior Florence verification passed without changes. Raw sources, checkpoint files and packed crops remain locally outside Git; exact manifests, hashes, protocol, figures and selected evidence are tracked.
+- Ten reviewed examples distinguish gains, complementary old-model hits, false alarms and localized partial-road misses. Some mapped positives border visibly dry pavement; preserve these proxy-target disagreements. See VALENCIA_RESULTS.md and results/valencia/review/README.md. Current state: COMPLETE AND FROZEN, with results/valencia/frozen_outputs.json locking the new outputs. Keep Valencia outside future fitting and selection. Next: directly checked local road targets across events; investigate localized pooling on development data and use a different untouched event for the next test.
+
 Rank known roads for verification after a flood using labeled historical imagery. The decision budget is 20 segments. The research comparison is image change versus a frozen post-event encoder versus the same encoder with paired imagery.
 
 ## Architecture

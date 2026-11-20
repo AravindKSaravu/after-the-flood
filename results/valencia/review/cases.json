@@ -1,0 +1,179 @@
+[
+  {
+    "kind": "road_only_hit",
+    "segment_id": "osm/409810267:15",
+    "label": 1,
+    "source_road_id": 409810267,
+    "length_m": 99.99999999982944,
+    "flood_length_m": 56.112210917995235,
+    "tags": {
+      "highway": "track"
+    },
+    "ranks": {
+      "original_post_logistic": 438,
+      "expanded_road_2026": 1,
+      "expanded_global_2026": 1
+    },
+    "image": "review/road_only_hit_409810267_15.jpg"
+  },
+  {
+    "kind": "road_only_hit",
+    "segment_id": "osm/234563929:30",
+    "label": 1,
+    "source_road_id": 234563929,
+    "length_m": 99.99999999989967,
+    "flood_length_m": 82.1448765564014,
+    "tags": {
+      "highway": "track",
+      "tracktype": "grade2"
+    },
+    "ranks": {
+      "original_post_logistic": 23,
+      "expanded_road_2026": 3,
+      "expanded_global_2026": 2
+    },
+    "image": "review/road_only_hit_234563929_30.jpg"
+  },
+  {
+    "kind": "focused_only_vs_global",
+    "segment_id": "osm/326328778:0",
+    "label": 1,
+    "source_road_id": 326328778,
+    "length_m": 100.00000000002325,
+    "flood_length_m": 81.66973945508077,
+    "tags": {
+      "highway": "tertiary"
+    },
+    "ranks": {
+      "original_post_logistic": 2611,
+      "expanded_road_2026": 12,
+      "expanded_global_2026": 26
+    },
+    "image": "review/focused_only_vs_global_326328778_0.jpg"
+  },
+  {
+    "kind": "focused_only_vs_global",
+    "segment_id": "osm/234774663:13",
+    "label": 1,
+    "source_road_id": 234774663,
+    "length_m": 100.0000000000445,
+    "flood_length_m": 100.0000000000445,
+    "tags": {
+      "highway": "unclassified"
+    },
+    "ranks": {
+      "original_post_logistic": 3879,
+      "expanded_road_2026": 13,
+      "expanded_global_2026": 46
+    },
+    "image": "review/focused_only_vs_global_234774663_13.jpg"
+  },
+  {
+    "kind": "global_only_vs_focused",
+    "segment_id": "osm/235134732:1",
+    "label": 1,
+    "source_road_id": 235134732,
+    "length_m": 100.00000000025116,
+    "flood_length_m": 25.497767778153285,
+    "tags": {
+      "highway": "track",
+      "tracktype": "grade2"
+    },
+    "ranks": {
+      "original_post_logistic": 1069,
+      "expanded_road_2026": 23,
+      "expanded_global_2026": 19
+    },
+    "image": "review/global_only_vs_focused_235134732_1.jpg"
+  },
+  {
+    "kind": "original_only_hit",
+    "segment_id": "osm/822679848:0",
+    "label": 1,
+    "source_road_id": 822679848,
+    "length_m": 48.90723278288602,
+    "flood_length_m": 38.69446754112686,
+    "tags": {
+      "highway": "track",
+      "tracktype": "grade3"
+    },
+    "ranks": {
+      "original_post_logistic": 10,
+      "expanded_road_2026": 286,
+      "expanded_global_2026": 294
+    },
+    "image": "review/original_only_hit_822679848_0.jpg"
+  },
+  {
+    "kind": "road_false_alarm",
+    "segment_id": "osm/1068865084:0",
+    "label": 0,
+    "source_road_id": 1068865084,
+    "length_m": 17.482440581628083,
+    "flood_length_m": 0.0,
+    "tags": {
+      "highway": "residential",
+      "name": "Carrer Muralla Llarga",
+      "name:ca": "Carrer Muralla Llarga"
+    },
+    "ranks": {
+      "original_post_logistic": 12,
+      "expanded_road_2026": 14,
+      "expanded_global_2026": 9
+    },
+    "image": "review/road_false_alarm_1068865084_0.jpg"
+  },
+  {
+    "kind": "road_false_alarm",
+    "segment_id": "osm/83607074:2",
+    "label": 0,
+    "source_road_id": 83607074,
+    "length_m": 33.776600835748596,
+    "flood_length_m": 0.0,
+    "tags": {
+      "highway": "residential",
+      "name": "Camí dels Molins",
+      "name:ca": "Camí dels Molins"
+    },
+    "ranks": {
+      "original_post_logistic": 3159,
+      "expanded_road_2026": 20,
+      "expanded_global_2026": 542
+    },
+    "image": "review/road_false_alarm_83607074_2.jpg"
+  },
+  {
+    "kind": "road_low_ranked_positive",
+    "segment_id": "osm/409810257:7",
+    "label": 1,
+    "source_road_id": 409810257,
+    "length_m": 100.00000000012747,
+    "flood_length_m": 16.37381635633439,
+    "tags": {
+      "highway": "service"
+    },
+    "ranks": {
+      "original_post_logistic": 2693,
+      "expanded_road_2026": 3660,
+      "expanded_global_2026": 2710
+    },
+    "image": "review/road_low_ranked_positive_409810257_7.jpg"
+  },
+  {
+    "kind": "road_low_ranked_positive",
+    "segment_id": "osm/152975823:31",
+    "label": 1,
+    "source_road_id": 152975823,
+    "length_m": 77.9532562043678,
+    "flood_length_m": 14.49065025713385,
+    "tags": {
+      "highway": "unclassified"
+    },
+    "ranks": {
+      "original_post_logistic": 3803,
+      "expanded_road_2026": 3482,
+      "expanded_global_2026": 3339
+    },
+    "image": "review/road_low_ranked_positive_152975823_31.jpg"
+  }
+]

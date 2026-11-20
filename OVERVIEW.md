@@ -1,6 +1,8 @@
 # Project at a glance
 
-**After the Flood** helps a mapping analyst choose which 20 known road segments to inspect first using historical satellite imagery. It assigns each segment a ranking score for possible inundation. The target is the published SpaceNet 8 road-level flood label.
+**After the Flood** helps a mapping analyst choose which 20 known road segments to inspect first using historical imagery. It assigns each segment a ranking score for possible inundation. Original benchmarks use SpaceNet8 road-level flood labels; later studies use CRASAR road annotations or explicitly identified extent-derived exposure targets.
+
+The latest [independent Valencia test](VALENCIA_RESULTS.md) compares22 frozen checkpoints on 3,966 road segments,61 mapped positive. Expanded focused models found18/18/19 in 20 checks (91.7% mean), matched global controls17/18/16 (85.0%), and FloodNet10/10/9 (48.3%). With one checked segment per source road, means are68.3%,55.0% and 26.7%. The 61 positive segments belong to 25 source ways. This is evidence on one new event and label standard; it does not establish verified road passability or universal accuracy. All previous evaluations remain frozen.
 
 ## What it does
 

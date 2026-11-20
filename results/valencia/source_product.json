@@ -1,0 +1,190 @@
+{
+  "id": 1238,
+  "type": "DEL",
+  "monitoring": false,
+  "monitoringNumber": 0,
+  "feasible": true,
+  "images": [
+    {
+      "uuid": "22da1807-8a19-4c22-bb45-c899aeda2a0b",
+      "new": true,
+      "sensorType": "optical",
+      "sensorName": "GeoEye-1",
+      "resolutionClass": "VHR2",
+      "acquisitionTime": "2024-10-31T10:22:00",
+      "fileName": "EMSR773_AOI04_DEL_PRODUCT_GEOEYE1_20241031_1022_ORTHO.tif"
+    }
+  ],
+  "stats": {
+    "Built-up": {
+      "Cemetery": {
+        "unit": "ha",
+        "total": 10.2,
+        "affected": 0.2
+      },
+      "Industrial buildings": {
+        "unit": "ha",
+        "total": 523.6,
+        "affected": 137.6
+      },
+      "Residential Buildings": {
+        "unit": "ha",
+        "total": 733.8,
+        "affected": 51.7
+      },
+      "School, university and research buildings": {
+        "unit": "ha",
+        "total": 21.2,
+        "affected": 4.6
+      }
+    },
+    "Land use": {
+      "Other": {
+        "unit": "ha",
+        "total": 2674.0,
+        "affected": 429.4
+      },
+      "Pastures ": {
+        "unit": "ha",
+        "total": 74.6,
+        "affected": 27.3
+      },
+      "Arable land": {
+        "unit": "ha",
+        "total": 120.5,
+        "affected": 0.8
+      },
+      "Inland wetlands ": {
+        "unit": "ha",
+        "total": 61.6,
+        "affected": 31.1
+      },
+      "Permanent crops ": {
+        "unit": "ha",
+        "total": 15637.1,
+        "affected": 454.3
+      },
+      "Heterogeneous agricultural areas ": {
+        "unit": "ha",
+        "total": 2448.1,
+        "affected": 46.2
+      },
+      "Open spaces with little or no vegetation": {
+        "unit": "ha",
+        "total": 89.0,
+        "affected": 72.4
+      },
+      "Shrub and/or herbaceous vegetation association": {
+        "unit": "ha",
+        "total": 1958.3,
+        "affected": 110.8
+      }
+    },
+    "Facilities": {
+      "Dams": {
+        "unit": "km",
+        "total": 0.3,
+        "affected": 0.2
+      },
+      "Sport and recreation constructions": {
+        "unit": "ha",
+        "total": 89.2,
+        "affected": 19.6
+      },
+      "Long-distance pipelines, communication and electricity lines": {
+        "unit": "km",
+        "total": 126.6,
+        "affected": 4.6
+      }
+    },
+    "Flood trace": {
+      "None": {
+        "unit": "ha",
+        "total": 603.4
+      }
+    },
+    "Flooded area": {
+      "None": {
+        "unit": "ha",
+        "total": 568.8
+      }
+    },
+    "Transportation": {
+      "Subway": {
+        "unit": "km",
+        "total": 16.8,
+        "affected": 0.5
+      },
+      "Highways": {
+        "unit": "km",
+        "total": 82.7,
+        "affected": 2.1
+      },
+      "Cart Track": {
+        "unit": "km",
+        "total": 791.0,
+        "affected": 26.1
+      },
+      "Local Road": {
+        "unit": "km",
+        "total": 515.9,
+        "affected": 74.5
+      },
+      "Primary Road": {
+        "unit": "km",
+        "total": 70.7,
+        "affected": 4.6
+      },
+      "Secondary Road": {
+        "unit": "km",
+        "total": 28.5,
+        "affected": 2.6
+      },
+      "Long-distance railways": {
+        "unit": "km",
+        "total": 31.2,
+        "affected": 5.9
+      }
+    },
+    "Estimated population": {
+      "None": {
+        "unit": "",
+        "total": 87000,
+        "affected": 11000
+      }
+    }
+  },
+  "mapsCount": 4,
+  "activationCode": "EMSR773",
+  "aoiName": "Algemesi",
+  "aoiNumber": 4,
+  "extent": "POLYGON ((-0.591369 39.298917, -0.389124 39.281484, -0.401974 39.163119, -0.59835 39.176363, -0.591369 39.298917))",
+  "expectedDelivery": "2024-10-31T19:03:00",
+  "layers": [
+    {
+      "name": "EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_GEOEYE1_20241031_1022_ORTHO.tif",
+      "format": "cog"
+    },
+    {
+      "name": "EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_floodDepthA_v1_VT",
+      "format": "vt",
+      "sld": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_floodDepthA_v1.sld",
+      "json": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_floodDepthA_v1.json"
+    },
+    {
+      "name": "EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_observedEventA_v1_VT",
+      "format": "vt",
+      "sld": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_observedEventA_v1.sld",
+      "json": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_observedEventA_v1.json"
+    }
+  ],
+  "downloadPath": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR773/AOI04/DEL_PRODUCT/EMSR773_AOI04_DEL_PRODUCT_v1.zip",
+  "version": {
+    "uuid": "854e5af1-2a07-467e-b9fb-a47a69c620a8",
+    "number": 1,
+    "reason": "",
+    "deliveryTime": "2024-10-31T19:18:00.565475",
+    "lastUpdateTime": null,
+    "statusCode": "F"
+  }
+}

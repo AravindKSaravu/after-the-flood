@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-20T20:54:55.076652+00:00",
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.3",
+  "device": "CPU",
+  "threads": 4,
+  "source_sha256": {
+    "valencia_test.py": "9ec700d6d1baff4c3d665f0f26e09d592892d5e2a5661c86c9a6c461eedca63d",
+    "multievent_train.py": "aed4083e9c1fd89e060bb239b1bb78a6689e8752cedddeaa6acd7a1c9011459c",
+    "finetune.py": "5c307b41cb850ad750713f648f0bb1001917d0560b5eee63c6eef1fc4588e5e9"
+  },
+  "supplement_sha256": "0c4c905a8c37552ab6bfff59b6957700ac08915d22f0a077609471a471cb996c"
+}

@@ -1,0 +1,189 @@
+{
+  "families": [
+    {
+      "name": "original_post_logistic",
+      "label": "Original post-event",
+      "members": [
+        "original_post_logistic"
+      ],
+      "found": [
+        2
+      ],
+      "mean_precision": 0.1,
+      "mean_recall": 0.03278688524590164,
+      "mean_ap": 0.04036792007219281,
+      "distinct_found": [
+        2
+      ],
+      "mean_distinct_precision": 0.1
+    },
+    {
+      "name": "Germany_only",
+      "label": "Germany fine-tune",
+      "members": [
+        "Germany_only_2026",
+        "Germany_only_2027",
+        "Germany_only_2028"
+      ],
+      "found": [
+        2,
+        3,
+        1
+      ],
+      "mean_precision": 0.09999999999999999,
+      "mean_recall": 0.03278688524590164,
+      "mean_ap": 0.03785668801090209,
+      "distinct_found": [
+        1,
+        2,
+        1
+      ],
+      "mean_distinct_precision": 0.06666666666666667
+    },
+    {
+      "name": "frozen_head",
+      "label": "Frozen encoder control",
+      "members": [
+        "frozen_head_2026",
+        "frozen_head_2027",
+        "frozen_head_2028"
+      ],
+      "found": [
+        2,
+        1,
+        1
+      ],
+      "mean_precision": 0.06666666666666667,
+      "mean_recall": 0.02185792349726776,
+      "mean_ap": 0.04157852583396338,
+      "distinct_found": [
+        1,
+        1,
+        1
+      ],
+      "mean_distinct_precision": 0.05000000000000001
+    },
+    {
+      "name": "FloodNet",
+      "label": "FloodNet + Germany",
+      "members": [
+        "FloodNet_2026",
+        "FloodNet_2027",
+        "FloodNet_2028"
+      ],
+      "found": [
+        10,
+        10,
+        9
+      ],
+      "mean_precision": 0.48333333333333334,
+      "mean_recall": 0.15846994535519124,
+      "mean_ap": 0.27161847356633717,
+      "distinct_found": [
+        5,
+        6,
+        5
+      ],
+      "mean_distinct_precision": 0.26666666666666666
+    },
+    {
+      "name": "multievent_road",
+      "label": "Earlier multi-event: road",
+      "members": [
+        "multievent_road_2026",
+        "multievent_road_2027",
+        "multievent_road_2028"
+      ],
+      "found": [
+        0,
+        11,
+        0
+      ],
+      "mean_precision": 0.18333333333333335,
+      "mean_recall": 0.06010928961748634,
+      "mean_ap": 0.12861412820694937,
+      "distinct_found": [
+        0,
+        5,
+        0
+      ],
+      "mean_distinct_precision": 0.08333333333333333
+    },
+    {
+      "name": "multievent_global",
+      "label": "Earlier multi-event: global",
+      "members": [
+        "multievent_global_2026",
+        "multievent_global_2027",
+        "multievent_global_2028"
+      ],
+      "found": [
+        0,
+        0,
+        0
+      ],
+      "mean_precision": 0.0,
+      "mean_recall": 0.0,
+      "mean_ap": 0.028659823916932267,
+      "distinct_found": [
+        0,
+        0,
+        0
+      ],
+      "mean_distinct_precision": 0.0
+    },
+    {
+      "name": "expanded_road",
+      "label": "Expanded multi-event: road",
+      "members": [
+        "expanded_road_2026",
+        "expanded_road_2027",
+        "expanded_road_2028"
+      ],
+      "found": [
+        18,
+        18,
+        19
+      ],
+      "mean_precision": 0.9166666666666666,
+      "mean_recall": 0.3005464480874317,
+      "mean_ap": 0.5058421270130246,
+      "distinct_found": [
+        14,
+        13,
+        14
+      ],
+      "mean_distinct_precision": 0.6833333333333332
+    },
+    {
+      "name": "expanded_global",
+      "label": "Expanded multi-event: global",
+      "members": [
+        "expanded_global_2026",
+        "expanded_global_2027",
+        "expanded_global_2028"
+      ],
+      "found": [
+        17,
+        18,
+        16
+      ],
+      "mean_precision": 0.85,
+      "mean_recall": 0.27868852459016397,
+      "mean_ap": 0.4645553794598006,
+      "distinct_found": [
+        10,
+        11,
+        12
+      ],
+      "mean_distinct_precision": 0.5499999999999999
+    }
+  ],
+  "seed_order": [
+    2026,
+    2027,
+    2028
+  ],
+  "road_minus_global_precision_percentage_points": 6.666666666666665,
+  "interpretation": "Descriptive seed comparison on one event; no checkpoint chosen using test scores."
+}

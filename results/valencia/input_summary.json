@@ -1,0 +1,12 @@
+{
+  "roads": 3966,
+  "flooded": 61,
+  "clear": 3905,
+  "crops": 15932,
+  "unique_source_ways": 1096,
+  "positive_source_ways": 25,
+  "exclusions": {
+    "invalid_crop": 62,
+    "no_eligible_crop": 1
+  }
+}

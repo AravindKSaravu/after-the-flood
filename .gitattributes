@@ -1,2 +1,7 @@
 /results/** -text whitespace=cr-at-eol
 *.sbatch text eol=lf
+# Preserve the byte hashes recorded for the frozen Valencia inference sources.
+/valencia_test.py text eol=lf
+/multievent_train.py text eol=lf
+/finetune.py text eol=crlf
+/analyze_valencia.py text eol=lf

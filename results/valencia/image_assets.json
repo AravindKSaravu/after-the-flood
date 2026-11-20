@@ -1,0 +1,38 @@
+[
+  {
+    "path": "data/valencia/30_120020123021_1050050090DE8700-visual.tif",
+    "url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123021/2024-10-31/1050050090DE8700-visual.tif",
+    "sha256": "246220bf2da2aaf392a437e0e70d5cc36d9f9265a303aac4350cc69d5ea62e23",
+    "metadata_url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123021/2024-10-31/1050050090DE8700.json"
+  },
+  {
+    "path": "data/valencia/30_120020123023_1050050090DE8700-visual.tif",
+    "url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123023/2024-10-31/1050050090DE8700-visual.tif",
+    "sha256": "41d4db2d28ab6afdc57cbd98fadf7380b65367799b25ac2c2337a44db8ba79fe",
+    "metadata_url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123023/2024-10-31/1050050090DE8700.json"
+  },
+  {
+    "path": "data/valencia/30_120020123030_1050050090DE8700-visual.tif",
+    "url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123030/2024-10-31/1050050090DE8700-visual.tif",
+    "sha256": "d20b91bcb035495c734985c03e059b199611bcea4fd94cea5ece8b16c0965642",
+    "metadata_url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123030/2024-10-31/1050050090DE8700.json"
+  },
+  {
+    "path": "data/valencia/30_120020123031_1050050090DE8700-visual.tif",
+    "url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123031/2024-10-31/1050050090DE8700-visual.tif",
+    "sha256": "2bd03ac3fea3eb7beca522aa4e6a1c5e69ee6506ff1431a97cfd141ca1949d78",
+    "metadata_url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123031/2024-10-31/1050050090DE8700.json"
+  },
+  {
+    "path": "data/valencia/30_120020123032_1050050090DE8700-visual.tif",
+    "url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123032/2024-10-31/1050050090DE8700-visual.tif",
+    "sha256": "26d9c71993813b8c5fc923ffea52d001ae03a156967c6faf3045de46f07f06a0",
+    "metadata_url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123032/2024-10-31/1050050090DE8700.json"
+  },
+  {
+    "path": "data/valencia/30_120020123033_1050050090DE8700-visual.tif",
+    "url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123033/2024-10-31/1050050090DE8700-visual.tif",
+    "sha256": "f9cab252eb838eea825c89f7c5eba094e77fece65c59bd648d6f9094de3cd6a9",
+    "metadata_url": "https://maxar-opendata.s3.amazonaws.com/events/Floods-Spain-Oct24/ard/30/120020123033/2024-10-31/1050050090DE8700.json"
+  }
+]

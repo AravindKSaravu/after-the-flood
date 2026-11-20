@@ -1,0 +1,8 @@
+{
+  "frozen_utc": "2026-11-20T20:54:44.306346+00:00",
+  "before_inference": true,
+  "reason": "QA and input summary show that 61 positive segments belong to 25 source ways, so adjacent segments can overstate the diversity of a 20-check shortlist.",
+  "secondary_sensitivity": "Walk each frozen model ranking and retain only the first segment per source OSM way until 20 checks are filled. Count the selected SEGMENT labels, never give credit for a different flooded portion of that way. No refitting, alternative aggregation, AP, or winner selection.",
+  "primary_unchanged": "Primary ranking still allows all 100m units and reports P20, recall20 and AP.",
+  "qa": "Lossless packed RGB/geometry masks; CEMS clouds/unobserved pixels neutralized; flood polygons absent from inputs. Original mapping source metadata states 2m label-image resolution, introducing boundary uncertainty relative to the pansharpened model input."
+}
