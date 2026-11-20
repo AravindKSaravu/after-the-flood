@@ -53,6 +53,14 @@ The overlays show the visible evidence. The explanations are hypotheses about th
 
 - Audited the Louisiana shortlist difference from frozen ranks. Nine flooded segments were shared, three were paired-only, and two were post-event-only. Regenerated aligned evidence for all ten unique shortlist picks in `results/louisiana/review/` and verified both evaluations by hash.
 
+### Rutgers GPU setup
+
+- Connected to Rutgers CS WebLogin as aks291 and opened iLab1. Slurm successfully allocated an NVIDIA RTX A4500. Rutgers Python 3.13 supplies PyTorch 2.13.0+cu126.
+- Added finetune.py, train_ilab.sbatch, and ILAB.md. Both post-event and paired training paths completed one CPU epoch with validation and checkpoint exports. The GPU experiment fine-tunes the encoder's last three blocks with early stopping on the original Germany validation group.
+- Packaged the 592 eligible Germany development roads and their crops for transfer. Both published evaluation hash sets were verified against the original audit.
+
+- Rutgers Slurm job 1356620 completed successfully with exit code 0:0 in 1 minute 12 seconds on iLab2 with an RTX A4500. Both runs saved best.pt, config.json, history.json, and validation_predictions.csv under /common/users/aks291/after-the-flood/work/finetune/1356620-post and 1356620-paired. Artifacts currently reside on Rutgers storage.
+
 ## Next steps
 
 - If extending the comparison, predefine the next evaluation area and retain both published region results.
