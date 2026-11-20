@@ -1,0 +1,20 @@
+{
+  "rows_by_event_label": [
+    {
+      "event": "Hurricane Ian 2022",
+      "label": 0,
+      "count": 1536
+    },
+    {
+      "event": "Hurricane Ian 2022",
+      "label": 1,
+      "count": 5
+    }
+  ],
+  "duplicates_excluded": [],
+  "roads": 1541,
+  "flooded": 5,
+  "crops": 2309,
+  "manifest_sha256": "3c74a3b81593bd0dc69b7656d5ad2c64d4cc95c8a94939aa64d66aa66df16234",
+  "maximum_precision_at_20": 0.25
+}

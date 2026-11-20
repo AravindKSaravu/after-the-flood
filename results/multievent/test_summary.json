@@ -1,0 +1,20 @@
+{
+  "rows_by_event_label": [
+    {
+      "event": "Hurricane Michael 2018",
+      "label": 0,
+      "count": 276
+    },
+    {
+      "event": "Hurricane Michael 2018",
+      "label": 1,
+      "count": 6
+    }
+  ],
+  "duplicates_excluded": [],
+  "roads": 282,
+  "flooded": 6,
+  "crops": 705,
+  "manifest_sha256": "28b6e03ed8b8b00085dd590bbe8c71bc59508b07f958d13b41e0bd76fa02f7d5",
+  "maximum_precision_at_20": 0.3
+}

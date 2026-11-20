@@ -1,0 +1,40 @@
+{
+  "rows_by_event_label": [
+    {
+      "event": "Germany flood 2021",
+      "label": 0,
+      "count": 290
+    },
+    {
+      "event": "Germany flood 2021",
+      "label": 1,
+      "count": 95
+    },
+    {
+      "event": "Hurricane Harvey 2017",
+      "label": 0,
+      "count": 270
+    },
+    {
+      "event": "Hurricane Harvey 2017",
+      "label": 1,
+      "count": 256
+    },
+    {
+      "event": "Hurricane Laura 2020",
+      "label": 0,
+      "count": 602
+    },
+    {
+      "event": "Hurricane Laura 2020",
+      "label": 1,
+      "count": 28
+    }
+  ],
+  "duplicates_excluded": [],
+  "roads": 1541,
+  "flooded": 379,
+  "crops": 4602,
+  "manifest_sha256": "dcb3d0b7f97445d2ce1da7e087a791d755f0fc0ae886e2cd0c5cf145bb380480",
+  "maximum_precision_at_20": 1.0
+}

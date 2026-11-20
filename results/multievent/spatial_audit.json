@@ -1,0 +1,106 @@
+{
+  "scene_bounds": [
+    {
+      "scene": "090403-Lancaster-Canyon-Gate",
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "bounds_wgs84": [
+        -95.74478112643199,
+        29.70773145716164,
+        -95.72616467063713,
+        29.713952051237165
+      ]
+    },
+    {
+      "scene": "090401-DMS-Assessment-Westpark",
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "bounds_wgs84": [
+        -95.7313123518853,
+        29.703942467564826,
+        -95.728281052361,
+        29.707281772869585
+      ]
+    },
+    {
+      "scene": "090302-Pecan-Grove-Levee",
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "bounds_wgs84": [
+        -95.74472716372051,
+        29.60451281318977,
+        -95.71868839364761,
+        29.645201595798387
+      ]
+    },
+    {
+      "scene": "10132018-MexicoBeach",
+      "split": "test",
+      "event": "Hurricane Michael 2018",
+      "bounds_wgs84": [
+        -85.43088595595975,
+        29.939575219604013,
+        -85.40238176783555,
+        29.955937144980194
+      ]
+    },
+    {
+      "scene": "0827-A-01",
+      "split": "train",
+      "event": "Hurricane Laura 2020",
+      "bounds_wgs84": [
+        -93.87733125048815,
+        30.211655995690226,
+        -93.86002946433841,
+        30.229581090940943
+      ]
+    },
+    {
+      "scene": "1001-Harlem-Heights",
+      "split": "validation",
+      "event": "Hurricane Ian 2022",
+      "bounds_wgs84": [
+        -81.94462068096017,
+        26.50095503224518,
+        -81.9345992843044,
+        26.50993465606857
+      ]
+    },
+    {
+      "scene": "1002-Ft-Myers-Beach-LCSO",
+      "split": "validation",
+      "event": "Hurricane Ian 2022",
+      "bounds_wgs84": [
+        -81.94070138143867,
+        26.434265935217578,
+        -81.9171892826816,
+        26.45290388835637
+      ]
+    },
+    {
+      "scene": "0827-B-02",
+      "split": "train",
+      "event": "Hurricane Laura 2020",
+      "bounds_wgs84": [
+        -93.7291438342322,
+        30.09263196166633,
+        -93.72325517499952,
+        30.097523564556393
+      ]
+    },
+    {
+      "scene": "090402-DMS-Assessment-Sienna-Village",
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "bounds_wgs84": [
+        -95.54139992869212,
+        29.527869698372765,
+        -95.53422156604867,
+        29.531494045000528
+      ]
+    }
+  ],
+  "cross_split_bounding_boxes_disjoint": true,
+  "protected_idalia_disjoint": true,
+  "protected_ida_event_excluded_by_inventory": true
+}

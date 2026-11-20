@@ -11,7 +11,7 @@ from sklearn.metrics import average_precision_score
 from multievent_data import ROOT, WORK, SPEC, read_rows, save, sha, specs
 
 
-def analyze(job):
+def analyze(job, verify_only=False):
     p, _ = specs()
     run = WORK / 'rutgers' / str(job)
     evaluation = run / 'evaluation'
@@ -26,6 +26,13 @@ def analyze(job):
     assert verification['protocol_sha256'] == sha(SPEC / 'protocol.json')
     assert verification['supplement_sha256'] == sha(SPEC / 'supplement.json')
     rows = read_rows(run / 'test.jsonl')
+    train_rows = read_rows(run / 'train.jsonl')
+    validation_rows = read_rows(run / 'validation.jsonl')
+    assert {r['event'] for r in train_rows} == {'Germany flood 2021', 'Hurricane Harvey 2017', 'Hurricane Laura 2020'}
+    assert {r['event'] for r in validation_rows} == {'Hurricane Ian 2022'}
+    assert {r['event'] for r in rows} == {'Hurricane Michael 2018'}
+    id_sets = [{r['segment_id'] for r in group} for group in (train_rows, validation_rows, rows)]
+    assert not (id_sets[0] & id_sets[1] or id_sets[0] & id_sets[2] or id_sets[1] & id_sets[2])
     labels = {r['segment_id']: r['label'] for r in rows}
     assert len(labels) == metrics['eligible']
     assert sum(labels.values()) == metrics['flooded']
@@ -49,11 +56,21 @@ def analyze(job):
         assert config['validation_manifest_sha256'] == sha(run / 'validation.jsonl')
         history = json.loads((folder / 'history.json').read_text())
         chosen = max(history, key=lambda h: (h['mean_scene_ap'], h['found']))
+        import torch
+        checkpoint = torch.load(folder / 'best.pt', map_location='cpu', weights_only=True)
+        assert checkpoint['epoch'] == chosen['epoch']
+        assert checkpoint['validation']['mean_scene_ap'] == chosen['mean_scene_ap']
         val_predictions = list(csv.DictReader((folder / 'validation_predictions.csv').open()))
         assert sum(int(r['label']) for r in val_predictions[:20]) == chosen['found']
     for name, path in p['prior_models'].items():
         assert sha(ROOT / path) == p['prior_sha256'][name] == verification['checkpoint_sha256'][name]
     target = SPEC / 'heldout'
+    if verify_only:
+        for name, digest in json.loads((target / 'frozen_outputs.json').read_text()).items():
+            assert sha(target / name) == digest, name
+        assert sha(target / 'metrics.json') == sha(evaluation / 'metrics.json')
+        print(f'Verified {n:,} historical files, all 16 rankings, six selected checkpoint epochs/hashes, ten prior checkpoints, event separation, and frozen Michael outputs. No files changed.')
+        return
     if target.exists():
         raise RuntimeError('Held-out comparison already published; refusing overwrite')
     shutil.copytree(evaluation, target)
@@ -107,4 +124,6 @@ Read [MULTIEVENT_PLAN.md](MULTIEVENT_PLAN.md), [metrics](results/multievent/held
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--job', required=True)
-    analyze(parser.parse_args().job)
+    parser.add_argument('--verify-only', action='store_true', help='Read-only verification of an already published comparison')
+    args = parser.parse_args()
+    analyze(args.job, args.verify_only)

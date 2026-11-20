@@ -1,0 +1,154 @@
+{
+  "area": "Hurricane Michael 2018, Mexico Beach, earliest dated road scene only",
+  "eligible": 282,
+  "flooded": 6,
+  "prevalence": 0.02127659574468085,
+  "maximum_possible_precision_at_20": 0.3,
+  "random_expected_hits_at_20": 0.425531914893617,
+  "budget": 20,
+  "models": {
+    "road_2026": {
+      "found": 3,
+      "precision_at_20": 0.15,
+      "recall_at_20": 0.5,
+      "average_precision": 0.08488504101249199
+    },
+    "road_2027": {
+      "found": 3,
+      "precision_at_20": 0.15,
+      "recall_at_20": 0.5,
+      "average_precision": 0.3028236134853437
+    },
+    "road_2028": {
+      "found": 2,
+      "precision_at_20": 0.1,
+      "recall_at_20": 0.3333333333333333,
+      "average_precision": 0.08807298930729893
+    },
+    "global_2026": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.0541845365547069
+    },
+    "global_2027": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.048913043478260865
+    },
+    "global_2028": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.05855883233796663
+    },
+    "original_post_logistic": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.04463312537757494
+    },
+    "Germany_only_2026": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.19204223099076984
+    },
+    "frozen_head_2026": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.04484672917122545
+    },
+    "FloodNet_2026": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.020061701036656315
+    },
+    "Germany_only_2027": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.025906924680848126
+    },
+    "frozen_head_2027": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.0316833137565275
+    },
+    "FloodNet_2027": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.026875943101958063
+    },
+    "Germany_only_2028": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.05152821655994186
+    },
+    "frozen_head_2028": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.16666666666666666,
+      "average_precision": 0.04258644428844041
+    },
+    "FloodNet_2028": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.024988940942221247
+    }
+  },
+  "groups": {
+    "road": {
+      "found_by_seed": [
+        3,
+        3,
+        2
+      ],
+      "mean_precision_at_20": 0.13333333333333333,
+      "mean_average_precision": 0.15859388126837823
+    },
+    "global": {
+      "found_by_seed": [
+        1,
+        0,
+        1
+      ],
+      "mean_precision_at_20": 0.03333333333333333,
+      "mean_average_precision": 0.05388547079031147
+    },
+    "Germany_only": {
+      "found_by_seed": [
+        1,
+        0,
+        1
+      ],
+      "mean_precision_at_20": 0.03333333333333333,
+      "mean_average_precision": 0.08982579074385327
+    },
+    "frozen_head": {
+      "found_by_seed": [
+        1,
+        1,
+        1
+      ],
+      "mean_precision_at_20": 0.05000000000000001,
+      "mean_average_precision": 0.03970549573873112
+    },
+    "FloodNet": {
+      "found_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "mean_precision_at_20": 0.0,
+      "mean_average_precision": 0.023975528360278543
+    }
+  }
+}

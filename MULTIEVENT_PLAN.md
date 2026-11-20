@@ -1,6 +1,6 @@
 # Multi-event road-focused GPU experiment
 
-Status: job 1357137 passed the GPU/environment preflight, then failed because local `/tmp` has a per-user quota of about 2 GiB. Raw downloads now use the project volume with quota-aware capacity checks. A new authenticated submission is required; no training or held-out scores are claimed.
+Status: Rutgers job **1357150 completed** all six GPU runs, the one-time Michael test, download, and verification. Road-focused models found 3/3/2 flooded roads versus 1/0/1 for matched global controls. See [MULTIEVENT_RESULTS.md](MULTIEVENT_RESULTS.md). The failed-job sections below preserve the setup history; no new submission is needed to inspect the completed results.
 
 The goal is to improve the ranking of genuinely flooded roads during a new event, within a budget of 20 inspections. The previous 80–85% Germany validation precision fell to 0–15% on the frozen Idalia test. This experiment tests whether diverse events and explicit road geometry improve transfer. A matched whole-crop control separates the effect of road focus from the effect of using the new training data.
 
