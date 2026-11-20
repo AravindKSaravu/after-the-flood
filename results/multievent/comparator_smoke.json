@@ -1,0 +1,13 @@
+{
+  "data": "First four roads from Laura training scene; not a test result.",
+  "checks": {
+    "original_post_logistic": {
+      "roads": 4,
+      "scores_finite": true
+    },
+    "FloodNet_2026": {
+      "roads": 4,
+      "scores_finite": true
+    }
+  }
+}

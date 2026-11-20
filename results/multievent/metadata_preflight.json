@@ -1,0 +1,78 @@
+{
+  "note": "Label feasibility after scene freeze; no model scores and no imagery eligibility yet.",
+  "scenes": [
+    {
+      "scene": "0827-A-01",
+      "split": "train",
+      "road_counts_before_image_eligibility": {
+        "0": 586,
+        "unknown": 51
+      }
+    },
+    {
+      "scene": "0827-B-02",
+      "split": "train",
+      "road_counts_before_image_eligibility": {
+        "0": 25,
+        "1": 29,
+        "unknown": 2
+      }
+    },
+    {
+      "scene": "090302-Pecan-Grove-Levee",
+      "split": "train",
+      "road_counts_before_image_eligibility": {
+        "0": 316,
+        "unknown": 169
+      }
+    },
+    {
+      "scene": "090401-DMS-Assessment-Westpark",
+      "split": "train",
+      "road_counts_before_image_eligibility": {
+        "0": 13
+      }
+    },
+    {
+      "scene": "090402-DMS-Assessment-Sienna-Village",
+      "split": "train",
+      "road_counts_before_image_eligibility": {
+        "0": 42
+      }
+    },
+    {
+      "scene": "090403-Lancaster-Canyon-Gate",
+      "split": "train",
+      "road_counts_before_image_eligibility": {
+        "1": 256,
+        "unknown": 21,
+        "0": 36
+      }
+    },
+    {
+      "scene": "1001-Harlem-Heights",
+      "split": "validation",
+      "road_counts_before_image_eligibility": {
+        "0": 664,
+        "1": 5,
+        "unknown": 1
+      }
+    },
+    {
+      "scene": "1002-Ft-Myers-Beach-LCSO",
+      "split": "validation",
+      "road_counts_before_image_eligibility": {
+        "0": 936,
+        "unknown": 4
+      }
+    },
+    {
+      "scene": "10132018-MexicoBeach",
+      "split": "test",
+      "road_counts_before_image_eligibility": {
+        "0": 288,
+        "1": 6
+      }
+    }
+  ]
+}

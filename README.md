@@ -79,4 +79,8 @@ Keep at least 450 MiB of free scratch space beyond the 3.34 GB archive. Indexed 
 
 [Read the independent Florida test](INDEPENDENT_IDALIA.md). The three frozen FloodNet-assisted models found 0, 3, and 2 flooded roads in 20 checks on 321 previously unused Steinhatchee River roads after Hurricane Idalia. The 80–85% Germany validation range did not transfer. Ten post-event checkpoints were compared without fitting; all historical evaluations remain unchanged. The report includes the frozen protocol, crop evidence, full rankings, source attribution, verification, and reproduction commands.
 
+## Multi-event road-focused experiment
+
+[Read the frozen experiment plan and Rutgers launch instructions](MULTIEVENT_PLAN.md). Training uses Germany west plus Harvey and Laura road scenes, selects checkpoints on Ian, and reserves Michael as a new held-out event. Three matched seeds compare geometry-focused and global pooling, followed by comparison with all ten existing post-event checkpoints. Local implementation checks passed; GPU submission requires Rutgers authentication. Results will appear in `MULTIEVENT_RESULTS.md` after the launcher completes and audits the downloaded outputs.
+
 SpaceNet imagery and annotations are licensed CC BY-SA 4.0. [SpaceNet 8 data and license](https://www.spacenet.ai/sn8-challenge/) · [Official label preparation](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/data_prep/geojson_prep.py) · [Official image alignment](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/datasets/datasets.py)

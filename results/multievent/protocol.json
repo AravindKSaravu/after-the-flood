@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "dataset": "CRASAR/CRASAR-U-DROIDs",
+  "revision": "5b7d32ca39ec441edcf79390c04ff61a34763417",
+  "scenes": [
+    {
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "name": "0827-A-01",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "4b689ced8956e2fe8f126cfd16f98413af058203",
+          "size": 3992099706,
+          "lfs": {
+            "oid": "3011cba4b0d88e2e41281a099d2639f2ff97ff1157dbf73060f1b391fb8bdada",
+            "size": 3992099706,
+            "pointerSize": 135
+          },
+          "xetHash": "841a138a88d4958cef2928119403951928e01c4d349482eb2f9f1af5b85c37fc",
+          "path": "train/imagery/UAS/0827-A-01.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "8cfb9c20f899885e2257ad672e161b023a5dda2e",
+          "size": 220756,
+          "path": "train/annotations/UAS/road_damage_assessment/0827-A-01.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "cf73243a6a712dc67af7cd8af774e5afaedd0056",
+          "size": 19344,
+          "path": "train/annotations/UAS/road_alignment_adjustments/0827-A-01.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "name": "0827-B-02",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "4cdfe0310f150170870f90bd36c0f60d4c21ac22",
+          "size": 387100189,
+          "lfs": {
+            "oid": "847bdffa11b6255226168da0040071b0dcfcafad18b8b680d828166b15354774",
+            "size": 387100189,
+            "pointerSize": 134
+          },
+          "xetHash": "40c6139a94dfb29bf9fbae8df288a05233f66f021be08d35ba32f9b62f98b571",
+          "path": "train/imagery/UAS/0827-B-02.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "021e95e484f1436df784243ed45642f372c10cdb",
+          "size": 51928,
+          "path": "train/annotations/UAS/road_damage_assessment/0827-B-02.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "9e40264d12e478e1a6184fa77639b85e0d860573",
+          "size": 912,
+          "path": "train/annotations/UAS/road_alignment_adjustments/0827-B-02.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "name": "090302-Pecan-Grove-Levee",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "141bdd8082926ab94bbd58c700be78a2d9d49d5f",
+          "size": 10873912549,
+          "lfs": {
+            "oid": "2c509f2d438ea1c102e77b30d7edf1966fcab25ced2928d9debebd09eacaaf59",
+            "size": 10873912549,
+            "pointerSize": 136
+          },
+          "xetHash": "b0d50d97642cf10b53edccac0d610e115b9e88dab110bbc3acd5805eed099ea5",
+          "path": "train/imagery/UAS/090302-Pecan-Grove-Levee.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "b025bb28edb9dfda56307b92b634d3cbf8dfd8e9",
+          "size": 251219,
+          "path": "train/annotations/UAS/road_damage_assessment/090302-Pecan-Grove-Levee.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "c279ea2e835dbe26ff90de980cfabc5acc5b8ea2",
+          "size": 21820,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090302-Pecan-Grove-Levee.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "name": "090401-DMS-Assessment-Westpark",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "abdbb66fe5ae7c10b027ca136ea5e3f36315dd82",
+          "size": 548146514,
+          "lfs": {
+            "oid": "7c7155fa45a4661780c7c8e7670aa1164e742190960d45233c2866b690faafd2",
+            "size": 548146514,
+            "pointerSize": 134
+          },
+          "xetHash": "638f8b31f9f8aec820b03415617d4b5956c1eaa22e8500c978d01733fe8e73e5",
+          "path": "train/imagery/UAS/090401-DMS-Assessment-Westpark.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "7f3f15f4601098406046386bf703b03659f567c0",
+          "size": 3733,
+          "path": "train/annotations/UAS/road_damage_assessment/090401-DMS-Assessment-Westpark.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "2e5da0fc86c5d94fa8693f8140df4829080b7821",
+          "size": 332,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090401-DMS-Assessment-Westpark.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "name": "090402-DMS-Assessment-Sienna-Village",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "a39b25165330bada103dd2915380dcfac2e8fd4e",
+          "size": 1609334905,
+          "lfs": {
+            "oid": "0d4be4b29b550390194b21633a42c8ee2fd2685b775ff7b7c89070e5ae91d0e3",
+            "size": 1609334905,
+            "pointerSize": 135
+          },
+          "xetHash": "6d9beefab35973187aaafa7c7dab0a2a6b7e1bd3af9cfb18ca3149fe649f882d",
+          "path": "train/imagery/UAS/090402-DMS-Assessment-Sienna-Village.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "34fe344fbaf859d879b77abcce92b700f554a20d",
+          "size": 11775,
+          "path": "train/annotations/UAS/road_damage_assessment/090402-DMS-Assessment-Sienna-Village.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "2b4bf3876d87407ba0a0c8aeb6a11270c9eb70e3",
+          "size": 94,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090402-DMS-Assessment-Sienna-Village.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "train",
+      "event": "Hurricane Harvey 2017",
+      "name": "090403-Lancaster-Canyon-Gate",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "34e45576e1546280e8cbbb0dcd8b2e83d58c548e",
+          "size": 958939513,
+          "lfs": {
+            "oid": "9b4800bf28007ff865eca7a1d11a6a1e5a42faa1bd2a11d4d98fbc3575cdadb3",
+            "size": 958939513,
+            "pointerSize": 134
+          },
+          "xetHash": "2a881c0ea67dc6d58d0ccb34cae0350a415b51ac8c951e8ef999f636cf69a45a",
+          "path": "train/imagery/UAS/090403-Lancaster-Canyon-Gate.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "694fb5984bdb5aa6691b854a0c095cf08691a957",
+          "size": 332353,
+          "path": "train/annotations/UAS/road_damage_assessment/090403-Lancaster-Canyon-Gate.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "2f29bbc9941db4a476bf1cb7f4dd8bbab0be9a88",
+          "size": 14315,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090403-Lancaster-Canyon-Gate.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "event": "Hurricane Ian 2022",
+      "name": "1001-Harlem-Heights",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "8b8105371740be2d8b1bd0041bb83c50e330f54c",
+          "size": 879599604,
+          "lfs": {
+            "oid": "b797e72612bec8eb907d2fe21fd6da22b76e445d2634781010dd48440a51c1a5",
+            "size": 879599604,
+            "pointerSize": 134
+          },
+          "xetHash": "0443da5ede4f47fc4ea854d20200e0642e1b2aecb18a1f1cfc7eb172cddab74e",
+          "path": "valid/imagery/UAS/1001-Harlem-Heights.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "c08731f62ca9a317476cc5b9f5d7500fc64bb3b8",
+          "size": 215160,
+          "path": "valid/annotations/UAS/road_damage_assessment/1001-Harlem-Heights.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "3b24fcf63116861701a30eaa4747ec830e22d134",
+          "size": 13729,
+          "path": "valid/annotations/UAS/road_alignment_adjustments/1001-Harlem-Heights.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "event": "Hurricane Ian 2022",
+      "name": "1002-Ft-Myers-Beach-LCSO",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "41a25f308627e59d409729f233aab57f922748e4",
+          "size": 4135313529,
+          "lfs": {
+            "oid": "a67ebdf17a0a90a81fd32809080419c772289ae3d1b79216c9e98c2cb7036ca0",
+            "size": 4135313529,
+            "pointerSize": 135
+          },
+          "xetHash": "c1ee05b29bcb73dfe580fb9f39e3a22977cf6d0654d2a91d76390d5f689dc114",
+          "path": "valid/imagery/UAS/1002-Ft-Myers-Beach-LCSO.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "ce5c35c83a49f02b4bf8838a2e509382d3a96bc8",
+          "size": 708417,
+          "path": "valid/annotations/UAS/road_damage_assessment/1002-Ft-Myers-Beach-LCSO.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "54d83ea91889645315a3556e7fe71f4766c32201",
+          "size": 15163,
+          "path": "valid/annotations/UAS/road_alignment_adjustments/1002-Ft-Myers-Beach-LCSO.geo.tif.json"
+        }
+      }
+    },
+    {
+      "split": "test",
+      "event": "Hurricane Michael 2018",
+      "name": "10132018-MexicoBeach",
+      "files": {
+        "image": {
+          "type": "file",
+          "oid": "125f287052c20808ea896453f4e75666a830c4c9",
+          "size": 11170131141,
+          "lfs": {
+            "oid": "308236a825207a0b2da7a56a72eb120d8edae8f2e8b2e515061b33693305e5f8",
+            "size": 11170131141,
+            "pointerSize": 136
+          },
+          "xetHash": "fa7ff5586ad498b0976e66cfcab10523843f62d4a23df9ec474064fa9c67f443",
+          "path": "test/imagery/UAS/10132018-MexicoBeach.geo.tif"
+        },
+        "labels": {
+          "type": "file",
+          "oid": "a303c5f88a701ac6e9ed613d468ce5b04ad36714",
+          "size": 279484,
+          "path": "test/annotations/UAS/road_damage_assessment/10132018-MexicoBeach.geo.tif.json"
+        },
+        "alignment": {
+          "type": "file",
+          "oid": "8cb08f6926d1a29a4ec9e8f567cf6963cd347821",
+          "size": 9089,
+          "path": "test/annotations/UAS/road_alignment_adjustments/10132018-MexicoBeach.geo.tif.json"
+        }
+      }
+    }
+  ],
+  "training_events": [
+    "Germany flood 2021 (original train only)",
+    "Hurricane Harvey 2017 (all six published road scenes)"
+  ],
+  "validation_event": "Hurricane Ian 2022 (both official validation road scenes)",
+  "held_out_event": "Hurricane Michael 2018, Mexico Beach, earliest dated road scene only",
+  "selection_reason": "Event-disjoint flood disasters; earliest published Michael road scene chosen before inspecting its labels or scores. Ian excluded entirely from training.",
+  "protected_events": [
+    "Germany original held-out and validation areas",
+    "Louisiana East Hurricane Ida 2021",
+    "All Hurricane Idalia scenes"
+  ],
+  "positive_labels": [
+    "Partial Flooding",
+    "Total Flooding",
+    "Passable with Difficulty (Flooding)",
+    "Not Passable (Flooding)"
+  ],
+  "exclude_unknown": [
+    "Not Able To Determine"
+  ],
+  "target": "Any nonzero length of aligned source road intersecting a positive polygon; unknown overlaps excluded; other/default clear is negative.",
+  "sampling_step_m": 25,
+  "crop_pixels": 128,
+  "meters_per_pixel": 0.3,
+  "minimum_valid_fraction": 0.85,
+  "minimum_road_length_m": 1,
+  "road_mask_radius_m": 4,
+  "budget": 20,
+  "aggregation": "mean crop logits per unique source road, stable ID tie-break",
+  "architecture": "ImageNet MobileNetV3-Small; geometry-weighted pooling at intermediate and final feature maps plus global context; matched all-ones mask control",
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "epochs": 20,
+  "patience": 5,
+  "batch_size": 32,
+  "selection": "Ian mean per-scene AP, then union-event hits at20. No Michael inference until all six selected checkpoints are fixed.",
+  "sampling": "Event and class balanced with one random crop per sampled road; epoch draws=max(2048,total training roads).",
+  "optimizer": "AdamW encoder last3 blocks lr1e-5, head lr1e-3, weight_decay1e-3; frozen BatchNorm; gradient norm clip1",
+  "historical_files": 3894,
+  "prior_models": {
+    "original_post_logistic": "work/post.joblib",
+    "Germany_only_2026": "work/finetune/rutgers/1356620-post/best.pt",
+    "frozen_head_2026": "work/repeats/1356789-frozen-2026/best.pt",
+    "FloodNet_2026": "work/expanded/1356821-floodnet/best.pt",
+    "Germany_only_2027": "work/repeats/1356789-tuned-2027/best.pt",
+    "frozen_head_2027": "work/repeats/1356789-frozen-2027/best.pt",
+    "FloodNet_2027": "work/expanded_repeats/1357051-floodnet-2027/best.pt",
+    "Germany_only_2028": "work/repeats/1356789-tuned-2028/best.pt",
+    "frozen_head_2028": "work/repeats/1356789-frozen-2028/best.pt",
+    "FloodNet_2028": "work/expanded_repeats/1357051-floodnet-2028/best.pt"
+  },
+  "prior_sha256": {
+    "original_post_logistic": "a6aea4775855e6c4413e312973405c3f43ddfe49f724d3669e1dabcecb3b9b52",
+    "Germany_only_2026": "47353c66e76a4e32ce74b100761ce610eaca62c529f208db38e52afd851b64ae",
+    "frozen_head_2026": "8d2f1364c8b8742892fb8eeb67fe6a6634c5a78460ff3b7fafea01f17ea155ef",
+    "FloodNet_2026": "f9db8aa21b4f21055919d9c7a7b8140ec7fbb3ae2387f667af9b7d23c1acbfb2",
+    "Germany_only_2027": "7b9c84f19a2d44245cea1cb5a9b42461e0acf1bd19a856ee6ac67d5e6d10d1c1",
+    "frozen_head_2027": "81ae33b15b74e78b6ff0e3b2f29d086c2923e4883b0c7fb8e287421b451e44e7",
+    "FloodNet_2027": "8ea95de6433504fc8345bac3db8a1057b7d3fed9f180da5f20cc3f7e8ea2d110",
+    "Germany_only_2028": "f7972b75c83ef60a73005c8b7530afe83afd5d5acf5c2aa7175a2154adf6f082",
+    "frozen_head_2028": "2a5c40bf31bd1281382b1064599a3b37a4078afe71c10a3e2d119b624b846f90",
+    "FloodNet_2028": "83017afaad4099c7fa3650872147f5bf58eb549b4cfd8741c7d82b2ae8138c78"
+  },
+  "inference_only_test": true,
+  "failure_policy": "Stop and report missing classes or unusable labels; do not substitute a test event based on outcomes."
+}

@@ -1,0 +1,17 @@
+{
+  "real_training_scene": "0827-B-02",
+  "results": {
+    "False": {
+      "loss": 0.7284448146820068,
+      "mask_changes_logits": false,
+      "trainable_parameters": 721569
+    },
+    "True": {
+      "loss": 0.7064715623855591,
+      "mask_changes_logits": true,
+      "trainable_parameters": 721569
+    }
+  },
+  "checkpoint_roundtrip_exact": true,
+  "encoder_gradient_and_freezing_verified": true
+}
