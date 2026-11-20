@@ -1,0 +1,8 @@
+{
+  "nested_venv_inherits_parent_packages": true,
+  "child_imports": "12.0.0 2.10.0+cpu\nC:\\Users\\aravi\\OneDrive\\Documents\\Computer Science\\Deep Learning\\FP\\.venv\\Lib\\site-packages\\torch\\__init__.py",
+  "cleanup_confined_to_owned_scratch": true,
+  "relative_checkpoint_freeze_regression": true,
+  "historical_files_unchanged": 3894,
+  "gpu_preflight": "Must pass on Rutgers before the first raster download; not claimed locally."
+}

@@ -183,6 +183,7 @@ def train(method, seed, output, device):
 
 
 def freeze_checkpoints(run_root):
+    run_root = run_root.resolve()
     p, _ = specs()
     assert not (WORK / 'selected_checkpoints.json').exists()
     assert not (WORK / 'test.jsonl').exists()

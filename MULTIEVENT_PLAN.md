@@ -1,6 +1,6 @@
 # Multi-event road-focused GPU experiment
 
-Status: implementation and local verification complete; Rutgers authentication is required to submit. No new GPU training or held-out scores are claimed at this milestone.
+Status: job 1357111 failed during environment imports, before data preparation or training. The recovery is locally verified; a new authenticated submission is required. No new model or held-out scores are claimed.
 
 The goal is to improve the ranking of genuinely flooded roads during a new event, within a budget of 20 inspections. The previous 80–85% Germany validation precision fell to 0–15% on the frozen Idalia test. This experiment tests whether diverse events and explicit road geometry improve transfer. A matched whole-crop control separates the effect of road focus from the effect of using the new training data.
 
@@ -33,7 +33,7 @@ Checkpoint selection uses mean per-scene AP on Ian, then the union-event flooded
 
 ## Data and verification
 
-The job downloads approximately 34.55 GB directly to Rutgers, one scene at a time. It verifies image LFS SHA-256 and annotation Git-blob hashes against pinned repository metadata. Each raw raster is removed only after derived crops and source provenance have been saved. The launcher requires at least 16 GiB free remotely. It requests one GPU, 24 GB RAM, and six hours, using an isolated environment with Rutgers' installed PyTorch. [Rutgers Slurm documentation](https://resources.cs.rutgers.edu/docs/scheduler-for-gpu-jobs/).
+The job downloads approximately 34.55 GB directly to Rutgers, one scene at a time. It verifies image LFS SHA-256 and annotation Git-blob hashes against pinned repository metadata. Each raw raster is removed only after derived crops and source provenance have been saved. The compute-node preflight requires at least 16 GiB free on job-local storage outside the project filesystem; large rasters and the temporary environment use that storage rather than the account's shared-disk quota. Derived crops, checkpoints, and metadata remain in the project. It requests one GPU, 24 GB RAM, and six hours. [Rutgers Slurm documentation](https://resources.cs.rutgers.edu/docs/scheduler-for-gpu-jobs/).
 
 The pipeline applies the publisher's nearest-vector road alignment. It resamples aerial RGB to 0.3 m/pixel, samples 128-pixel windows at intervals no greater than 25 m, requires 85% valid imagery and at least 25 valid road-mask pixels, and excludes roads with unknown annotations. Road targets mean any partial or total flooding; obstruction without flooding is negative for this task. Within-event duplicate geometry is removed using canonical coordinates snapped to one meter. Cross-split scene footprints are checked for overlap; the protected Idalia footprint and the entire Ida event are excluded.
 
@@ -60,3 +60,15 @@ After download, the analysis checks all 16 rankings and top-20 lists, shared IDs
 The design compares performance across three random seeds on one new event. It does not turn those seeds into three independent geographic replications. Strong results would still need another fresh event and a satellite-domain evaluation before operational use. The fixed mean aggregation and weak Germany source-road labels remain limitations to investigate on future development data.
 
 [Frozen protocol](results/multievent/protocol.json) · [Metadata correction and implementation details](results/multievent/supplement.json) · [Local verification](results/multievent/smoke_verification.json)
+
+## Environment failure and recovery
+
+Job 1357111 allocated an RTX A4500 and installed the requested geospatial dependencies, then failed with `ModuleNotFoundError: No module named PIL`. Creating a child environment with `--system-site-packages` did not expose the parent Rutgers virtual environment's installed packages. The first launcher also used filesystem free space as a storage check, which did not measure account quota. No dataset preparation, training, or new evaluation took place.
+
+The revised bootstrap explicitly adds the working Rutgers environment's package locations to the isolated environment and pins Pillow 12.0.0 and NumPy 2.3.3 alongside the geospatial dependencies. It reuses installed CUDA PyTorch rather than downloading another large PyTorch installation. A runtime preflight imports every required package, runs the road model on CUDA, and loads a previous neural checkpoint and logistic head before the first raster download. It saves package versions, locations, GPU identity, and temporary storage checks. This GPU preflight still has to pass on Rutgers; local tests cannot establish cluster success.
+
+The environment and raw raster cache are created in a uniquely marked job-owned temporary directory, checked to be outside the shared project filesystem. Pip's download cache is disabled. The exit handler removes only that job-owned temporary directory. It preserves all historical data, models, and evaluations, including the failed environment for diagnosis. The launcher reports quota information, removes only its newly uploaded transfer archive after extraction, and retains failed job IDs in its status file.
+
+A separate checkpoint-freezing bug was corrected: relative run-directory arguments are now resolved before converting checkpoint paths to project-relative paths. Local regression tests exercised a real child environment importing Pillow/PyTorch from its parent, bounded scratch cleanup, and freezing six checkpoints using a relative run path. All 3,894 historical hashes still match. [Recovery verification](results/multievent/recovery_verification.json) · [Failed job record](results/multievent/failures/1357111.json).
+
+Run the same launcher command above to submit the correction as a new job. `--resume 1357111` can only inspect the already-failed job; it cannot restart training. The data splits, scientific protocol, seeds, model architecture, and held-out Michael scene are unchanged.

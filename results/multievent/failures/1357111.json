@@ -1,0 +1,12 @@
+{
+  "job": "1357111",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "source_commit": "4944b69",
+  "phase": "environment import, before dataset preparation or training",
+  "exception": "ModuleNotFoundError: No module named PIL",
+  "live_log_sha256": "204179fe5c9af97d3e84d292f90f958361a3cf51e33206bf5216e56e73e99f89",
+  "new_model_training_completed": false,
+  "existing_evaluations_changed": false,
+  "recovery": "Explicitly bridge Rutgers package locations into a job-local venv; pin Pillow and NumPy; run all imports/CUDA/baseline loading before data download; stage raw rasters outside account quota."
+}

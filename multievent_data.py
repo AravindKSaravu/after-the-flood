@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import time
@@ -24,7 +25,7 @@ from shapely import unary_union
 ROOT = Path(__file__).resolve().parent
 SPEC = ROOT / 'results/multievent'
 WORK = ROOT / 'work/multievent'
-RAW = ROOT / 'data/multievent'
+RAW = Path(os.environ.get('FLOOD_RAW_DIR', str(ROOT / 'data/multievent'))).resolve()
 
 
 def transform(function, geometry):

@@ -13,7 +13,7 @@ import paramiko
 from multievent_data import ROOT, SPEC, WORK, save, sha, specs
 
 REMOTE = '/common/users/aks291/after-the-flood'
-CODE = ['multievent_data.py', 'multievent_train.py', 'multievent_evaluate.py', 'multievent_ilab.sbatch']
+CODE = ['multievent_data.py', 'multievent_train.py', 'multievent_evaluate.py', 'multievent_runtime.py', 'multievent_ilab.sbatch']
 
 
 def verify_historical():
@@ -77,6 +77,7 @@ def run(resume=None):
     client = paramiko.SSHClient()
     client.load_host_keys(str(Path.home() / '.ssh/known_hosts'))
     client.set_missing_host_key_policy(paramiko.RejectPolicy())
+    job = None
     try:
         archive = None if resume else package()
         password = getpass.getpass('Rutgers password (input hidden): ')
@@ -92,13 +93,17 @@ def run(resume=None):
             # Never replace an experiment that has started training or evaluation.
             check = command(client, f'test ! -e {REMOTE}/work/multievent/train.jsonl && test ! -e {REMOTE}/work/multievent/selected_checkpoints.json && echo READY')
             assert check == 'READY'
-            free = int(command(client, f'df -PB1 {REMOTE} | tail -1 | awk ' + "'{print $4}'"))
-            if free < 16 * 1024 ** 3:
-                raise RuntimeError('Need at least 16 GiB free on Rutgers for one raster and derived crops')
+            # Large rasters and the isolated environment use compute-node scratch.
+            # Shared filesystem free space is not the account's remaining disk quota.
+            print(command(client, 'quota -s 2>/dev/null || true'), flush=True)
+            print(command(client, f'df -h {REMOTE}'), flush=True)
             remote_archive = REMOTE + '/multievent-upload.tar.gz'
             sftp.put(str(archive), remote_archive)
             assert command(client, f'sha256sum {remote_archive}').split()[0] == sha(archive)
             command(client, f'cd {REMOTE} && tar -xzf multievent-upload.tar.gz')
+            if command(client, f'test -f {remote_archive} && echo PRESENT') == 'PRESENT':
+                # Only the launcher-created transfer archive is disposable; preserve all prior data/checkpoints.
+                sftp.remove(remote_archive)
             # Validate upload bytes before submitting; .sbatch line endings must stay LF.
             verification = 'import hashlib,json,pathlib; m=json.load(open("work/multievent/upload_manifest.json")); assert all(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h for p,h in m.items()); print("VERIFIED")'
             assert command(client, f'cd {REMOTE} && /common/system/venv/python313/bin/python -c {shlex.quote(verification)}') == 'VERIFIED'
@@ -141,6 +146,8 @@ def run(resume=None):
             for name in ['provenance.json', 'qa.jpg']:
                 sftp.get(f'{REMOTE}/work/multievent/scenes/{scene["name"]}/{name}', str(metadata / f'{scene["name"]}-{name}'))
         sftp.get(f'{REMOTE}/logs/multievent-{job}.log', str(downloaded / 'training.log'))
+        for prefix in ['runtime', 'preflight']:
+            sftp.get(f'{REMOTE}/work/multievent/{prefix}-{job}.json', str(downloaded / f'{prefix}.json'))
         original = verify_historical()
         save(WORK / 'status.json', {'job': job, 'state': 'DOWNLOADED', 'directory': str(downloaded),
                                   'historical_files_unchanged': original})
@@ -149,7 +156,7 @@ def run(resume=None):
         analyze(job)
         print('MULTI-EVENT RUNS AND HELD-OUT RESULTS COMPLETE AND DOWNLOADED', flush=True)
     except BaseException as error:
-        save(WORK / 'status.json', {'state': 'ERROR', 'error': str(error)})
+        save(WORK / 'status.json', {'job': job, 'state': 'ERROR', 'error': str(error)})
         traceback.print_exc()
     finally:
         client.close()
