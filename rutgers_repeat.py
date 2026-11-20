@@ -42,23 +42,34 @@ def run(stage):
         del password
         client.get_transport().set_keepalive(30)
         sftp = client.open_sftp()
-        job_script = "repeat_ilab.sbatch" if stage == "repeat" else "expanded_ilab.sbatch"
-        upload = ("finetune.py", job_script) if stage == "repeat" else (
-            "finetune.py", job_script, "prepare_floodnet.py")
+        settings = {
+            "repeat": ("repeat_ilab.sbatch", "repeats", "repeat", 5),
+            "expanded": ("expanded_ilab.sbatch", "expanded", "expanded", 1),
+            "expanded-repeat": ("repeat_floodnet_ilab.sbatch", "expanded_repeats", "floodnet-repeat", 2),
+        }
+        job_script, directory, prefix, expected = settings[stage]
+        upload = [job_script]
+        if stage != "expanded-repeat":
+            upload.append("finetune.py")
+        if stage == "expanded":
+            upload.append("prepare_floodnet.py")
         for name in upload:
-            remote = REMOTE + "/" + name
-            sftp.put(str(ROOT / name), remote)
-        prefix = "repeat" if stage == "repeat" else "expanded"
+            sftp.put(str(ROOT / name), REMOTE + "/" + name)
         job = command(client, f"cd {shlex.quote(REMOTE)} && sbatch --parsable {job_script}").split(";")[0]
         if not job.isdigit():
             raise RuntimeError(f"Unexpected Slurm job identifier {job}")
         status({"job": job, "state": "SUBMITTED"})
+        seen_log = 0
         while True:
             state = command(client, f"sacct -j {job} -X -n -o State,ExitCode").strip()
             status({"job": job, "state": state})
             try:
-                sftp.get(f"{REMOTE}/logs/{prefix}-{job}.log",
-                         str(OUTPUT / f"{prefix}-{job}-live.log"))
+                live_path = OUTPUT / f"{prefix}-{job}-live.log"
+                sftp.get(f"{REMOTE}/logs/{prefix}-{job}.log", str(live_path))
+                live = live_path.read_text(encoding="utf-8", errors="replace")
+                if len(live) > seen_log:
+                    print(live[seen_log:], end="", flush=True)
+                    seen_log = len(live)
             except FileNotFoundError:
                 pass
             if any(word in state for word in ("FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL")):
@@ -67,10 +78,7 @@ def run(stage):
             if "COMPLETED" in state:
                 break
             time.sleep(20)
-        directory = "repeats" if stage == "repeat" else "expanded"
-        prefix = "repeat" if stage == "repeat" else "expanded"
         remote_paths = command(client, f"find {REMOTE}/work/{directory} -maxdepth 1 -type d -name '{job}-*'").splitlines()
-        expected = 5 if stage == "repeat" else 1
         if len(remote_paths) != expected:
             raise RuntimeError(f"Expected {expected} training outputs, found {len(remote_paths)}")
         for remote in remote_paths:
@@ -79,9 +87,12 @@ def run(stage):
             for name in ("config.json", "history.json", "validation_predictions.csv", "best.pt"):
                 sftp.get(remote + "/" + name, str(local / name))
         sftp.get(f"{REMOTE}/logs/{prefix}-{job}.log", str(OUTPUT / f"{prefix}-{job}.log"))
-        if stage == "expanded":
+        if stage in {"expanded", "expanded-repeat"}:
             sftp.get(f"{REMOTE}/data/FloodNet/provenance.json", str(OUTPUT / "FloodNet-provenance.json"))
-            sftp.get(remote_paths[0] + "/auxiliary.json", str(OUTPUT / Path(remote_paths[0]).name / "auxiliary.json"))
+            for remote in remote_paths:
+                sftp.get(remote + "/auxiliary.json", str(OUTPUT / Path(remote).name / "auxiliary.json"))
+        if stage == "expanded-repeat":
+            sftp.get(REMOTE + "/finetune.py", str(OUTPUT / "remote-finetune.py"))
         status({"job": job, "state": "DOWNLOADED", "runs": [Path(p).name for p in remote_paths]})
         print("RUNS COMPLETE AND DOWNLOADED", flush=True)
     except BaseException as error:
@@ -94,8 +105,9 @@ def run(stage):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("repeat", "expanded"), default="repeat")
+    parser.add_argument("--stage", choices=("repeat", "expanded", "expanded-repeat"), default="repeat")
     args = parser.parse_args()
-    OUTPUT = ROOT / "work" / ("repeats" if args.stage == "repeat" else "expanded")
+    OUTPUT = ROOT / "work" / {"repeat": "repeats", "expanded": "expanded",
+                               "expanded-repeat": "expanded_repeats"}[args.stage]
     STATUS = OUTPUT / "status.json"
     run(args.stage)

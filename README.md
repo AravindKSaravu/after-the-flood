@@ -73,4 +73,6 @@ Keep at least 450 MiB of free scratch space beyond the 3.34 GB archive. Indexed 
 
 [Repeat controls and additional labeled data](DATA_EXPERIMENTS.md) documents the three-seed comparison and the completed FloodNet auxiliary-training experiment.
 
+[Three-seed FloodNet replication](FLOODNET_REPEATS.md) reports the completed 85%, 80%, and 80% validation runs and their matching baselines.
+
 SpaceNet imagery and annotations are licensed CC BY-SA 4.0. [SpaceNet 8 data and license](https://www.spacenet.ai/sn8-challenge/) · [Official label preparation](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/data_prep/geojson_prep.py) · [Official image alignment](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/datasets/datasets.py)

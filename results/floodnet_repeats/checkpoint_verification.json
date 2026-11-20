@@ -1,0 +1,22 @@
+{
+  "1357051-floodnet-2027": {
+    "found": 16,
+    "average_precision": 0.6243326890209048,
+    "max_absolute_score_difference_gpu_to_cpu": 0.0247647762298584,
+    "score_correlation_gpu_to_cpu": 0.9999897569895756,
+    "ap_difference_cpu_minus_saved_gpu": -0.00011008790688049608,
+    "top20_segment_overlap": 20,
+    "parameters": 964001,
+    "trainable_parameters": 681633
+  },
+  "1357051-floodnet-2028": {
+    "found": 16,
+    "average_precision": 0.6365788567517267,
+    "max_absolute_score_difference_gpu_to_cpu": 0.02529919147491455,
+    "score_correlation_gpu_to_cpu": 0.9999920068267952,
+    "ap_difference_cpu_minus_saved_gpu": -0.0004908579010989289,
+    "top20_segment_overlap": 20,
+    "parameters": 964001,
+    "trainable_parameters": 681633
+  }
+}

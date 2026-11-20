@@ -75,10 +75,18 @@ The overlays show the visible evidence. The explanations are hypotheses about th
 - Downloaded all checkpoints and metadata. The expanded checkpoint's local reload matched the saved top-20 segment set and hit count. Source data hashes, archived predictions, encoder verification, and comparisons are under results/data_experiments/. All 3,817 pre-existing result-file hashes were checked.
 - Added DATA_EXPERIMENTS.md, prepare_floodnet.py, analyze_repeats.py, repeat_ilab.sbatch, expanded_ilab.sbatch, and the interactive Rutgers submission/download helper. Raw FloodNet data remains on Rutgers storage, outside Git.
 
+### FloodNet seed replication
+
+- Rutgers Slurm job 1357051 completed seeds 2027 and 2028 on iLab2 with an RTX A4500. The existing Germany development and FloodNet manifests passed checksum checks before training.
+- New selected checkpoints found 16/20 each (80%). Across seeds 2026/2027/2028 the results are 17/16/16, or 81.7% mean precision with 2.9 percentage-point seed SD. Mean AP is 0.635. Each seed improved over its Germany-only counterpart by 3/1/1 hits.
+- The original 85% was the highest observed validation result. The repeatable validation range was 80–85%. The geographical strip disparity persists and a new independent geographic evaluation is still needed.
+- Opened a live local iLab log view while training was active and streamed actual Slurm output in PowerShell. Downloaded checkpoints, histories, and scores under work/expanded_repeats/. Archived comparisons and the chart under results/floodnet_repeats/. Local reloads matched both saved top-20 segment sets.
+- Checked all 3,845 pre-existing result-file hashes. Added FLOODNET_REPEATS.md, analyze_floodnet_seeds.py, and repeat_floodnet_ilab.sbatch.
+
 ## Next steps
 
-- Repeat the fixed FloodNet auxiliary training experiment with seeds 2027 and 2028 before choosing a final model.
-- Designate a new independent evaluation geography or event after development selection. Keep the existing published evaluations as historical references.
+- Freeze the training and checkpoint-selection protocol before assessing a newly designated independent geography or event.
+- Retain the existing published evaluations and validation runs as historical references.
 
 ## Session handoff
 

@@ -1,0 +1,20 @@
+{
+  "work": "work",
+  "output": "work/expanded/1356821-floodnet",
+  "method": "post",
+  "freeze_encoder": false,
+  "aux_work": "data/FloodNet",
+  "aux_epochs": 2,
+  "epochs": 15,
+  "patience": 4,
+  "batch_size": 32,
+  "workers": 2,
+  "seed": 2026,
+  "device": "cuda",
+  "manifest_sha256": "0d7e0e433a64c8093c97177903abb6b8993825750e390e4c06f0342a74ddb944",
+  "train_roads": 385,
+  "validation_roads": 207,
+  "selection": "validation hits at 20, then AP",
+  "torch": "2.13.0+cu126",
+  "gpu": "NVIDIA RTX A4500"
+}

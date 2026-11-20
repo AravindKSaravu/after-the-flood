@@ -1,0 +1,192 @@
+{
+  "scope": "Selected Germany validation checkpoints, same 207 roads and 43 flood labels",
+  "seeds": [
+    {
+      "seed": 2026,
+      "run": "1356821-floodnet",
+      "best_epoch": 12,
+      "epochs_run": 15,
+      "found": 17,
+      "precision_at_20": 0.85,
+      "average_precision": 0.6442130084682567,
+      "top20": [
+        "fc799816ffef6cd7d7",
+        "f7e886f5204e5c18f6",
+        "615fae41a57bc6fec0",
+        "dd8ec16c49523eee0e",
+        "75f5a12dc9f7b0a164",
+        "af992b52268a157c48",
+        "5dc6af12dcafb7d4b4",
+        "b8621e0e769e755916",
+        "27f8ace93aaea5d2c5",
+        "05c4ef10c75eb11552",
+        "0b0b958d2ae283abad",
+        "f51c45855850896aaf",
+        "4399a12dfc4781b59c",
+        "7aa53da93c237f8076",
+        "917dd586834b00d743",
+        "0df7acbee6374de876",
+        "9bd6be63ae96b925c2",
+        "830129cfb2e4570232",
+        "b11b065f868b5d2e81",
+        "c5bed4556db891a51d"
+      ],
+      "Germany_only_same_seed": {
+        "found": 14,
+        "precision_at_20": 0.7,
+        "average_precision": 0.6006107670699913
+      },
+      "additional_flooded_found": 3,
+      "source_sha256": {
+        "config.json": "7b36bbd3caca97e08f909ca7180d415a7472d6f0ced849c0ff0a7d2d841f55da",
+        "history.json": "8fea6e2b3ed032b25a97e4cb02f066f30d08a723c88be277441efb63f301dd67",
+        "auxiliary.json": "39fbf4d76d291adb3ca58531b8cdb9a776dc6c3b8be4e647f74edcc40d5798f5",
+        "validation_predictions.csv": "4f7214312044cc52f341ffdbcebb1db6908ffa487aba15bd256d2b807a1ac4d1",
+        "best.pt": "f9db8aa21b4f21055919d9c7a7b8140ec7fbb3ae2387f667af9b7d23c1acbfb2"
+      },
+      "geographic_breakdown": {
+        "central-west": {
+          "found": 16,
+          "precision_at_20": 0.8,
+          "average_precision": 0.7371984909297697,
+          "eligible": 141,
+          "flooded": 29
+        },
+        "central-east": {
+          "found": 7,
+          "precision_at_20": 0.35,
+          "average_precision": 0.4561744365737106,
+          "eligible": 66,
+          "flooded": 14
+        }
+      }
+    },
+    {
+      "seed": 2027,
+      "run": "1357051-floodnet-2027",
+      "best_epoch": 4,
+      "epochs_run": 8,
+      "found": 16,
+      "precision_at_20": 0.8,
+      "average_precision": 0.6244427769277853,
+      "top20": [
+        "75f5a12dc9f7b0a164",
+        "615fae41a57bc6fec0",
+        "fc799816ffef6cd7d7",
+        "5dc6af12dcafb7d4b4",
+        "f7e886f5204e5c18f6",
+        "f51c45855850896aaf",
+        "dd8ec16c49523eee0e",
+        "8d3fb836889f55f526",
+        "b8621e0e769e755916",
+        "735c1abd3f30c3998d",
+        "af992b52268a157c48",
+        "8ff9ef826defc0889f",
+        "5b4fe449a7e5efa1e5",
+        "0b0b958d2ae283abad",
+        "27f8ace93aaea5d2c5",
+        "917dd586834b00d743",
+        "7aa53da93c237f8076",
+        "4399a12dfc4781b59c",
+        "05c4ef10c75eb11552",
+        "59ec7c56c74316667a"
+      ],
+      "Germany_only_same_seed": {
+        "found": 15,
+        "precision_at_20": 0.75,
+        "average_precision": 0.5558168591157441
+      },
+      "additional_flooded_found": 1,
+      "source_sha256": {
+        "config.json": "dca5eac8777037f2fbc443f035da8386bff61d9369adc725f0f40dae5337693b",
+        "history.json": "66e721c6971ada0b03a121d22b290ec09964009a60a86dbb7e58f9685a554c2c",
+        "auxiliary.json": "674703f05cd6093786725748edf1cae9a624565b56f76af8ef0efd372ad1a889",
+        "validation_predictions.csv": "d23da9bb24bc8b885ec5713d9e6c86d0237f1b18d114dcafe80ef8b61fdad8c2",
+        "best.pt": "8ea95de6433504fc8345bac3db8a1057b7d3fed9f180da5f20cc3f7e8ea2d110"
+      },
+      "geographic_breakdown": {
+        "central-west": {
+          "found": 17,
+          "precision_at_20": 0.85,
+          "average_precision": 0.710576194264812,
+          "eligible": 141,
+          "flooded": 29
+        },
+        "central-east": {
+          "found": 8,
+          "precision_at_20": 0.4,
+          "average_precision": 0.4159103614357015,
+          "eligible": 66,
+          "flooded": 14
+        }
+      }
+    },
+    {
+      "seed": 2028,
+      "run": "1357051-floodnet-2028",
+      "best_epoch": 9,
+      "epochs_run": 13,
+      "found": 16,
+      "precision_at_20": 0.8,
+      "average_precision": 0.6370697146528256,
+      "top20": [
+        "615fae41a57bc6fec0",
+        "dd8ec16c49523eee0e",
+        "fc799816ffef6cd7d7",
+        "75f5a12dc9f7b0a164",
+        "f7e886f5204e5c18f6",
+        "5dc6af12dcafb7d4b4",
+        "af992b52268a157c48",
+        "0b0b958d2ae283abad",
+        "05c4ef10c75eb11552",
+        "27f8ace93aaea5d2c5",
+        "b8621e0e769e755916",
+        "f51c45855850896aaf",
+        "7aa53da93c237f8076",
+        "4399a12dfc4781b59c",
+        "917dd586834b00d743",
+        "0df7acbee6374de876",
+        "c5bed4556db891a51d",
+        "8d3fb836889f55f526",
+        "be9355d48a0ffe1256",
+        "5b4fe449a7e5efa1e5"
+      ],
+      "Germany_only_same_seed": {
+        "found": 15,
+        "precision_at_20": 0.75,
+        "average_precision": 0.5761866026500801
+      },
+      "additional_flooded_found": 1,
+      "source_sha256": {
+        "config.json": "302e28cfdaf5b039f1d87775cd545f9fd1cf4184ddda68e1f733384b57074b9f",
+        "history.json": "f7289d40e61aaee61b1df5f659b7f322955b784c2cd3d4b34ec9322fa83f8776",
+        "auxiliary.json": "c4e46bf22c9d69ce0e9d53c83c85991abd38fba12171b77ae18f7bfbfa837dc1",
+        "validation_predictions.csv": "2f096d08e744b007d8a5085e88a66b2700bb1c43e3dfc0e65994c7c84d9be5e7",
+        "best.pt": "83017afaad4099c7fa3650872147f5bf58eb549b4cfd8741c7d82b2ae8138c78"
+      },
+      "geographic_breakdown": {
+        "central-west": {
+          "found": 17,
+          "precision_at_20": 0.85,
+          "average_precision": 0.7557369059362204,
+          "eligible": 141,
+          "flooded": 29
+        },
+        "central-east": {
+          "found": 7,
+          "precision_at_20": 0.35,
+          "average_precision": 0.3521736445191215,
+          "eligible": 66,
+          "flooded": 14
+        }
+      }
+    }
+  ],
+  "mean_precision_at_20": 0.8166666666666668,
+  "std_precision_at_20": 0.028867513459481253,
+  "min_precision_at_20": 0.8,
+  "max_precision_at_20": 0.85,
+  "mean_average_precision": 0.6352418333496225,
+  "mean_additional_flooded_found": 1.6666666666666667,
+  "existing_result_files_verified": 3845
+}

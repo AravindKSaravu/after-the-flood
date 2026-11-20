@@ -1,0 +1,15 @@
+{
+  "manifest_sha256": "73a4d9b4e8f35b60d1e61f54c4218df16cfbd4ff503e4181b7432ea3629ab0d6",
+  "patches": 6492,
+  "source_images": 850,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.17868852463865897
+    },
+    {
+      "epoch": 2,
+      "loss": 0.10362135272333083
+    }
+  ]
+}
