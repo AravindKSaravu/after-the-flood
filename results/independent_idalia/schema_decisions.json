@@ -1,0 +1,8 @@
+{
+  "alignment": "Publisher nearest-start-vector displacement applied to each OSM vertex; custom roads unchanged.",
+  "labels": "Positive if aligned line overlaps any flooding polygon by nonzero line length; unknown overlap excludes entire road.",
+  "negative": "Default clear road or other labeled damage without flooding. This target is flooding, not general passability.",
+  "eligibility": "At least one crop passes alpha validity. Full source-road label retained, including portions outside retained crops.",
+  "sampling": "Uniform interval midpoints at <=25m; shared 128x128 grid at 0.3m/pixel. Duplicate windows within a road removed.",
+  "limitations": "One aerial scene; source road units and annotation rules differ from SpaceNet. Adjacent roads and crops are correlated."
+}

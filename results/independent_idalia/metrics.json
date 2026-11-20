@@ -1,0 +1,68 @@
+{
+  "eligible": 321,
+  "flooded": 37,
+  "prevalence": 0.11526479750778816,
+  "budget": 20,
+  "models": {
+    "original_post_logistic": {
+      "found": 3,
+      "precision_at_20": 0.15,
+      "recall_at_20": 0.08108108108108109,
+      "average_precision": 0.13817781645612687
+    },
+    "Germany_only_2026": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.02702702702702703,
+      "average_precision": 0.09605394442310597
+    },
+    "frozen_head_2026": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.02702702702702703,
+      "average_precision": 0.08860594472510372
+    },
+    "FloodNet_2026": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.13257236580496984
+    },
+    "Germany_only_2027": {
+      "found": 0,
+      "precision_at_20": 0.0,
+      "recall_at_20": 0.0,
+      "average_precision": 0.08491697961174241
+    },
+    "frozen_head_2027": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.02702702702702703,
+      "average_precision": 0.08838863772393113
+    },
+    "FloodNet_2027": {
+      "found": 3,
+      "precision_at_20": 0.15,
+      "recall_at_20": 0.08108108108108109,
+      "average_precision": 0.16125831935905932
+    },
+    "Germany_only_2028": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.02702702702702703,
+      "average_precision": 0.09316357108681741
+    },
+    "frozen_head_2028": {
+      "found": 1,
+      "precision_at_20": 0.05,
+      "recall_at_20": 0.02702702702702703,
+      "average_precision": 0.09327829167539707
+    },
+    "FloodNet_2028": {
+      "found": 2,
+      "precision_at_20": 0.1,
+      "recall_at_20": 0.05405405405405406,
+      "average_precision": 0.12687190336877177
+    }
+  }
+}

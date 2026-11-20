@@ -1,0 +1,240 @@
+[
+  {
+    "segment_id": "28e586485074ff8ac7d428c00e869ebf",
+    "label": 0,
+    "annotation_labels": [],
+    "length_m": 37.76088247101154,
+    "crops": [
+      {
+        "image": "28e586485074ff8ac7d428c00e869ebf-0.png",
+        "window": [
+          5960,
+          2678
+        ],
+        "valid_fraction": 1.0
+      },
+      {
+        "image": "28e586485074ff8ac7d428c00e869ebf-1.png",
+        "window": [
+          5908,
+          2642
+        ],
+        "valid_fraction": 1.0
+      }
+    ],
+    "aligned_pixels": [
+      [
+        14291.0,
+        6518.0
+      ],
+      [
+        14045.0,
+        6351.0
+      ]
+    ],
+    "metric_coordinates": [
+      [
+        269740.881095467,
+        3284499.2174495854
+      ],
+      [
+        269709.63909546705,
+        3284520.4264495852
+      ]
+    ],
+    "status": "eligible",
+    "ranks": {
+      "original_post_logistic": 7,
+      "Germany_only_2026": 6,
+      "FloodNet_2026": 1,
+      "FloodNet_2027": 2
+    }
+  },
+  {
+    "segment_id": "17a2d34c56090de336862f3ad60a37ee",
+    "label": 0,
+    "annotation_labels": [],
+    "length_m": 26.9338826202213,
+    "crops": [
+      {
+        "image": "17a2d34c56090de336862f3ad60a37ee-0.png",
+        "window": [
+          857,
+          1038
+        ],
+        "valid_fraction": 1.0
+      },
+      {
+        "image": "17a2d34c56090de336862f3ad60a37ee-1.png",
+        "window": [
+          816,
+          1021
+        ],
+        "valid_fraction": 1.0
+      }
+    ],
+    "aligned_pixels": [
+      [
+        2224.75,
+        2624.0
+      ],
+      [
+        2028.75,
+        2543.0
+      ]
+    ],
+    "metric_coordinates": [
+      [
+        268208.467345467,
+        3284993.755449585
+      ],
+      [
+        268183.575345467,
+        3285004.042449585
+      ]
+    ],
+    "status": "eligible",
+    "ranks": {
+      "original_post_logistic": 12,
+      "Germany_only_2026": 2,
+      "FloodNet_2026": 2,
+      "FloodNet_2027": 24
+    }
+  },
+  {
+    "segment_id": "37a0f2511f892a9598550882c75505c4",
+    "label": 1,
+    "annotation_labels": [
+      "Partial Flooding"
+    ],
+    "length_m": 7.0264407064158,
+    "crops": [
+      {
+        "image": "37a0f2511f892a9598550882c75505c4-0.png",
+        "window": [
+          2201,
+          523
+        ],
+        "valid_fraction": 1.0
+      }
+    ],
+    "aligned_pixels": [
+      [
+        5322.75,
+        1390.5
+      ],
+      [
+        5377.75,
+        1384.5
+      ]
+    ],
+    "metric_coordinates": [
+      [
+        268601.913345467,
+        3285150.4099495853
+      ],
+      [
+        268608.89834546705,
+        3285151.1719495854
+      ]
+    ],
+    "status": "eligible",
+    "ranks": {
+      "original_post_logistic": 5,
+      "Germany_only_2026": 120,
+      "FloodNet_2026": 30,
+      "FloodNet_2027": 3
+    }
+  },
+  {
+    "segment_id": "bd41aaf05cbd8305ed90bfbb96a6734c",
+    "label": 1,
+    "annotation_labels": [
+      "Partial Flooding",
+      "Total Flooding"
+    ],
+    "length_m": 7.992932440508097,
+    "crops": [
+      {
+        "image": "bd41aaf05cbd8305ed90bfbb96a6734c-0.png",
+        "window": [
+          2225,
+          518
+        ],
+        "valid_fraction": 1.0
+      }
+    ],
+    "aligned_pixels": [
+      [
+        5377.75,
+        1384.5
+      ],
+      [
+        5437.75,
+        1365.5
+      ]
+    ],
+    "metric_coordinates": [
+      [
+        268608.89834546705,
+        3285151.1719495854
+      ],
+      [
+        268616.51834546705,
+        3285153.584949585
+      ]
+    ],
+    "status": "eligible",
+    "ranks": {
+      "original_post_logistic": 2,
+      "Germany_only_2026": 102,
+      "FloodNet_2026": 43,
+      "FloodNet_2027": 15
+    }
+  },
+  {
+    "segment_id": "2ec0109fd8dc6858ec1bd32430f7326f",
+    "label": 1,
+    "annotation_labels": [
+      "Total Flooding"
+    ],
+    "length_m": 13.223255612718749,
+    "crops": [
+      {
+        "image": "2ec0109fd8dc6858ec1bd32430f7326f-0.png",
+        "window": [
+          2260,
+          515
+        ],
+        "valid_fraction": 1.0
+      }
+    ],
+    "aligned_pixels": [
+      [
+        5437.75,
+        1365.5
+      ],
+      [
+        5541.75,
+        1370.5
+      ]
+    ],
+    "metric_coordinates": [
+      [
+        268616.51834546705,
+        3285153.584949585
+      ],
+      [
+        268629.72634546703,
+        3285152.9499495854
+      ]
+    ],
+    "status": "eligible",
+    "ranks": {
+      "original_post_logistic": 41,
+      "Germany_only_2026": 243,
+      "FloodNet_2026": 85,
+      "FloodNet_2027": 13
+    }
+  }
+]

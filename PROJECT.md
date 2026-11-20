@@ -83,10 +83,19 @@ The overlays show the visible evidence. The explanations are hypotheses about th
 - Opened a live local iLab log view while training was active and streamed actual Slurm output in PowerShell. Downloaded checkpoints, histories, and scores under work/expanded_repeats/. Archived comparisons and the chart under results/floodnet_repeats/. Local reloads matched both saved top-20 segment sets.
 - Checked all 3,845 pre-existing result-file hashes. Added FLOODNET_REPEATS.md, analyze_floodnet_seeds.py, and repeat_floodnet_ilab.sbatch.
 
+## Independent Idalia evaluation milestone
+
+- Selected Steinhatchee River, Florida, after Hurricane Idalia (2023-08-30), before target-label or score inspection. Pinned CRASAR-U-DROIDs revision 5b7d32ca39ec441edcf79390c04ff61a34763417 and all ten existing post-event checkpoint hashes in results/independent_idalia/protocol.json. No training or checkpoint selection used this area.
+- Downloaded the 552,849,062-byte aerial orthomosaic and road/alignment annotations. Applied the publisher's nearest-vector vertex adjustment, nonzero road/polygon overlap flooding target, and fixed 0.3m/pixel crops. Excluded 23 unknown-label roads and 3 without eligible crops. Shared candidates: 321 roads, 37 flooded, 1,005 crops.
+- FloodNet seeds 2026/2027/2028 found 0/3/2 of 20 (0/15/10%; mean 8.3%). Germany-only fine-tuning found 1/0/1 (mean 3.3%); matched frozen neural heads 1/1/1 (5%); original logistic post-event found 3 (15%). The 80–85% development result failed to transfer to this scene. Mean FloodNet AP 0.140 versus original 0.138 and Germany-only 0.091.
+- This test changes geography, event, aerial image source, and annotation scheme together. It is a transfer stress test on one scene. Short and adjacent source road units are correlated. It cannot isolate a geographic effect or support broad deployment claims. No matching before-event imagery was supplied, so only post-event models were evaluated.
+- Added independent_idalia.py, fetch_idalia.py, analyze_idalia.py, review_idalia.py, and INDEPENDENT_IDALIA.md. Saved all rankings, top-20 lists, source/crop hashes, deterministic error cases, and alignment QA under results/independent_idalia/. Raw data and crops remain under data/CRASAR_Idalia and work/idalia. Inference used local CPU without another GPU job.
+- Verified every ranked export and top-20 count/AP, all ten checkpoint hashes, and all 3,860 pre-existing result-file hashes. Existing Germany, Louisiana, and validation evaluations are unchanged. Treat this Idalia test as frozen from now on.
+
 ## Next steps
 
-- Freeze the training and checkpoint-selection protocol before assessing a newly designated independent geography or event.
-- Retain the existing published evaluations and validation runs as historical references.
+- Prioritize diverse event-separated training data with harmonized road-flood targets and an overlap audit. Preserve all existing test geographies, including this Idalia scene, outside development data.
+- Compare road-focused features, scale matching, hard negatives, and aggregation on separate development events before a future fresh-event evaluation. More epochs on the current data are not established as a solution.
 
 ## Session handoff
 

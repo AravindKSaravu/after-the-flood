@@ -1,0 +1,57 @@
+{
+  "dataset": "CRASAR/CRASAR-U-DROIDs",
+  "revision": "5b7d32ca39ec441edcf79390c04ff61a34763417",
+  "area": "Steinhatchee River, Florida",
+  "event": "Hurricane Idalia",
+  "image": "test/imagery/UAS/20230830-SteinhatcheeRiver.geo.tif",
+  "road_labels": "test/annotations/UAS/road_damage_assessment/20230830-SteinhatcheeRiver.geo.tif.json",
+  "road_alignment": "test/annotations/UAS/road_alignment_adjustments/20230830-SteinhatcheeRiver.geo.tif.json",
+  "selection": "Earliest dated published Idalia road-annotation scene, chosen before inspecting labels or scores.",
+  "imagery": "Post-event aerial orthomosaic",
+  "metric_epsg": 32617,
+  "output_meters_per_pixel": 0.3,
+  "crop_pixels": 128,
+  "sampling_step_meters": 25,
+  "budget": 20,
+  "minimum_road_length_meters": 1,
+  "minimum_valid_crop_fraction": 0.85,
+  "target": "Any published partial or total flooding on the source road",
+  "positive_labels": [
+    "Partial Flooding",
+    "Total Flooding",
+    "Passable with Difficulty (Flooding)",
+    "Not Passable (Flooding)"
+  ],
+  "exclude_unknown": [
+    "Not Able To Determine"
+  ],
+  "negative": "Known labeled or default clear road with no flooding annotation",
+  "aggregation": "Mean crop logits for neural heads; mean frozen image embeddings before the saved logistic head",
+  "tie_break": "Ascending source-stable segment ID",
+  "model_paths": {
+    "original_post_logistic": "work/post.joblib",
+    "Germany_only_2026": "work/finetune/rutgers/1356620-post/best.pt",
+    "frozen_head_2026": "work/repeats/1356789-frozen-2026/best.pt",
+    "FloodNet_2026": "work/expanded/1356821-floodnet/best.pt",
+    "Germany_only_2027": "work/repeats/1356789-tuned-2027/best.pt",
+    "frozen_head_2027": "work/repeats/1356789-frozen-2027/best.pt",
+    "FloodNet_2027": "work/expanded_repeats/1357051-floodnet-2027/best.pt",
+    "Germany_only_2028": "work/repeats/1356789-tuned-2028/best.pt",
+    "frozen_head_2028": "work/repeats/1356789-frozen-2028/best.pt",
+    "FloodNet_2028": "work/expanded_repeats/1357051-floodnet-2028/best.pt"
+  },
+  "model_sha256": {
+    "original_post_logistic": "a6aea4775855e6c4413e312973405c3f43ddfe49f724d3669e1dabcecb3b9b52",
+    "Germany_only_2026": "47353c66e76a4e32ce74b100761ce610eaca62c529f208db38e52afd851b64ae",
+    "frozen_head_2026": "8d2f1364c8b8742892fb8eeb67fe6a6634c5a78460ff3b7fafea01f17ea155ef",
+    "FloodNet_2026": "f9db8aa21b4f21055919d9c7a7b8140ec7fbb3ae2387f667af9b7d23c1acbfb2",
+    "Germany_only_2027": "7b9c84f19a2d44245cea1cb5a9b42461e0acf1bd19a856ee6ac67d5e6d10d1c1",
+    "frozen_head_2027": "81ae33b15b74e78b6ff0e3b2f29d086c2923e4883b0c7fb8e287421b451e44e7",
+    "FloodNet_2027": "8ea95de6433504fc8345bac3db8a1057b7d3fed9f180da5f20cc3f7e8ea2d110",
+    "Germany_only_2028": "f7972b75c83ef60a73005c8b7530afe83afd5d5acf5c2aa7175a2154adf6f082",
+    "frozen_head_2028": "2a5c40bf31bd1281382b1064599a3b37a4078afe71c10a3e2d119b624b846f90",
+    "FloodNet_2028": "83017afaad4099c7fa3650872147f5bf58eb549b4cfd8741c7d82b2ae8138c78"
+  },
+  "fitting": "Inference only, no thresholds or hyperparameters selected on this area",
+  "paired_models": "This source provides post-event aerial road labels. Comparison uses post-event models."
+}

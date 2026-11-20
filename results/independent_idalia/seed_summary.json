@@ -1,0 +1,95 @@
+{
+  "groups": {
+    "Germany_only": {
+      "found_by_seed": [
+        1,
+        0,
+        1
+      ],
+      "mean_precision_at_20": 0.03333333333333333,
+      "sd_precision_at_20": 0.02886751345948129,
+      "mean_average_precision": 0.09137816504055525
+    },
+    "frozen_head": {
+      "found_by_seed": [
+        1,
+        1,
+        1
+      ],
+      "mean_precision_at_20": 0.05000000000000001,
+      "sd_precision_at_20": 8.498374721940739e-18,
+      "mean_average_precision": 0.0900909580414773
+    },
+    "FloodNet": {
+      "found_by_seed": [
+        0,
+        3,
+        2
+      ],
+      "mean_precision_at_20": 0.08333333333333333,
+      "sd_precision_at_20": 0.07637626158259733,
+      "mean_average_precision": 0.14023419617760033
+    }
+  },
+  "shortlist_differences_vs_original": {
+    "2026": {
+      "shared_picks": [
+        "046a196146142b61c73f1b4c03c5761a",
+        "0a25656a60dccdb8bed6124643a32228",
+        "17a2d34c56090de336862f3ad60a37ee",
+        "1e02380e3730b6793c42be55b0c8f1bc",
+        "2092706499068f78b821536b95cb2d06",
+        "28e586485074ff8ac7d428c00e869ebf",
+        "49dbc4ed39f5d6e6cfd22d74eaa40dec",
+        "91f9ae9f6af49fb439f334afa9b4ed5c",
+        "ac248cb0f16d39b516b7a6b7d2325b7e",
+        "c8fb4939e597d50531031665803c2a3a",
+        "da9828bbd3eaa5aa36a27a20d2639223"
+      ],
+      "original_only_flooded": [
+        "37a0f2511f892a9598550882c75505c4",
+        "8f097ac7c027cd0d9328ccc5b3430534",
+        "bd41aaf05cbd8305ed90bfbb96a6734c"
+      ],
+      "FloodNet_only_flooded": []
+    },
+    "2027": {
+      "shared_picks": [
+        "1e02380e3730b6793c42be55b0c8f1bc",
+        "28e586485074ff8ac7d428c00e869ebf",
+        "37a0f2511f892a9598550882c75505c4",
+        "49dbc4ed39f5d6e6cfd22d74eaa40dec",
+        "ac248cb0f16d39b516b7a6b7d2325b7e",
+        "bd41aaf05cbd8305ed90bfbb96a6734c",
+        "c8fb4939e597d50531031665803c2a3a",
+        "da9828bbd3eaa5aa36a27a20d2639223",
+        "fe8a6430e357654fc9556d8351b0e7cc"
+      ],
+      "original_only_flooded": [
+        "8f097ac7c027cd0d9328ccc5b3430534"
+      ],
+      "FloodNet_only_flooded": [
+        "2ec0109fd8dc6858ec1bd32430f7326f"
+      ]
+    },
+    "2028": {
+      "shared_picks": [
+        "17a2d34c56090de336862f3ad60a37ee",
+        "1e02380e3730b6793c42be55b0c8f1bc",
+        "28e586485074ff8ac7d428c00e869ebf",
+        "37a0f2511f892a9598550882c75505c4",
+        "49dbc4ed39f5d6e6cfd22d74eaa40dec",
+        "bd41aaf05cbd8305ed90bfbb96a6734c",
+        "c8fb4939e597d50531031665803c2a3a",
+        "da9828bbd3eaa5aa36a27a20d2639223",
+        "fe8a6430e357654fc9556d8351b0e7cc"
+      ],
+      "original_only_flooded": [
+        "8f097ac7c027cd0d9328ccc5b3430534"
+      ],
+      "FloodNet_only_flooded": []
+    }
+  },
+  "random_expected_hits_at_20": 2.305295950155763,
+  "interpretation": "Seed repeats use the same scene and are not independent geographic replications."
+}

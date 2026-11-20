@@ -1,0 +1,38 @@
+{
+  "source_roads": 347,
+  "eligible": 321,
+  "flooded": 37,
+  "crops": 1005,
+  "exclusions": {
+    "no_eligible_crop": 3,
+    "unknown_annotation": 23
+  },
+  "source_sha256": {
+    "20230830-SteinhatcheeRiver.geo.tif": "610e61cb10e6a21d233d03f6f303a6a93e2b88ea8594bddc5bc60eff77e6ea0e",
+    "20230830-SteinhatcheeRiver.geo.tif.json": "0b6385761ddd1219277d9b85dfee76b040147c1e8b5ce105a9a769e9ad475321",
+    "alignment.json": "8ed31006ed836e3495390060b6689b40c0d98c4a3567fd8319fe9aa9d4d30dc7"
+  },
+  "native_resolution_m": 0.127,
+  "native_crs": "EPSG:32617",
+  "annotation_polygon_counts": {
+    "Total Flooding": 37,
+    "Not Able To Determine": 25,
+    "Partial Flooding": 22,
+    "Partial Obstruction": 4,
+    "Particulate Total": 5,
+    "Total Obstruction": 1
+  },
+  "grid_transform": [
+    0.3,
+    0.0,
+    267925.924095467,
+    0.0,
+    -0.3,
+    3285327.0034495853,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "grid_width": 11889,
+  "grid_height": 4763
+}
