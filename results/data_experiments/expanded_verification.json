@@ -1,0 +1,128 @@
+{
+  "checkpoint_verification": {
+    "found": 17,
+    "average_precision": 0.6442591567810961,
+    "max_absolute_score_difference_gpu_to_cpu": 0.02413654327392578,
+    "score_correlation_gpu_to_cpu": 0.9999924141313169,
+    "ap_difference_cpu_minus_saved_gpu": 4.614831283944465e-05,
+    "top20_segment_overlap": 20,
+    "parameters": 964001,
+    "trainable_parameters": 681633
+  },
+  "geographic_breakdown": {
+    "central-west": {
+      "same_seed_Germany_only": {
+        "eligible": 141,
+        "flooded": 29,
+        "found": 14,
+        "precision_at_20": 0.7,
+        "recall_at_20": 0.4827586206896552,
+        "average_precision": 0.7188788201452889
+      },
+      "with_FloodNet": {
+        "eligible": 141,
+        "flooded": 29,
+        "found": 16,
+        "precision_at_20": 0.8,
+        "recall_at_20": 0.5517241379310345,
+        "average_precision": 0.7371984909297697
+      }
+    },
+    "central-east": {
+      "same_seed_Germany_only": {
+        "eligible": 66,
+        "flooded": 14,
+        "found": 6,
+        "precision_at_20": 0.3,
+        "recall_at_20": 0.42857142857142855,
+        "average_precision": 0.3449695778163445
+      },
+      "with_FloodNet": {
+        "eligible": 66,
+        "flooded": 14,
+        "found": 7,
+        "precision_at_20": 0.35,
+        "recall_at_20": 0.5,
+        "average_precision": 0.4561744365737106
+      }
+    }
+  },
+  "shortlist_changes": {
+    "added": [
+      {
+        "segment_id": "7aa53da93c237f8076",
+        "source_road_id": "way/847406306",
+        "tile_id": "0_30_62",
+        "label": 1
+      },
+      {
+        "segment_id": "830129cfb2e4570232",
+        "source_road_id": "way/847402191",
+        "tile_id": "0_30_61",
+        "label": 1
+      },
+      {
+        "segment_id": "917dd586834b00d743",
+        "source_road_id": "way/847402130",
+        "tile_id": "0_30_63",
+        "label": 0
+      },
+      {
+        "segment_id": "9bd6be63ae96b925c2",
+        "source_road_id": "way/847402135",
+        "tile_id": "0_30_61",
+        "label": 1
+      },
+      {
+        "segment_id": "b11b065f868b5d2e81",
+        "source_road_id": "way/847402176",
+        "tile_id": "0_30_70",
+        "label": 0
+      },
+      {
+        "segment_id": "f51c45855850896aaf",
+        "source_road_id": "way/847406839",
+        "tile_id": "0_35_61",
+        "label": 1
+      }
+    ],
+    "dropped": [
+      {
+        "segment_id": "10a7f27c4353edb5a3",
+        "source_road_id": "way/847402175",
+        "tile_id": "0_30_70",
+        "label": 0
+      },
+      {
+        "segment_id": "3bce530cb4027311d4",
+        "source_road_id": "way/847402088",
+        "tile_id": "0_34_61",
+        "label": 1
+      },
+      {
+        "segment_id": "8ff9ef826defc0889f",
+        "source_road_id": "way/847402007",
+        "tile_id": "0_36_61",
+        "label": 0
+      },
+      {
+        "segment_id": "be9355d48a0ffe1256",
+        "source_road_id": "way/847402044",
+        "tile_id": "0_36_61",
+        "label": 0
+      },
+      {
+        "segment_id": "d516ce14b5e38b709c",
+        "source_road_id": "way/847401995",
+        "tile_id": "0_30_70",
+        "label": 0
+      },
+      {
+        "segment_id": "dbcfb3ba78b142cb39",
+        "source_road_id": "way/847401956",
+        "tile_id": "0_30_60",
+        "label": 0
+      }
+    ]
+  }
+}

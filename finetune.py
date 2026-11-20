@@ -45,16 +45,17 @@ class Roads(Dataset):
 
 
 class RoadModel(nn.Module):
-    def __init__(self, paired, pretrained=True):
+    def __init__(self, paired, pretrained=True, freeze_encoder=False):
         super().__init__()
         self.paired = paired
         base = mobilenet_v3_small(weights=MobileNet_V3_Small_Weights.IMAGENET1K_V1 if pretrained else None)
         self.encoder = base.features
         for parameter in self.encoder.parameters():
             parameter.requires_grad = False
-        for block in self.encoder[-3:]:
-            for parameter in block.parameters():
-                parameter.requires_grad = True
+        if not freeze_encoder:
+            for block in self.encoder[-3:]:
+                for parameter in block.parameters():
+                    parameter.requires_grad = True
         self.project = nn.Linear(576 * (3 if paired else 1), 64)
         self.head = nn.Sequential(nn.ReLU(), nn.Dropout(.2), nn.Linear(64, 1))
 
@@ -101,6 +102,9 @@ def main():
     parser.add_argument("--work", type=Path, default=Path("work"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--method", choices=("post", "paired"), required=True)
+    parser.add_argument("--freeze-encoder", action="store_true")
+    parser.add_argument("--aux-work", type=Path)
+    parser.add_argument("--aux-epochs", type=int, default=2)
     parser.add_argument("--epochs", type=int, default=15)
     parser.add_argument("--patience", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -108,8 +112,10 @@ def main():
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     args = parser.parse_args()
-    if min(args.epochs, args.patience, args.batch_size) < 1 or args.workers < 0:
+    if min(args.epochs, args.patience, args.batch_size, args.aux_epochs) < 1 or args.workers < 0:
         parser.error("Training counts must be positive and workers nonnegative")
+    if args.aux_work and (args.method != "post" or args.freeze_encoder):
+        parser.error("Auxiliary FloodNet pretraining requires post-event fine-tuning")
     args.output.mkdir(parents=True, exist_ok=False)
     random.seed(args.seed)
     np.random.seed(args.seed)
@@ -131,13 +137,44 @@ def main():
     loaders = [DataLoader(Roads(args.work, examples, training), batch_size=args.batch_size,
                           shuffle=training, num_workers=args.workers, pin_memory=device.type == "cuda")
                for examples, training in ((train, True), (expanded, False))]
-    model = RoadModel(args.method == "paired").to(device)
+    model = RoadModel(args.method == "paired", freeze_encoder=args.freeze_encoder).to(device)
     encoder = [p for p in model.encoder.parameters() if p.requires_grad]
     other = list(model.project.parameters()) + list(model.head.parameters())
     optimizer = torch.optim.AdamW([{"params": encoder, "lr": 1e-5},
                                     {"params": other, "lr": 1e-3}], weight_decay=1e-3)
     criterion = nn.BCEWithLogitsLoss()
+    aux_history = []
+    auxiliary = None
+    if args.aux_work:
+        aux_manifest = args.aux_work / "manifest.jsonl"
+        auxiliary = [json.loads(line) for line in aux_manifest.read_text(encoding="utf-8").splitlines()]
+        if any(row["split"] != "train" or row.get("dataset") != "FloodNet official train" for row in auxiliary):
+            raise ValueError("Auxiliary stage requires only official FloodNet training examples")
+        if len({row["label"] for row in auxiliary}) != 2:
+            raise ValueError("Auxiliary data must include both road classes")
+        aux_loader = DataLoader(Roads(args.aux_work, auxiliary, True), batch_size=args.batch_size,
+                                shuffle=True, num_workers=args.workers, pin_memory=device.type == "cuda")
+        for aux_epoch in range(1, args.aux_epochs + 1):
+            model.train()
+            total = 0.
+            for pair, labels, _ in aux_loader:
+                optimizer.zero_grad(set_to_none=True)
+                loss = criterion(model(pair.to(device)), labels.to(device, dtype=torch.float32))
+                loss.backward()
+                nn.utils.clip_grad_norm_(model.parameters(), 1.)
+                optimizer.step()
+                total += loss.item() * len(pair)
+            aux_history.append({"epoch": aux_epoch, "loss": total / len(auxiliary)})
+            print(json.dumps({"auxiliary": aux_history[-1]}), flush=True)
+        optimizer = torch.optim.AdamW([{"params": encoder, "lr": 1e-5},
+                                       {"params": other, "lr": 1e-3}], weight_decay=1e-3)
+        (args.output / "auxiliary.json").write_text(json.dumps({
+            "manifest_sha256": hashlib.sha256(aux_manifest.read_bytes()).hexdigest(),
+            "patches": len(auxiliary),
+            "source_images": len({row["source_road_id"] for row in auxiliary}),
+            "history": aux_history}, indent=2), encoding="utf-8")
     config = {**vars(args), "work": str(args.work), "output": str(args.output),
+              "aux_work": str(args.aux_work) if args.aux_work else None,
               "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
               "train_roads": len(train), "validation_roads": len(val),
               "selection": "validation hits at 20, then AP", "torch": torch.__version__,

@@ -1,0 +1,107 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.5900779714832058,
+    "found": 9,
+    "precision_at_20": 0.45,
+    "average_precision": 0.28357743520585377
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.541811038456954,
+    "found": 10,
+    "precision_at_20": 0.5,
+    "average_precision": 0.410957174109728
+  },
+  {
+    "epoch": 3,
+    "training_loss": 0.5019272743881523,
+    "found": 13,
+    "precision_at_20": 0.65,
+    "average_precision": 0.5127900111869578
+  },
+  {
+    "epoch": 4,
+    "training_loss": 0.4689086644680469,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.5449909207620962
+  },
+  {
+    "epoch": 5,
+    "training_loss": 0.442951513575269,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.535148389476779
+  },
+  {
+    "epoch": 6,
+    "training_loss": 0.42918510762127965,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.5556459020545246
+  },
+  {
+    "epoch": 7,
+    "training_loss": 0.4095722755828461,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.5579819925979148
+  },
+  {
+    "epoch": 8,
+    "training_loss": 0.39155027866363523,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.5417962222802802
+  },
+  {
+    "epoch": 9,
+    "training_loss": 0.3719524974946852,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.5428179737286286
+  },
+  {
+    "epoch": 10,
+    "training_loss": 0.36913099722428755,
+    "found": 15,
+    "precision_at_20": 0.75,
+    "average_precision": 0.5510008742631592
+  },
+  {
+    "epoch": 11,
+    "training_loss": 0.33768153376393506,
+    "found": 15,
+    "precision_at_20": 0.75,
+    "average_precision": 0.5309633509081725
+  },
+  {
+    "epoch": 12,
+    "training_loss": 0.34308383000361453,
+    "found": 15,
+    "precision_at_20": 0.75,
+    "average_precision": 0.5255711927680234
+  },
+  {
+    "epoch": 13,
+    "training_loss": 0.35962967315277494,
+    "found": 15,
+    "precision_at_20": 0.75,
+    "average_precision": 0.5558168591157441
+  },
+  {
+    "epoch": 14,
+    "training_loss": 0.3210160453598221,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.5475508399090644
+  },
+  {
+    "epoch": 15,
+    "training_loss": 0.3072360586036335,
+    "found": 14,
+    "precision_at_20": 0.7,
+    "average_precision": 0.5735622451685713
+  }
+]

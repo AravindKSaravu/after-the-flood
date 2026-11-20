@@ -1,0 +1,27 @@
+[
+  {
+    "run": "1356789-frozen-2026",
+    "changed_encoder_state_tensors": 0,
+    "selected_epoch": 8
+  },
+  {
+    "run": "1356789-frozen-2027",
+    "changed_encoder_state_tensors": 0,
+    "selected_epoch": 10
+  },
+  {
+    "run": "1356789-frozen-2028",
+    "changed_encoder_state_tensors": 0,
+    "selected_epoch": 8
+  },
+  {
+    "run": "1356789-tuned-2027",
+    "changed_encoder_state_tensors": 29,
+    "selected_epoch": 13
+  },
+  {
+    "run": "1356789-tuned-2028",
+    "changed_encoder_state_tensors": 29,
+    "selected_epoch": 7
+  }
+]

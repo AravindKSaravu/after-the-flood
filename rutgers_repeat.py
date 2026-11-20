@@ -1,0 +1,101 @@
+"""Upload and run the fixed Rutgers repeat experiment with one interactive SSH login."""
+import argparse
+import getpass
+import json
+from pathlib import Path
+import shlex
+import time
+import traceback
+
+import paramiko
+
+ROOT = Path(__file__).resolve().parent
+REMOTE = "/common/users/aks291/after-the-flood"
+OUTPUT = ROOT / "work/repeats"
+STATUS = OUTPUT / "status.json"
+
+
+def status(value):
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    STATUS.write_text(json.dumps(value, indent=2), encoding="utf-8")
+    print(json.dumps(value), flush=True)
+
+
+def command(client, text):
+    _, stdout, stderr = client.exec_command(text, timeout=30)
+    output = stdout.read().decode()
+    error = stderr.read().decode()
+    if stdout.channel.recv_exit_status():
+        raise RuntimeError(output + error)
+    return output.strip()
+
+
+def run(stage):
+    client = paramiko.SSHClient()
+    client.load_host_keys(str(Path.home() / ".ssh/known_hosts"))
+    client.set_missing_host_key_policy(paramiko.RejectPolicy())
+    try:
+        password = getpass.getpass("Rutgers password (input hidden): ")
+        client.connect("ilab1.cs.rutgers.edu", username="aks291", password=password,
+                       allow_agent=False, look_for_keys=False, timeout=30,
+                       auth_timeout=90)
+        del password
+        client.get_transport().set_keepalive(30)
+        sftp = client.open_sftp()
+        job_script = "repeat_ilab.sbatch" if stage == "repeat" else "expanded_ilab.sbatch"
+        upload = ("finetune.py", job_script) if stage == "repeat" else (
+            "finetune.py", job_script, "prepare_floodnet.py")
+        for name in upload:
+            remote = REMOTE + "/" + name
+            sftp.put(str(ROOT / name), remote)
+        prefix = "repeat" if stage == "repeat" else "expanded"
+        job = command(client, f"cd {shlex.quote(REMOTE)} && sbatch --parsable {job_script}").split(";")[0]
+        if not job.isdigit():
+            raise RuntimeError(f"Unexpected Slurm job identifier {job}")
+        status({"job": job, "state": "SUBMITTED"})
+        while True:
+            state = command(client, f"sacct -j {job} -X -n -o State,ExitCode").strip()
+            status({"job": job, "state": state})
+            try:
+                sftp.get(f"{REMOTE}/logs/{prefix}-{job}.log",
+                         str(OUTPUT / f"{prefix}-{job}-live.log"))
+            except FileNotFoundError:
+                pass
+            if any(word in state for word in ("FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL")):
+                log = command(client, f"tail -n 30 {REMOTE}/logs/{prefix}-{job}.log")
+                raise RuntimeError(state + "\n" + log)
+            if "COMPLETED" in state:
+                break
+            time.sleep(20)
+        directory = "repeats" if stage == "repeat" else "expanded"
+        prefix = "repeat" if stage == "repeat" else "expanded"
+        remote_paths = command(client, f"find {REMOTE}/work/{directory} -maxdepth 1 -type d -name '{job}-*'").splitlines()
+        expected = 5 if stage == "repeat" else 1
+        if len(remote_paths) != expected:
+            raise RuntimeError(f"Expected {expected} training outputs, found {len(remote_paths)}")
+        for remote in remote_paths:
+            local = OUTPUT / Path(remote).name
+            local.mkdir(exist_ok=True)
+            for name in ("config.json", "history.json", "validation_predictions.csv", "best.pt"):
+                sftp.get(remote + "/" + name, str(local / name))
+        sftp.get(f"{REMOTE}/logs/{prefix}-{job}.log", str(OUTPUT / f"{prefix}-{job}.log"))
+        if stage == "expanded":
+            sftp.get(f"{REMOTE}/data/FloodNet/provenance.json", str(OUTPUT / "FloodNet-provenance.json"))
+            sftp.get(remote_paths[0] + "/auxiliary.json", str(OUTPUT / Path(remote_paths[0]).name / "auxiliary.json"))
+        status({"job": job, "state": "DOWNLOADED", "runs": [Path(p).name for p in remote_paths]})
+        print("RUNS COMPLETE AND DOWNLOADED", flush=True)
+    except BaseException as error:
+        status({"state": "ERROR", "error": str(error)})
+        traceback.print_exc()
+    finally:
+        client.close()
+    input("Press Enter to close.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", choices=("repeat", "expanded"), default="repeat")
+    args = parser.parse_args()
+    OUTPUT = ROOT / "work" / ("repeats" if args.stage == "repeat" else "expanded")
+    STATUS = OUTPUT / "status.json"
+    run(args.stage)

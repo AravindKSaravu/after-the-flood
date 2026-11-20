@@ -68,11 +68,17 @@ The overlays show the visible evidence. The explanations are hypotheses about th
 - Reloaded both checkpoints locally. Top-20 segment sets and hit counts matched the saved GPU predictions. Small CPU/GPU score differences are quantified in results/gpu_analysis/analysis.json. Both published evaluation hash sets matched the original audit.
 - Added GPU_RESULTS.md, analyze_gpu.py, and the comparison chart. The downloaded checkpoints are under work/finetune/rutgers/. The archived analysis is under results/gpu_analysis/.
 
+### Repeat controls and additional data
+
+- Rutgers job 1356789 completed post-event seeds 2027/2028 and matched frozen-encoder controls for 2026/2027/2028. Each group found 14, 15, and 15 flooded roads in 20 validation checks, with mean precision 73.3%. Encoder updates added zero hits for each matched seed. All encoder state tensors stayed unchanged in the controls.
+- Rutgers job 1356821 downloaded the official FloodNet release and prepared 6,492 road patches from 850 of its 1,445 official training images. It trained two auxiliary epochs and then fine-tuned on Germany with seed 2026. The selected checkpoint found 17/20 (85%, AP 0.644) on Germany validation, versus 14/20 for that seed without FloodNet. This is a selected one-seed development estimate.
+- Downloaded all checkpoints and metadata. The expanded checkpoint's local reload matched the saved top-20 segment set and hit count. Source data hashes, archived predictions, encoder verification, and comparisons are under results/data_experiments/. All 3,817 pre-existing result-file hashes were checked.
+- Added DATA_EXPERIMENTS.md, prepare_floodnet.py, analyze_repeats.py, repeat_ilab.sbatch, expanded_ilab.sbatch, and the interactive Rutgers submission/download helper. Raw FloodNet data remains on Rutgers storage, outside Git.
+
 ## Next steps
 
-- Repeat the fixed post-event fine-tuning run with two additional seeds and add the same neural head with a frozen encoder as a control.
-- Before expanding paired experiments, test retention of the post-event branch and the revised baseline's road focus under the same training protocol.
-- Designate a new independent evaluation area after development selection. Keep the existing published region results as historical references.
+- Repeat the fixed FloodNet auxiliary training experiment with seeds 2027 and 2028 before choosing a final model.
+- Designate a new independent evaluation geography or event after development selection. Keep the existing published evaluations as historical references.
 
 ## Session handoff
 

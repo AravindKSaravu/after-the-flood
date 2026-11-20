@@ -1,0 +1,35 @@
+{
+  "source": "https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&e=2&dl=1",
+  "archive_bytes": 13057835433,
+  "archive_sha256": "13edcce9a23526fc5eaee6ec6b12005464222928e24cfd4808cd5f00eb8f18f4",
+  "official_train_pairs": 1445,
+  "contributing_train_images": 850,
+  "patches_by_label": {
+    "0": 5243,
+    "1": 1249
+  },
+  "mask_pixels_by_class": {
+    "5": 1979142780,
+    "2": 572544673,
+    "6": 3107988573,
+    "8": 36997059,
+    "9": 9914900430,
+    "4": 966381628,
+    "7": 32624508,
+    "0": 308842999,
+    "3": 559209008,
+    "1": 318505750
+  },
+  "exclusions": {
+    "image_without_eligible_road_window": 595,
+    "mixed_road_label_window": 14
+  },
+  "road_class_ids": {
+    "3": 1,
+    "4": 0
+  },
+  "crop_input_pixels": 256,
+  "crop_output_pixels": 128,
+  "max_patches_per_class_per_image": 8,
+  "note": "Auxiliary drone road patches. Counts are correlated patches, not independent satellite roads."
+}

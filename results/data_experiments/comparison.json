@@ -1,0 +1,173 @@
+{
+  "scope": "Same Germany validation candidates, selected checkpoints",
+  "eligible": 207,
+  "flooded": 43,
+  "runs": [
+    {
+      "run": "1356620-post",
+      "group": "finetuned",
+      "seed": 2026,
+      "best_epoch": 5,
+      "epochs_run": 9,
+      "found": 14,
+      "precision_at_20": 0.7,
+      "average_precision": 0.6006107670699913,
+      "input_sha256": {
+        "config.json": "d0634283479ab7903e4e2e1ea44f4c0bb4cefda03e86b259ff85175499375183",
+        "history.json": "caeb9c2d51719cb97dc8b4e8e6859072f2c6d856b953150bc7943dbf0637936f",
+        "validation_predictions.csv": "9e746ea4a6f6f3812bfa5ebf1e481e230658da2f557b7f7c13cdc45fd05e2993",
+        "best.pt": "47353c66e76a4e32ce74b100761ce610eaca62c529f208db38e52afd851b64ae"
+      },
+      "changed_encoder_state_tensors": 29
+    },
+    {
+      "run": "1356789-tuned-2027",
+      "group": "finetuned",
+      "seed": 2027,
+      "best_epoch": 13,
+      "epochs_run": 15,
+      "found": 15,
+      "precision_at_20": 0.75,
+      "average_precision": 0.5558168591157441,
+      "input_sha256": {
+        "config.json": "37d2c005ec0611c0d7cd91ddfc0d7388bfbbc32ec761c44c6e6ec3e9742975f4",
+        "history.json": "8aa00eff560faeaf8b11d30eb3dce7bd28c2d7d973c6ace4e94d6e778a330a30",
+        "validation_predictions.csv": "dbb597a6132104a1a07df1a84481327d853f0ba8cf4ebdafdfbcabb483144a45",
+        "best.pt": "7b9c84f19a2d44245cea1cb5a9b42461e0acf1bd19a856ee6ac67d5e6d10d1c1"
+      },
+      "changed_encoder_state_tensors": 29
+    },
+    {
+      "run": "1356789-tuned-2028",
+      "group": "finetuned",
+      "seed": 2028,
+      "best_epoch": 7,
+      "epochs_run": 11,
+      "found": 15,
+      "precision_at_20": 0.75,
+      "average_precision": 0.5761866026500801,
+      "input_sha256": {
+        "config.json": "493750e820a5efb37784993563b68706c9b3d805ad191a04350c61664eb97d32",
+        "history.json": "fb36976aeb39fe338b78db8dd462fe378cb6ab818cb5605456311e0bcda67807",
+        "validation_predictions.csv": "e06f26864342f0d9e23349975f65d6685cde710ba5d708923d3889ec04a9fd2a",
+        "best.pt": "f7972b75c83ef60a73005c8b7530afe83afd5d5acf5c2aa7175a2154adf6f082"
+      },
+      "changed_encoder_state_tensors": 29
+    },
+    {
+      "run": "1356789-frozen-2026",
+      "group": "frozen_control",
+      "seed": 2026,
+      "best_epoch": 8,
+      "epochs_run": 12,
+      "found": 14,
+      "precision_at_20": 0.7,
+      "average_precision": 0.6019480028949737,
+      "input_sha256": {
+        "config.json": "c979ad275cab3fb10ca5f9cb2d748eda4c29b1ecfef6687d94f92889fd5af2e0",
+        "history.json": "f94c71d75544db86c8d9b02be3b37276a753a2e81f83cd529f4d4b2396a92f38",
+        "validation_predictions.csv": "93d726f89c0a46ccb1f1c032b0b09da6311cf94114ef8a9399a73ab375e592cb",
+        "best.pt": "8d2f1364c8b8742892fb8eeb67fe6a6634c5a78460ff3b7fafea01f17ea155ef"
+      },
+      "changed_encoder_state_tensors": 0
+    },
+    {
+      "run": "1356789-frozen-2027",
+      "group": "frozen_control",
+      "seed": 2027,
+      "best_epoch": 10,
+      "epochs_run": 14,
+      "found": 15,
+      "precision_at_20": 0.75,
+      "average_precision": 0.5360689735737716,
+      "input_sha256": {
+        "config.json": "d48193d448bf41c8cfb2717d492d4c7a1de0b83c4e9aa58540d6280ae4a3942b",
+        "history.json": "3c0f155c35f4c6acd785e386ef618dc250a1d66b7ccbac7a57cc0eb1cd8b837e",
+        "validation_predictions.csv": "96feebd8c349c8cc2b7f3612035fc733969616cdee5cb93ac6bac0c7ac557368",
+        "best.pt": "81ae33b15b74e78b6ff0e3b2f29d086c2923e4883b0c7fb8e287421b451e44e7"
+      },
+      "changed_encoder_state_tensors": 0
+    },
+    {
+      "run": "1356789-frozen-2028",
+      "group": "frozen_control",
+      "seed": 2028,
+      "best_epoch": 8,
+      "epochs_run": 12,
+      "found": 15,
+      "precision_at_20": 0.75,
+      "average_precision": 0.5828491169498095,
+      "input_sha256": {
+        "config.json": "a519913dd43926ae70e0e8e3ae28fc41817697979e3e3e8546d40c8ca1b554a4",
+        "history.json": "690692756b02a466e2d7f0b3a0cd8910f935f3500ac073adeadeb15284cbd572",
+        "validation_predictions.csv": "258ea040d652350157a4566b376a7f6d90ce4fa95f5f9f78d379c53fc6bba25d",
+        "best.pt": "2a5c40bf31bd1281382b1064599a3b37a4078afe71c10a3e2d119b624b846f90"
+      },
+      "changed_encoder_state_tensors": 0
+    },
+    {
+      "run": "1356821-floodnet",
+      "group": "floodnet_then_finetune",
+      "seed": 2026,
+      "best_epoch": 12,
+      "epochs_run": 15,
+      "found": 17,
+      "precision_at_20": 0.85,
+      "average_precision": 0.6442130084682567,
+      "input_sha256": {
+        "config.json": "7b36bbd3caca97e08f909ca7180d415a7472d6f0ced849c0ff0a7d2d841f55da",
+        "history.json": "8fea6e2b3ed032b25a97e4cb02f066f30d08a723c88be277441efb63f301dd67",
+        "validation_predictions.csv": "4f7214312044cc52f341ffdbcebb1db6908ffa487aba15bd256d2b807a1ac4d1",
+        "best.pt": "f9db8aa21b4f21055919d9c7a7b8140ec7fbb3ae2387f667af9b7d23c1acbfb2"
+      },
+      "changed_encoder_state_tensors": 29
+    }
+  ],
+  "groups": {
+    "finetuned": {
+      "runs": 3,
+      "mean_found": 14.666666666666666,
+      "min_found": 14,
+      "max_found": 15,
+      "mean_precision_at_20": 0.7333333333333334,
+      "std_precision_at_20": 0.028867513459481315,
+      "mean_average_precision": 0.5775380762786052
+    },
+    "frozen_control": {
+      "runs": 3,
+      "mean_found": 14.666666666666666,
+      "min_found": 14,
+      "max_found": 15,
+      "mean_precision_at_20": 0.7333333333333334,
+      "std_precision_at_20": 0.028867513459481315,
+      "mean_average_precision": 0.5736220311395183
+    },
+    "floodnet_then_finetune": {
+      "runs": 1,
+      "mean_found": 17.0,
+      "min_found": 17,
+      "max_found": 17,
+      "mean_precision_at_20": 0.85,
+      "std_precision_at_20": null,
+      "mean_average_precision": 0.6442130084682567
+    }
+  },
+  "tuned_minus_frozen_by_seed": [
+    {
+      "seed": 2026,
+      "additional_found": 0,
+      "ap_difference": -0.0013372358249824634
+    },
+    {
+      "seed": 2027,
+      "additional_found": 0,
+      "ap_difference": 0.019747885541972487
+    },
+    {
+      "seed": 2028,
+      "additional_found": 0,
+      "ap_difference": -0.006662514299729305
+    }
+  ],
+  "existing_result_files_verified": 3817
+}
