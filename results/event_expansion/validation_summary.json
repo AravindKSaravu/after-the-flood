@@ -1,0 +1,28 @@
+{
+  "roads": 17364,
+  "flooded": 255,
+  "crops": 25003,
+  "rows_by_event_label": [
+    {
+      "event": "Hurricane Ian 2022",
+      "label": 0,
+      "count": 16507
+    },
+    {
+      "event": "Hurricane Ian 2022",
+      "label": 1,
+      "count": 227
+    },
+    {
+      "event": "Hurricane Laura 2020",
+      "label": 0,
+      "count": 602
+    },
+    {
+      "event": "Hurricane Laura 2020",
+      "label": 1,
+      "count": 28
+    }
+  ],
+  "spatial_groups_collapsed_or_excluded": 491
+}

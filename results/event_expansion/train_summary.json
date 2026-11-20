@@ -1,0 +1,38 @@
+{
+  "roads": 2037,
+  "flooded": 1037,
+  "crops": 26610,
+  "rows_by_event_label": [
+    {
+      "event": "Germany flood 2021",
+      "label": 0,
+      "count": 290
+    },
+    {
+      "event": "Germany flood 2021",
+      "label": 1,
+      "count": 95
+    },
+    {
+      "event": "Hurricane Harvey 2017",
+      "label": 0,
+      "count": 270
+    },
+    {
+      "event": "Hurricane Harvey 2017",
+      "label": 1,
+      "count": 256
+    },
+    {
+      "event": "Hurricane Matthew 2016",
+      "label": 0,
+      "count": 440
+    },
+    {
+      "event": "Hurricane Matthew 2016",
+      "label": 1,
+      "count": 686
+    }
+  ],
+  "spatial_groups_collapsed_or_excluded": 0
+}

@@ -67,10 +67,11 @@ def analyze(job, verify_only=False):
         assert sha(ROOT / path) == p['prior_sha256'][name] == verification['checkpoint_sha256'][name]
     target = SPEC / 'heldout'
     if verify_only:
-        for name, digest in json.loads((target / 'frozen_outputs.json').read_text()).items():
-            assert sha(target / name) == digest, name
-        assert sha(target / 'metrics.json') == sha(evaluation / 'metrics.json')
-        print(f'Verified {n:,} historical files, all {len(metrics["models"])} rankings, six selected checkpoint epochs/hashes, {len(p["prior_models"])} prior checkpoints, event separation, and frozen {test_event} outputs. No files changed.')
+        if target.exists():
+            for name, digest in json.loads((target / 'frozen_outputs.json').read_text()).items():
+                assert sha(target / name) == digest, name
+            assert sha(target / 'metrics.json') == sha(evaluation / 'metrics.json')
+        print(f'Verified {n:,} historical files, all {len(metrics["models"])} rankings, six selected checkpoint epochs/hashes, {len(p["prior_models"])} prior checkpoints, event separation, and frozen downloaded {test_event} outputs. Published={target.exists()}. No files changed.')
         return
     if target.exists():
         raise RuntimeError('Held-out comparison already published; refusing overwrite')
@@ -112,6 +113,8 @@ Read [MULTIEVENT_PLAN.md](MULTIEVENT_PLAN.md), [metrics](results/multievent/held
         text = text.replace('# Multi-event road-focused results', '# Expanded-event results: Florence road-inundation exposure\n\n**Label standard:** reviewed extent-derived road exposure, authorized by the user. This is not direct human road-flood ground truth or vehicle passability.')
         text = text.replace('MULTIEVENT_PLAN.md', 'EVENT_EXPANSION_PLAN.md').replace('results/multievent/', 'results/event_expansion/')
         text += '\nThe new test labels measure reviewed extent-derived road inundation exposure, not direct human road labels or vehicle passability. Extent mapping used model assistance plus visual review; positional errors, bridges and image timing can affect these labels. Do not compare this score as if it had the same label standard as the older road-annotation tests.\n'
+    if metrics['prevalence'] >= .9:
+        text = text.replace('\nRutgers job', f'\n**Interpretation warning:** {metrics["flooded"]} of {metrics["eligible"]} candidates ({metrics["prevalence"]:.1%}) are positive. Randomly checking 20 roads already finds {metrics["random_expected_hits_at_20"]:.2f} positives on average. A perfect top-20 shortlist therefore provides little evidence of discrimination; these results cannot establish a best architecture or broad reliability.\n\nRutgers job', 1)
     report = ROOT / ('EVENT_EXPANSION_RESULTS.md' if p.get('version') == 2 else 'MULTIEVENT_RESULTS.md')
     assert not report.exists()
     report.write_text(text, encoding='utf-8')

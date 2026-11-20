@@ -1,0 +1,39 @@
+{
+  "event_envelopes_wgs84": {
+    "Hurricane Harvey 2017": [
+      -95.74425271740903,
+      29.527894848182964,
+      -95.53453061912339,
+      29.71358949048362
+    ],
+    "Hurricane Matthew 2016": [
+      -79.15409638470746,
+      34.22513207334562,
+      -77.25032388880884,
+      35.89302486686797
+    ],
+    "Hurricane Laura 2020": [
+      -93.876451929624,
+      30.092575117471295,
+      -93.72493381561274,
+      30.227778207637353
+    ],
+    "Hurricane Ian 2022": [
+      -82.28204416001154,
+      26.40414449448479,
+      -81.88192729150457,
+      26.81383624040427
+    ],
+    "Hurricane Florence 2018": [
+      -77.98210199999998,
+      34.72253907713285,
+      -77.81645788349107,
+      34.834647
+    ]
+  },
+  "event_roles_disjoint": true,
+  "IDs_disjoint": true,
+  "protected_Michael_Idalia_bounds_disjoint": true,
+  "Ida_event_excluded_by_inventory": true,
+  "Germany_only_original_train": true
+}

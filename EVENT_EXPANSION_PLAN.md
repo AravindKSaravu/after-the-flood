@@ -1,6 +1,6 @@
 # Expanded events and validation
 
-Status: data research, protocol, implementation, and local verification are complete. The Rutgers jobs have not been submitted. They require a terminal-hidden Rutgers login. No new model or Florence score is claimed.
+Status: CPU job1358081 and GPU job1358082 completed successfully, with downloads and audits finished. See [EVENT_EXPANSION_RESULTS.md](EVENT_EXPANSION_RESULTS.md). All22 models found20/20, but65 of66 test candidates were positive, so this highly enriched test cannot identify a best model. All previous evaluations and the new Florence outputs remain frozen.
 
 This experiment addresses the last study's weakest constraint: checkpoint selection had only five flooded validation roads. It preserves every published evaluation and adds independent training and test events. The user explicitly selected reviewed extent-derived road labels for the new event test.
 

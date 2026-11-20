@@ -1,0 +1,208 @@
+{
+  "area": "Hurricane Florence 2018, all three Inundation2Depth sites",
+  "eligible": 66,
+  "flooded": 65,
+  "prevalence": 0.9848484848484849,
+  "maximum_possible_precision_at_20": 1.0,
+  "random_expected_hits_at_20": 19.696969696969695,
+  "budget": 20,
+  "models": {
+    "road_2026": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "road_2027": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9999999999999998
+    },
+    "road_2028": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9999999999999998
+    },
+    "global_2026": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "global_2027": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "global_2028": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "original_post_logistic": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.999530213376367
+    },
+    "Germany_only_2026": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9972227292992639
+    },
+    "frozen_head_2026": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.997492958777559
+    },
+    "FloodNet_2026": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9997668997668998
+    },
+    "Germany_only_2027": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9960716826348999
+    },
+    "frozen_head_2027": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9985452827493819
+    },
+    "FloodNet_2027": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "Germany_only_2028": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9931223838935679
+    },
+    "frozen_head_2028": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9963729857249075
+    },
+    "FloodNet_2028": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9997668997668998
+    },
+    "multievent_road_2026": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "multievent_road_2027": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9999999999999999
+    },
+    "multievent_road_2028": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "multievent_global_2026": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    },
+    "multievent_global_2027": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 0.9997668997668996
+    },
+    "multievent_global_2028": {
+      "found": 20,
+      "precision_at_20": 1.0,
+      "recall_at_20": 0.3076923076923077,
+      "average_precision": 1.0
+    }
+  },
+  "groups": {
+    "road": {
+      "found_by_seed": [
+        20,
+        20,
+        20
+      ],
+      "mean_precision_at_20": 1.0,
+      "mean_average_precision": 0.9999999999999999
+    },
+    "global": {
+      "found_by_seed": [
+        20,
+        20,
+        20
+      ],
+      "mean_precision_at_20": 1.0,
+      "mean_average_precision": 1.0
+    },
+    "Germany_only": {
+      "found_by_seed": [
+        20,
+        20,
+        20
+      ],
+      "mean_precision_at_20": 1.0,
+      "mean_average_precision": 0.9954722652759106
+    },
+    "frozen_head": {
+      "found_by_seed": [
+        20,
+        20,
+        20
+      ],
+      "mean_precision_at_20": 1.0,
+      "mean_average_precision": 0.9974704090839493
+    },
+    "FloodNet": {
+      "found_by_seed": [
+        20,
+        20,
+        20
+      ],
+      "mean_precision_at_20": 1.0,
+      "mean_average_precision": 0.9998445998445998
+    },
+    "multievent_road": {
+      "found_by_seed": [
+        20,
+        20,
+        20
+      ],
+      "mean_precision_at_20": 1.0,
+      "mean_average_precision": 1.0
+    },
+    "multievent_global": {
+      "found_by_seed": [
+        20,
+        20,
+        20
+      ],
+      "mean_precision_at_20": 1.0,
+      "mean_average_precision": 0.9999222999222998
+    }
+  }
+}

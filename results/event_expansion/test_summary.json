@@ -1,0 +1,20 @@
+{
+  "roads": 66,
+  "flooded": 65,
+  "crops": 831,
+  "rows_by_event_label": [
+    {
+      "event": "Hurricane Florence 2018",
+      "label": 0,
+      "count": 1
+    },
+    {
+      "event": "Hurricane Florence 2018",
+      "label": 1,
+      "count": 65
+    }
+  ],
+  "spatial_groups_collapsed_or_excluded": 0,
+  "label_standard": "reviewed extent-derived road exposure",
+  "maximum_precision_at_20": 1.0
+}
