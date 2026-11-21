@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "real_Germany_training_crop_forward_backward_and_reload": true,
+  "earlier_encoder_and_batchnorm_frozen": true,
+  "distinct_location_label_contract": true,
+  "source_parent_matching_label_independent": true,
+  "ambiguous_matches_rejected": true,
+  "localized_pooling_and_padded_gradients": true,
+  "parent_balanced_sampling": true,
+  "historical_results_unchanged": 4105,
+  "source_sha256": {
+    "distinct_common.py": "871274966fa20523b218c3f81c2637b9fe7aa26484ef1a16ef468703c5bd3458",
+    "distinct_inventory.py": "ea27ec0edfd5d97495063336a915023f3081a8128e57fc40cc72abaebf3a2eed",
+    "distinct_data.py": "7fa002b8389220226ee2186103d884d777c7f02b0e338d5cf79f6f7feb633886",
+    "distinct_train.py": "d3c60804730199418ddcd133ab6babdd19959eee134a6326b911a525df8063ec",
+    "distinct_porto.py": "f67400d2584c2ad6717a74b9ce1642248f4d0c43915eb7d8217ca9aca5340003",
+    "distinct_evaluate.py": "f7c78434e13e0e9c5a65c473a01d0dfc098ee84883cc76c7b495262fb3f0f0e7",
+    "distinct_runtime.py": "4710956a04e47c5af2638691d1d419ec9e299c4e281dbc68924c8001b622527b",
+    "distinct_data_ilab.sbatch": "f938bbc86f7a434e49d3aad159e716e9de49bfb9db8dce195ac1d63440bf0e34",
+    "distinct_train_ilab.sbatch": "f1351a7cea269327f90110cc1dd72e80ee0d6a6869b1ad2257ae0fca5e755c41",
+    "distinct_test_ilab.sbatch": "02168b6ff4961eeb7f2b13c42c9c7bf0aff527fb50390f8a846089d35017951c",
+    "analyze_distinct.py": "d420bb013a5e30a42e7e8a0c1d9df27a353cb07fa4f424973ce69c511f77f658",
+    "rutgers_distinct.py": "d4c1133d02dd177cde87606449d620fd537122a01fac7df236af0a4860918391",
+    "test_distinct.py": "58ef236ff0161f100607f7c2a920b4b8078639830b3e777ae1be029987005349"
+  },
+  "all_three_train_validate_checkpoint_paths_on_train_partition_only": true,
+  "GPU_training_performed": false,
+  "test_inference_performed": false
+}

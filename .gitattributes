@@ -5,3 +5,9 @@
 /multievent_train.py text eol=lf
 /finetune.py text eol=crlf
 /analyze_valencia.py text eol=lf
+/distinct_*.py text eol=lf
+/rutgers_distinct.py text eol=lf
+/analyze_distinct.py text eol=lf
+/test_distinct.py text eol=lf
+# Preserve the tested mixed-newline source bytes used by the registered package.
+/distinct_data.py -text whitespace=cr-at-eol

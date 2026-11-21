@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "objective": "Maximize precision of the first 20 checked locations on DISTINCT source OSM roads",
+  "dataset": "CRASAR/CRASAR-U-DROIDs",
+  "revision": "5b7d32ca39ec441edcf79390c04ff61a34763417",
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "train_events": [
+    "Germany flood 2021",
+    "Hurricane Harvey 2017",
+    "Hurricane Matthew 2016"
+  ],
+  "validation_events": [
+    "Hurricane Ian 2022",
+    "Hurricane Laura 2020"
+  ],
+  "test_event": "Rio Grande do Sul flood May 2024",
+  "test_scenes": [
+    "Porto-Alegre-south-20240508"
+  ],
+  "protected_test_events": [
+    "Hurricane Ida 2021",
+    "Hurricane Idalia 2023",
+    "Hurricane Michael 2018",
+    "Hurricane Florence 2018",
+    "Valencia flood October 2024"
+  ],
+  "test_source_reason": "New Brazil event, CEMS EMSN194 P06 May8 exposure extent and same-day public WorldView3 acquisition, ~8h36 apart. Entire cloud-free two-tile footprint inside official AOI; positive interiors eroded5m, clear targets outside5m buffer, ambiguous/bridge/tunnel excluded. Ida was explicitly rejected because SpaceNet Louisiana already tests that event.",
+  "positive_labels": [
+    "Partial Flooding",
+    "Total Flooding"
+  ],
+  "unknown_labels": [
+    "Not Able To Determine"
+  ],
+  "parent_matching": "Original unadjusted publisher geography to OSM: development grouping uses a pinned retrieval-time snapshot to recover parent identities of ALREADY fixed candidates, not to generate roads or targets. >=80% coverage within8m, median distance<=5m; exclude near-tied alternatives within1m median and5pp overlap. No flooding labels/tags used. Germany retains source OSM IDs; Matthew retains Census LINEARID for training only. Development parent segmentation may differ from historical map segmentation. Brazil test uses actual OSM way IDs from2024-04-25 before the event.",
+  "metric": "Sort road-location rows; keep only the first row per event/sourceway until20; score SELECTED ROW label, no credit for flooding elsewhere on that way",
+  "selection": "Mean full-event distinct-road precision@20 on Ian and Laura; tie mean full-row AP, then earliest epoch. Family recommended by three-seed mean of same validation criteria BEFORE test preparation. Evaluate all methods/seeds; no test winner selection.",
+  "methods": [
+    "mean_bce",
+    "top2_bce",
+    "top2_rank"
+  ],
+  "epochs": 12,
+  "patience": 4,
+  "steps_per_epoch": 128,
+  "bag_batch_size": 16,
+  "bag_max_crops": 8,
+  "training": "Event-balanced batches, at most one row per sourceway per batch, positive/negative parent-balanced; random row within parent/class. Include one known locally-positive crop in a positive training bag if available; inference uses ALL crops.",
+  "pooling": {
+    "mean_bce": "mean logits",
+    "top2_bce": "mean of two largest crop logits, or one when only one exists",
+    "top2_rank": "same top2 pooling"
+  },
+  "loss": {
+    "bag_bce": 1.0,
+    "known_local_crop_bce": 0.5,
+    "top2_rank_same_event_pairwise_softplus_margin1_hardest4_negatives": 0.25
+  },
+  "architecture": "Unchanged RoadFocused MobileNetV3-Small, last3 blocks+head trainable, frozen BatchNorm. Each seed warm-starts its previously validation-selected expanded_road checkpoint; identical initialization across its three methods.",
+  "optimizer": {
+    "name": "AdamW",
+    "encoder_lr": 3e-06,
+    "head_lr": 0.0003,
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0
+  },
+  "cache": "Read and hash existing development PNGs once, then cache uint8 RGB/masks on the GPU across all nine runs; no held-out imagery in cache.",
+  "test_rules": {
+    "minimum_length_m": 10,
+    "gsd_m": 0.3,
+    "crop_pixels": 128,
+    "step_m": 25,
+    "road_radius_m": 4,
+    "minimum_valid_fraction": 0.85,
+    "unit": "100m along original OSM way before label intersections; tails<10m excluded",
+    "labels": "positive >=5m and10% overlap with5m-eroded extent; clear zero overlap with5m-buffered extent; >=95% observed line length; tagged bridges/tunnels excluded",
+    "duplicate_geometry": "within3m and>=80% shorter-line overlap, directions within20deg; keep longest, exclude label conflicts",
+    "minimum_source_roads": 500,
+    "minimum_positive_source_roads": 40,
+    "minimum_all_clear_source_roads": 100,
+    "budget": 20,
+    "random_reference": "20000 random row rankings with identical one-sourceway cap; RNG20261120"
+  },
+  "test_access": "No test image preparation or inference until all9 checkpoint hashes and validation family recommendation are frozen.",
+  "baselines": {
+    "original_post_logistic": {
+      "path": "work/post.joblib",
+      "sha256": "a6aea4775855e6c4413e312973405c3f43ddfe49f724d3669e1dabcecb3b9b52"
+    },
+    "Germany_only_2026": {
+      "path": "work/finetune/rutgers/1356620-post/best.pt",
+      "sha256": "47353c66e76a4e32ce74b100761ce610eaca62c529f208db38e52afd851b64ae"
+    },
+    "frozen_head_2026": {
+      "path": "work/repeats/1356789-frozen-2026/best.pt",
+      "sha256": "8d2f1364c8b8742892fb8eeb67fe6a6634c5a78460ff3b7fafea01f17ea155ef"
+    },
+    "FloodNet_2026": {
+      "path": "work/expanded/1356821-floodnet/best.pt",
+      "sha256": "f9db8aa21b4f21055919d9c7a7b8140ec7fbb3ae2387f667af9b7d23c1acbfb2"
+    },
+    "Germany_only_2027": {
+      "path": "work/repeats/1356789-tuned-2027/best.pt",
+      "sha256": "7b9c84f19a2d44245cea1cb5a9b42461e0acf1bd19a856ee6ac67d5e6d10d1c1"
+    },
+    "frozen_head_2027": {
+      "path": "work/repeats/1356789-frozen-2027/best.pt",
+      "sha256": "81ae33b15b74e78b6ff0e3b2f29d086c2923e4883b0c7fb8e287421b451e44e7"
+    },
+    "FloodNet_2027": {
+      "path": "work/expanded_repeats/1357051-floodnet-2027/best.pt",
+      "sha256": "8ea95de6433504fc8345bac3db8a1057b7d3fed9f180da5f20cc3f7e8ea2d110"
+    },
+    "Germany_only_2028": {
+      "path": "work/repeats/1356789-tuned-2028/best.pt",
+      "sha256": "f7972b75c83ef60a73005c8b7530afe83afd5d5acf5c2aa7175a2154adf6f082"
+    },
+    "frozen_head_2028": {
+      "path": "work/repeats/1356789-frozen-2028/best.pt",
+      "sha256": "2a5c40bf31bd1281382b1064599a3b37a4078afe71c10a3e2d119b624b846f90"
+    },
+    "FloodNet_2028": {
+      "path": "work/expanded_repeats/1357051-floodnet-2028/best.pt",
+      "sha256": "83017afaad4099c7fa3650872147f5bf58eb549b4cfd8741c7d82b2ae8138c78"
+    },
+    "multievent_road_2026": {
+      "path": "work/multievent/rutgers/1357150/runs/road-2026/best.pt",
+      "sha256": "93977f80e6d08e95284a52426686f5f16e53a72a036cc0a112a03296086ffae9"
+    },
+    "multievent_road_2027": {
+      "path": "work/multievent/rutgers/1357150/runs/road-2027/best.pt",
+      "sha256": "c267097e1dba07e9be034cc35d6d08dc58cf072fc695e69ae3478a7d207b6aff"
+    },
+    "multievent_road_2028": {
+      "path": "work/multievent/rutgers/1357150/runs/road-2028/best.pt",
+      "sha256": "811ac81834c303478ba42b3442ea560d7be2df1ccf09724cd483196571cc52f6"
+    },
+    "multievent_global_2026": {
+      "path": "work/multievent/rutgers/1357150/runs/global-2026/best.pt",
+      "sha256": "8b2876190f50fbcf817577c72e228389d6b93cbbff7853fbb0a50b4a6d662c27"
+    },
+    "multievent_global_2027": {
+      "path": "work/multievent/rutgers/1357150/runs/global-2027/best.pt",
+      "sha256": "73748b08cd0cb9aedb728da6e070e00b7308b5a7d3bdb42041bb2ac591550f4f"
+    },
+    "multievent_global_2028": {
+      "path": "work/multievent/rutgers/1357150/runs/global-2028/best.pt",
+      "sha256": "a0b96421495c1ac02d118f03c9fa4d089c17faa2e9579497f75f30d41d29d039"
+    },
+    "expanded_road_2026": {
+      "path": "work/event_expansion/rutgers/1358082/runs/road-2026/best.pt",
+      "sha256": "0f3c55ba5b19a1fa393b29018321a502e40f7fb29b2023662490c01db8426c43"
+    },
+    "expanded_road_2027": {
+      "path": "work/event_expansion/rutgers/1358082/runs/road-2027/best.pt",
+      "sha256": "e6105fc9fefa88215e99fa56d2ff4eca8dbfa693a4eeb722ab3dad06949dfcfc"
+    },
+    "expanded_road_2028": {
+      "path": "work/event_expansion/rutgers/1358082/runs/road-2028/best.pt",
+      "sha256": "7a5102248f21fcdb5aaa4f2de3e091e75d7ab3005a402c8bb4a30c9a8dd33e48"
+    },
+    "expanded_global_2026": {
+      "path": "work/event_expansion/rutgers/1358082/runs/global-2026/best.pt",
+      "sha256": "48c6f58fb26fc1ca9504a2e8d089f7e74bb6c278140765fcd2bb418795d7129f"
+    },
+    "expanded_global_2027": {
+      "path": "work/event_expansion/rutgers/1358082/runs/global-2027/best.pt",
+      "sha256": "394e05e192866b91881b913d3a11dba31fba9ca0078024cb166174a67ec26b33"
+    },
+    "expanded_global_2028": {
+      "path": "work/event_expansion/rutgers/1358082/runs/global-2028/best.pt",
+      "sha256": "affd59b7db902bdf04bbb7b7dc33717e7bff083da06de59b255735a2abd7f215"
+    }
+  },
+  "development": {
+    "train": {
+      "local": "work/event_expansion/rutgers/1358082/train.jsonl",
+      "remote": "work/event_expansion/train.jsonl",
+      "sha256": "6557ef46d7ae0813bd6f9bbfeda7c90b97878022c33c739d1652f51945f2332f"
+    },
+    "validation": {
+      "local": "work/event_expansion/rutgers/1358082/validation.jsonl",
+      "remote": "work/event_expansion/validation.jsonl",
+      "sha256": "47dcc87a09406fb27649948682f31bb90689c65b2ae83b50f5cb60b823e38b73"
+    }
+  },
+  "historical_files": 4105,
+  "spec_hashes": {
+    "historical_reference.json": "71ceeb4bedd02edecd9afb3f5de6c4ce1b528b5cf37b297638628928ffad7099",
+    "cache_reference.json": "043530d7281cf47c4e73db864441a7eb214da2573fcafcd60ed6fb853b6e5779",
+    "parent_groups.json": "aecda4c5d32a3c9cbf0407acfdef2360f606e00a8d58bc2e9a90e44338e1c6b0",
+    "source_inventory.json": "48d545bdb846b5bd8ca55a74d31e0cf733971b2ef86e178e0f1c309aa20378b8",
+    "test_sources.json": "c9075b8a9161667271c8ddef95a068d614092cc2adbb6d695f38586c8f81456a",
+    "test_candidates.json": "f024ec646e9871e143f1ad7abc60017e6a9ab38261dcba74963010a5b8cd8c3c"
+  },
+  "limitations": "Selected sourceway IDs are not necessarily different named streets; no rescue routing/passability claim. One event, shared test across seeds. Preflood source matching can exclude changed/ambiguous road geometry; exclusions reported without prediction-based filtering."
+}

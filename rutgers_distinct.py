@@ -1,0 +1,152 @@
+"""One-login, dependency-chained distinct-road experiment with resumable monitoring."""
+import argparse
+import getpass
+import json
+from pathlib import Path,PurePosixPath
+import shlex
+import tarfile
+import time
+import traceback
+
+import paramiko
+
+from distinct_common import ROOT,WORK,SPEC,read,save,sha,protocol,historical
+
+REMOTE='/common/users/aks291/after-the-flood'
+REMOTE_WORK=REMOTE+'/work/distinct_roads'
+CODE=['distinct_common.py','distinct_inventory.py','distinct_data.py','distinct_porto.py','distinct_train.py',
+      'distinct_evaluate.py','distinct_runtime.py','distinct_data_ilab.sbatch','distinct_train_ilab.sbatch','distinct_test_ilab.sbatch']
+
+
+def command(client,text,timeout=90):
+    _,out,err=client.exec_command(text,timeout=timeout)
+    output,error=out.read().decode(),err.read().decode()
+    if out.channel.recv_exit_status():raise RuntimeError(output+error)
+    return output.strip()
+
+
+def package():
+    p=protocol();historical(local=True)
+    verification=read(SPEC/'implementation_verification.json');assert verification['passed']
+    for name,digest in verification['source_sha256'].items():assert sha(ROOT/name)==digest,f'Retest changed source {name}'
+    files={name:ROOT/name for name in CODE}
+    for f in SPEC.glob('*.json'):
+        if f.name!='submission_package.json':files[f.relative_to(ROOT).as_posix()]=f
+    for f in (WORK/'legacy').glob('*.py'):files[f.relative_to(ROOT).as_posix()]=f
+    for name,record in p['baselines'].items():
+        suffix='.joblib' if name=='original_post_logistic' else '.pt'
+        files[f'work/distinct_roads/baselines/{name}{suffix}']=ROOT/record['path']
+    for relative,digest in read(SPEC/'source_inventory.json')['sources_sha256'].items():
+        assert sha(ROOT/relative)==digest,relative
+        files[relative]=ROOT/relative
+    inventory={name:sha(path) for name,path in files.items()}
+    save(WORK/'upload_manifest.json',inventory)
+    path=WORK/'distinct-upload.tar.gz'
+    with tarfile.open(path,'w:gz') as archive:
+        for name,source in files.items():archive.add(source,arcname=name,recursive=False)
+        archive.add(WORK/'upload_manifest.json',arcname='work/distinct_roads/upload_manifest.json')
+    save(SPEC/'submission_package.json',{'bytes':path.stat().st_size,'sha256':sha(path),'files':inventory,
+         'runs':9,'jobs':'CPU development verification -> GPU nine runs -> CPU new-event preparation/comparison',
+         'training_started':False})
+    print(json.dumps({'package':str(path),'bytes':path.stat().st_size,'runs':9,'historical_files':p['historical_files']}),flush=True)
+    return path
+
+
+def connect():
+    client=paramiko.SSHClient();client.load_host_keys(str(Path.home()/'.ssh/known_hosts'))
+    client.set_missing_host_key_policy(paramiko.RejectPolicy())
+    password=getpass.getpass('Rutgers password (input hidden): ')
+    client.connect('ilab1.cs.rutgers.edu',username='aks291',password=password,allow_agent=False,look_for_keys=False,
+                   timeout=30,auth_timeout=90)
+    del password
+    client.get_transport().set_keepalive(30)
+    return client
+
+
+def download(sftp,train_job):
+    with sftp.open(REMOTE_WORK+'/artifacts.json','r') as f:manifest=json.loads(f.read())
+    destination=WORK/'rutgers'/str(train_job);destination.mkdir(parents=True,exist_ok=True)
+    for name,digest in manifest.items():
+        parts=PurePosixPath(name).parts
+        assert parts[:2]==('work','distinct_roads') and '..' not in parts
+        tail=parts[2:]
+        if tail[0]=='evaluation':relative=Path('evaluation',*tail[1:])
+        elif tail[0]=='runs':
+            assert tail[1]==str(train_job)
+            relative=Path('runs',*tail[2:])
+        else:
+            assert len(tail)==1
+            relative=Path(tail[0])
+        target=destination/relative;target.parent.mkdir(parents=True,exist_ok=True)
+        if target.exists():
+            assert sha(target)==digest,f'Existing download changed: {target}'
+            continue
+        temp=target.with_suffix(target.suffix+'.partial')
+        sftp.get(REMOTE+'/'+name,str(temp));assert sha(temp)==digest,name;temp.replace(target)
+    save(destination/'download_manifest.json',manifest)
+    from analyze_distinct import analyze
+    analyze(train_job)
+    return destination
+
+
+def run(resume=None):
+    client=None;jobs={};state_path=WORK/'status.json'
+    try:
+        archive=None if resume else package()
+        client=connect();sftp=client.open_sftp()
+        if resume:
+            assert all(str(v).isdigit() for v in resume)
+            jobs=dict(zip(['data','train','test'],map(str,resume)))
+        else:
+            command(client,f'mkdir -p {shlex.quote(REMOTE_WORK)} {shlex.quote(REMOTE+"/logs")}')
+            command(client,f'test ! -e {shlex.quote(REMOTE_WORK+"/selected_checkpoints.json")} && test ! -e {shlex.quote(REMOTE_WORK+"/runs")} && mkdir {shlex.quote(REMOTE_WORK+"/submission.lock")}')
+            print(command(client,'quota -w -v 2>&1 || true'),flush=True)
+            remote_archive=REMOTE_WORK+'/upload.tar.gz';sftp.put(str(archive),remote_archive)
+            assert command(client,'sha256sum '+shlex.quote(remote_archive)).split()[0]==sha(archive)
+            command(client,f'cd {shlex.quote(REMOTE)} && tar -xzf {shlex.quote(remote_archive)}');sftp.remove(remote_archive)
+            code='import hashlib,json,pathlib; m=json.load(open("work/distinct_roads/upload_manifest.json")); assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest()==h for n,h in m.items()); print("UPLOAD VERIFIED")'
+            print(command(client,f'cd {shlex.quote(REMOTE)} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
+            for stage,script in [('data','distinct_data_ilab.sbatch'),('train','distinct_train_ilab.sbatch'),('test','distinct_test_ilab.sbatch')]:
+                dependency='' if not jobs else '--dependency=afterok:'+list(jobs.values())[-1]+' '
+                job=command(client,f'cd {shlex.quote(REMOTE)} && sbatch --parsable {dependency}{shlex.quote(script)}').split(';')[0]
+                assert job.isdigit();jobs[stage]=job
+                with sftp.open(REMOTE_WORK+'/submission.json','w') as f:f.write(json.dumps(jobs))
+                save(state_path,{'jobs':jobs,'state':'SUBMITTED'})
+                print(json.dumps({'stage':stage,'job':job,'state':'SUBMITTED'}),flush=True)
+        offsets={stage:0 for stage in jobs};last_states=None
+        while True:
+            states={stage:command(client,f'sacct -j {job} -X -n -o State,ExitCode') for stage,job in jobs.items()}
+            save(state_path,{'jobs':jobs,'states':states,'state':'MONITORING'})
+            if states!=last_states:print(json.dumps({'jobs':jobs,'states':states}),flush=True);last_states=states
+            for stage,job in jobs.items():
+                try:
+                    with sftp.open(f'{REMOTE}/logs/distinct-{stage}-{job}.log','rb') as f:
+                        f.seek(offsets[stage]);chunk=f.read()
+                    if chunk:
+                        with (WORK/f'{stage}-{job}-live.log').open('ab') as f:f.write(chunk)
+                        print(chunk.decode(errors='replace'),end='',flush=True);offsets[stage]+=len(chunk)
+                except FileNotFoundError:pass
+            failures=['FAILED','CANCELLED','TIMEOUT','OUT_OF_MEMORY','NODE_FAIL','DEPENDENCYNEVERSATISFIED']
+            if any(any(word in state.upper() for word in failures) for state in states.values()):
+                # Only this submission's dependent pending jobs can be cancelled.
+                for stage,job in jobs.items():
+                    if 'PENDING' in states[stage]:command(client,'scancel '+job)
+                raise RuntimeError('Experiment stopped; completed checkpoints and historical evaluations preserved: '+str(states))
+            if all('COMPLETED' in state and '0:0' in state for state in states.values()):break
+            time.sleep(20)
+        destination=download(sftp,jobs['train'])
+        save(state_path,{'jobs':jobs,'state':'DOWNLOADED_AND_INDEPENDENTLY_AUDITED','destination':str(destination)})
+        print('DISTINCT ROAD TRAINING AND NEW BRAZIL TEST COMPLETE, DOWNLOADED AND AUDITED',flush=True)
+    except BaseException as error:
+        save(state_path,{'jobs':jobs,'state':'MONITOR_OR_JOB_ERROR','error':str(error)})
+        traceback.print_exc()
+        if len(jobs)==3:print('Resume existing jobs without resubmitting: python rutgers_distinct.py --resume '+' '.join(jobs.values()),flush=True)
+        raise
+    finally:
+        if client:client.close()
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--package-only',action='store_true');parser.add_argument('--resume',nargs=3,metavar=('DATA_JOB','TRAIN_JOB','TEST_JOB'));args=parser.parse_args()
+    if args.package_only:package()
+    else:run(args.resume)
