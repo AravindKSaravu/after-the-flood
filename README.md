@@ -4,6 +4,8 @@ Rank known road segments for verification using before-and-after SpaceNet 8 imag
 
 [Start with the project overview and results](OVERVIEW.md).
 
+The next experiment is [acquisition-matched road-pixel flood classification](MATCHED_ROADS_PLAN.md): train on Harvey/Jiujiang, validate on Ian/Laura, and reserve the complete Francine event for testing. Six tuned/frozen MobileNetV3-Small dense-decoder runs are prepared and locally verified, awaiting interactive Rutgers submission. This evaluates pixel precision/recall/IoU within publisher-labelled roads; it does not supply a new twenty-distinct-road score. All earlier evaluations remain frozen.
+
 ## Latest independent event: Valencia
 
 [Read the full new-event comparison](VALENCIA_RESULTS.md). All 22 saved post-event checkpoints scored 3,966 untouched Algemesí road segments, including 61 mapped flood exposures. Expanded road-focused seeds found 18/18/19 in 20 checks (91.7% mean), versus 17/18/16 for matched global controls (85.0%) and 10/10/9 for FloodNet-assisted models (48.3%). Restricting the queue to one checked segment per source road gives mean precisions of 68.3%, 55.0% and 26.7%. These are extent-derived exposure targets and correlated 100 m units on one event, not verified passability or universal accuracy.

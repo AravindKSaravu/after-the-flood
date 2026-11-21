@@ -1,0 +1,137 @@
+"""Use quota-checked project raster storage and a small job-local environment."""
+import argparse
+import importlib
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+EXPERIMENT = 'matched_roads'
+
+
+def parse_quota(report, device):
+    lines = report.splitlines()
+    for index, line in enumerate(lines):
+        fields = line.split()
+        if fields and fields[0] == device:
+            values = fields[1:]
+            if not values and index + 1 < len(lines):
+                values = lines[index + 1].split()
+            try:
+                used, soft, hard = [int(v.rstrip('*')) for v in values[:3]]
+            except (ValueError, TypeError):
+                return None
+            limits = [v for v in (soft, hard) if v > 0]
+            return max(0, min(limits) - used) * 1024 if limits else None
+    return None
+
+
+def quota_remaining(path):
+    df = subprocess.check_output(['df', '-P', str(path)], text=True)
+    device = df.splitlines()[-1].split()[0]
+    result = subprocess.run(['quota', '-w', '-v'], text=True, capture_output=True)
+    remaining = parse_quota(result.stdout, device)
+    if remaining is None:
+        raise RuntimeError(f'Cannot determine per-user quota for {device}; no large download started. quota output: {result.stdout} {result.stderr}')
+    return remaining
+
+
+def require_capacity(path, minimum):
+    available = min(shutil.disk_usage(path).free, quota_remaining(path))
+    if available < minimum:
+        raise RuntimeError(f'Insufficient disk/quota headroom at {path}: {available} bytes, need {minimum}; no large download started.')
+    return available
+
+
+def prepare(base=None, job=None):
+    job = job or os.environ['SLURM_JOB_ID']
+    assert job.isdigit()
+    home_device = ROOT.stat().st_dev
+    candidates = [base] if base else [os.environ.get('SLURM_TMPDIR'), os.environ.get('TMPDIR'), '/tmp']
+    parent = None
+    for candidate in candidates:
+        if not candidate:
+            continue
+        path = Path(candidate).resolve()
+        if path.is_dir() and os.access(path, os.W_OK) and (base or path.stat().st_dev != home_device):
+            if require_capacity(path, 512 * 1024 ** 2) >= 512 * 1024 ** 2:
+                parent = path
+                break
+    if parent is None:
+        raise RuntimeError('Need >=512 MiB filesystem/quota headroom for a small job-local environment.')
+    raw = ROOT / 'data' / EXPERIMENT
+    raw.mkdir(parents=True, exist_ok=True)
+    raw_available = require_capacity(raw, 16 * 1024 ** 3)
+    scratch = Path(tempfile.mkdtemp(prefix=f'flood-matched-{job}-', dir=parent))
+    (scratch / '.owned-by-matched').write_text(job)
+    runtime = scratch / 'venv'
+    # A venv created from another venv does not inherit that venv's installed packages.
+    # Explicitly expose the already-working Rutgers package locations, including CUDA PyTorch.
+    inherited = [p for p in sys.path if p and 'site-packages' in p and Path(p).is_dir()]
+    subprocess.run([sys.executable, '-m', 'venv', '--system-site-packages', str(runtime)], check=True)
+    python = runtime / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    purelib = subprocess.check_output([str(python), '-c', 'import sysconfig;print(sysconfig.get_path("purelib"))'], text=True).strip()
+    (Path(purelib) / 'rutgers_shared_packages.pth').write_text(
+        ''.join(f'import site; site.addsitedir({p!r})\n' for p in inherited), encoding='utf-8')
+    record = {'job': job, 'scratch': str(scratch), 'raw': str(raw), 'venv': str(runtime),
+              'python': str(python), 'base_python': sys.executable, 'inherited_package_paths': inherited,
+              'scratch_free_bytes': shutil.disk_usage(parent).free,
+              'raw_quota_and_disk_headroom_bytes': raw_available,
+              'raw_files_on_project_filesystem': raw.stat().st_dev == home_device}
+    output = ROOT / 'work' / EXPERIMENT
+    output.mkdir(parents=True, exist_ok=True)
+    (output / f'runtime-{job}.json').write_text(json.dumps(record, indent=2) + '\n')
+    env = {'FLOOD_RAW_DIR': record['raw'], 'FLOOD_VENV': record['venv'],
+           'TMPDIR': str(scratch), 'PIP_NO_CACHE_DIR': '1'}
+    (output / f'runtime-{job}.env').write_text(''.join(f'export {k}={shlex.quote(v)}\n' for k, v in env.items()))
+    print(json.dumps(record), flush=True)
+    return record
+
+
+def preflight(require_cuda=True):
+    packages = ['PIL','numpy','rasterio','shapely','pyproj','sklearn','joblib','torch','torchvision']
+    versions = {}
+    for name in packages:
+        module = importlib.import_module(name)
+        versions[name] = {'version':str(getattr(module,'__version__','unknown')),'file':module.__file__}
+    import torch
+    from matched_common import WORK, RAW, protocol, historical, save
+    from matched_model import RoadPixels
+    p = protocol()
+    assert not require_cuda or torch.cuda.is_available()
+    device = 'cuda' if require_cuda else 'cpu'
+    with torch.inference_mode():
+        model = RoadPixels(pretrained=False).to(device).eval()
+        value = model(torch.zeros(2,3,256,256,device=device))
+        assert value.shape == (2,256,256) and torch.isfinite(value).all()
+    checked = historical(local=False)
+    record = {'packages':versions,'gpu':torch.cuda.get_device_name() if require_cuda else None,
+              'cuda_forward_verified':require_cuda,'historical_remote_files_checked':checked,
+              'raw_directory':str(RAW),'raw_quota_and_disk_headroom_bytes':require_capacity(RAW,16*1024**3)}
+    save(WORK/f'preflight-{os.environ["SLURM_JOB_ID"]}.json',record)
+    print('MATCHED ROAD-PIXEL ENVIRONMENT PREFLIGHT PASSED '+json.dumps(record),flush=True)
+
+
+def cleanup():
+    job = os.environ['SLURM_JOB_ID']
+    record = json.loads((ROOT / 'work' / EXPERIMENT / f'runtime-{job}.json').read_text())
+    scratch = Path(record['scratch'])
+    assert not scratch.is_symlink()
+    scratch = scratch.resolve()
+    assert scratch.name.startswith(f'flood-matched-{job}-')
+    assert (scratch / '.owned-by-matched').read_text() == job
+    assert ROOT not in scratch.parents and scratch != ROOT
+    shutil.rmtree(scratch)
+    print(f'Removed only job-owned temporary environment for job {job}; project data preserved', flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', choices=['prepare', 'preflight', 'preflight-data', 'cleanup'])
+    args = parser.parse_args()
+    {'prepare': prepare, 'preflight': preflight, 'preflight-data': lambda: preflight(False), 'cleanup': cleanup}[args.stage]()

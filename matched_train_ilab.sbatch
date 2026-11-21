@@ -1,0 +1,18 @@
+#!/bin/bash -l
+#SBATCH --job-name=flood-matched-gpu
+#SBATCH --mem=32G
+#SBATCH --time=08:00:00
+#SBATCH --gres=gpu:1
+#SBATCH --output=logs/matched-train-%j.log
+set -euo pipefail
+cd /common/users/aks291/after-the-flood
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 CUBLAS_WORKSPACE_CONFIG=:4096:8
+source /common/system/venv/python313/bin/activate
+BASE_PYTHON=/common/system/venv/python313/bin/python
+"$BASE_PYTHON" matched_runtime.py prepare
+source "work/matched_roads/runtime-${SLURM_JOB_ID}.env"
+trap '"$BASE_PYTHON" matched_runtime.py cleanup' EXIT
+source "${FLOOD_VENV}/bin/activate"
+python -m pip install --no-cache-dir --disable-pip-version-check Pillow==12.0.0 numpy==2.3.3 rasterio==1.5.2 shapely==2.2.0 pyproj==3.8.0 scikit-learn==1.9.1 joblib
+python matched_runtime.py preflight
+python matched_train.py --output "work/matched_roads/runs/${SLURM_JOB_ID}"

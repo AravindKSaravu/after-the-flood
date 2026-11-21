@@ -1,0 +1,58 @@
+{
+  "original_images": 412,
+  "original_targets": 412,
+  "archive_files": 24994,
+  "first_names": [
+    "UAVflood/",
+    "UAVflood/clip/",
+    "UAVflood/clip/images_cropped/",
+    "UAVflood/clip/images_cropped/07_108_1024_1024.jpg",
+    "UAVflood/clip/images_cropped/07_108_1024_1536.jpg",
+    "UAVflood/clip/images_cropped/07_108_1024_2048.jpg",
+    "UAVflood/clip/images_cropped/07_108_1024_2560.jpg",
+    "UAVflood/clip/images_cropped/07_108_1024_3072.jpg",
+    "UAVflood/clip/images_cropped/07_108_1024_3584.jpg",
+    "UAVflood/clip/images_cropped/07_108_1024_4096.jpg",
+    "UAVflood/clip/images_cropped/07_108_1024_4608.jpg",
+    "UAVflood/clip/images_cropped/07_108_1536_0.jpg"
+  ],
+  "metadata_sample": [
+    {
+      "file": "UAVflood/origin/images/07_10.jpg",
+      "shape": [
+        5184,
+        3888
+      ],
+      "exif_keys": [],
+      "gps_fields": [],
+      "date_time": "",
+      "georeference_sidecar_not_assumed": true
+    },
+    {
+      "file": "UAVflood/origin/images/07_108.jpg",
+      "shape": [
+        5184,
+        3888
+      ],
+      "exif_keys": [],
+      "gps_fields": [],
+      "date_time": "",
+      "georeference_sidecar_not_assumed": true
+    },
+    {
+      "file": "UAVflood/origin/images/07_119.jpg",
+      "shape": [
+        5184,
+        3888
+      ],
+      "exif_keys": [],
+      "gps_fields": [],
+      "date_time": "",
+      "georeference_sidecar_not_assumed": true
+    }
+  ],
+  "bytes_transferred": 12903740,
+  "existing_files_verified": 4400,
+  "model_fitting_performed": false,
+  "new_test_predictions_performed": false
+}

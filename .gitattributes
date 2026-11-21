@@ -11,3 +11,8 @@
 /test_distinct.py text eol=lf
 # Preserve the tested mixed-newline source bytes used by the registered package.
 /distinct_data.py -text whitespace=cr-at-eol
+# Keep matched experiment implementation hashes identical across Windows/Linux checkouts.
+/matched_*.py -text whitespace=cr-at-eol
+/rutgers_matched.py -text whitespace=cr-at-eol
+/analyze_matched.py -text whitespace=cr-at-eol
+/test_matched.py -text whitespace=cr-at-eol

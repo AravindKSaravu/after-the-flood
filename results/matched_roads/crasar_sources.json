@@ -1,0 +1,719 @@
+{
+  "dataset": "CRASAR/CRASAR-U-DROIDs",
+  "revision": "5b7d32ca39ec441edcf79390c04ff61a34763417",
+  "scenes": {
+    "090302-Pecan-Grove-Levee": {
+      "event": "Hurricane Harvey 2017",
+      "labels": {
+        "path": "data/matched_roads/annotations/090302-Pecan-Grove-Levee-labels.json",
+        "sha256": "a74470912c5193c99e3292aed42e7ea616fe04de9dfd5edf587375a25fd0df4b",
+        "publisher_record": {
+          "type": "file",
+          "oid": "b025bb28edb9dfda56307b92b634d3cbf8dfd8e9",
+          "size": 251219,
+          "path": "train/annotations/UAS/road_damage_assessment/090302-Pecan-Grove-Levee.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/090302-Pecan-Grove-Levee-alignment.json",
+        "sha256": "540ca0ef7b40984159a47b381aa96b6dc09a569b00aaa3bf91ba913df9daed45",
+        "publisher_record": {
+          "type": "file",
+          "oid": "c279ea2e835dbe26ff90de980cfabc5acc5b8ea2",
+          "size": 21820,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090302-Pecan-Grove-Levee.geo.tif.json"
+        }
+      }
+    },
+    "090401-DMS-Assessment-Westpark": {
+      "event": "Hurricane Harvey 2017",
+      "labels": {
+        "path": "data/matched_roads/annotations/090401-DMS-Assessment-Westpark-labels.json",
+        "sha256": "71721a988807497be466627691b02788388d8487be5e2f7853fcfff505e15e0e",
+        "publisher_record": {
+          "type": "file",
+          "oid": "7f3f15f4601098406046386bf703b03659f567c0",
+          "size": 3733,
+          "path": "train/annotations/UAS/road_damage_assessment/090401-DMS-Assessment-Westpark.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/090401-DMS-Assessment-Westpark-alignment.json",
+        "sha256": "937947655b57a5ab11ea877161a8f8efa6fcd3cd82c75e2beac32373698edb37",
+        "publisher_record": {
+          "type": "file",
+          "oid": "2e5da0fc86c5d94fa8693f8140df4829080b7821",
+          "size": 332,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090401-DMS-Assessment-Westpark.geo.tif.json"
+        }
+      }
+    },
+    "090402-DMS-Assessment-Sienna-Village": {
+      "event": "Hurricane Harvey 2017",
+      "labels": {
+        "path": "data/matched_roads/annotations/090402-DMS-Assessment-Sienna-Village-labels.json",
+        "sha256": "59e55ee6e672a1c5a925cc3820b3b2403f13f0774a4e0f6aa2ec4a17e51db883",
+        "publisher_record": {
+          "type": "file",
+          "oid": "34fe344fbaf859d879b77abcce92b700f554a20d",
+          "size": 11775,
+          "path": "train/annotations/UAS/road_damage_assessment/090402-DMS-Assessment-Sienna-Village.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/090402-DMS-Assessment-Sienna-Village-alignment.json",
+        "sha256": "1de9dea93717f2aadf4ec90e240cb4c55c33c32ef9a91719dbfb2c0056405786",
+        "publisher_record": {
+          "type": "file",
+          "oid": "2b4bf3876d87407ba0a0c8aeb6a11270c9eb70e3",
+          "size": 94,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090402-DMS-Assessment-Sienna-Village.geo.tif.json"
+        }
+      }
+    },
+    "090403-Lancaster-Canyon-Gate": {
+      "event": "Hurricane Harvey 2017",
+      "labels": {
+        "path": "data/matched_roads/annotations/090403-Lancaster-Canyon-Gate-labels.json",
+        "sha256": "7471e713bf82bd07841749a61d60b8ed479028e4c4f6d193e06f984e2e7c19f9",
+        "publisher_record": {
+          "type": "file",
+          "oid": "694fb5984bdb5aa6691b854a0c095cf08691a957",
+          "size": 332353,
+          "path": "train/annotations/UAS/road_damage_assessment/090403-Lancaster-Canyon-Gate.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/090403-Lancaster-Canyon-Gate-alignment.json",
+        "sha256": "2cd64fe53fd9b5b836d6516cd583221b508bc4b1362cbca99955708efcfd1ce2",
+        "publisher_record": {
+          "type": "file",
+          "oid": "2f29bbc9941db4a476bf1cb7f4dd8bbab0be9a88",
+          "size": 14315,
+          "path": "train/annotations/UAS/road_alignment_adjustments/090403-Lancaster-Canyon-Gate.geo.tif.json"
+        }
+      }
+    },
+    "0827-A-01": {
+      "event": "Hurricane Laura 2020",
+      "labels": {
+        "path": "data/matched_roads/annotations/0827-A-01-labels.json",
+        "sha256": "86b5365504f0b56acbc5c6e645df45c50761a7fec5aa9847af4ec91d0cd2b2e8",
+        "publisher_record": {
+          "type": "file",
+          "oid": "8cfb9c20f899885e2257ad672e161b023a5dda2e",
+          "size": 220756,
+          "path": "train/annotations/UAS/road_damage_assessment/0827-A-01.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/0827-A-01-alignment.json",
+        "sha256": "eabfe674db4245d7ecad39eba2a2d483ef91d48cadf5f2dbb3a4c98ca73a3e52",
+        "publisher_record": {
+          "type": "file",
+          "oid": "cf73243a6a712dc67af7cd8af774e5afaedd0056",
+          "size": 19344,
+          "path": "train/annotations/UAS/road_alignment_adjustments/0827-A-01.geo.tif.json"
+        }
+      }
+    },
+    "0827-B-02": {
+      "event": "Hurricane Laura 2020",
+      "labels": {
+        "path": "data/matched_roads/annotations/0827-B-02-labels.json",
+        "sha256": "3cd8f8ead56a7d864e2f54657cc83c4f50f25dcea5ed50f9c96ca1dfe656ddd8",
+        "publisher_record": {
+          "type": "file",
+          "oid": "021e95e484f1436df784243ed45642f372c10cdb",
+          "size": 51928,
+          "path": "train/annotations/UAS/road_damage_assessment/0827-B-02.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/0827-B-02-alignment.json",
+        "sha256": "488279b4f81ef64e653e9f13f154b8acf709212b6de80d8ffb4c817d4233e0e5",
+        "publisher_record": {
+          "type": "file",
+          "oid": "9e40264d12e478e1a6184fa77639b85e0d860573",
+          "size": 912,
+          "path": "train/annotations/UAS/road_alignment_adjustments/0827-B-02.geo.tif.json"
+        }
+      }
+    },
+    "1001-Ft-Myers-Beach-Boone": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-Ft-Myers-Beach-Boone-labels.json",
+        "sha256": "d6c839aa7c0457ef4b1a7c019b7b72a1ef60fffbd0394db43fa6bae8ec42c7be",
+        "publisher_record": {
+          "type": "file",
+          "oid": "b7109a3a5273263010350c1182e39f3b1192a815",
+          "size": 1367134,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-Ft-Myers-Beach-Boone.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-Ft-Myers-Beach-Boone-alignment.json",
+        "sha256": "40b3b6c6ec4e6ba439b8661b69c3e76e50dca92ee63506878f5dad3f930a86ca",
+        "publisher_record": {
+          "type": "file",
+          "oid": "2ffe1e4c1b76454b4a77229a1f481d578e87dbcd",
+          "size": 22246,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-Ft-Myers-Beach-Boone.geo.tif.json"
+        }
+      }
+    },
+    "1001-Ft-Myers-Beach-DIRT": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-Ft-Myers-Beach-DIRT-labels.json",
+        "sha256": "ee9283c86421221bd882f8a51b5ddfd9171ea4bbfa32b6315396298373c05ae3",
+        "publisher_record": {
+          "type": "file",
+          "oid": "0f59d2835e2903a45242cd3017ce1df85ddfaa48",
+          "size": 1195151,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-Ft-Myers-Beach-DIRT.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-Ft-Myers-Beach-DIRT-alignment.json",
+        "sha256": "1265bf585f5d3ca7c4127af99c8b9fad83be59a1035e2a8a5e7202a1f0e5bdab",
+        "publisher_record": {
+          "type": "file",
+          "oid": "c085b871abb61f7b7bd0d947bd41a845e544793e",
+          "size": 8958,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-Ft-Myers-Beach-DIRT.geo.tif.json"
+        }
+      }
+    },
+    "1001-Harlem-Heights": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-Harlem-Heights-labels.json",
+        "sha256": "81937628b2217a041eb0ff7dc2da807cc72dbb028e5764dea5005d3e27c508db",
+        "publisher_record": {
+          "type": "file",
+          "oid": "c08731f62ca9a317476cc5b9f5d7500fc64bb3b8",
+          "size": 215160,
+          "path": "valid/annotations/UAS/road_damage_assessment/1001-Harlem-Heights.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-Harlem-Heights-alignment.json",
+        "sha256": "f4ed71d1d8e5e8df900747716591c01ca187f22411c680c44c1170c9e37f35db",
+        "publisher_record": {
+          "type": "file",
+          "oid": "3b24fcf63116861701a30eaa4747ec830e22d134",
+          "size": 13729,
+          "path": "valid/annotations/UAS/road_alignment_adjustments/1001-Harlem-Heights.geo.tif.json"
+        }
+      }
+    },
+    "1001-Iona-Point": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-Iona-Point-labels.json",
+        "sha256": "f3f61062d0f7c019eaf5cced8d9e080324c9678a83b8039931d36e444acf67af",
+        "publisher_record": {
+          "type": "file",
+          "oid": "02b98f487d1ef5ee7d59c776141c7735e9181ffc",
+          "size": 391680,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-Iona-Point.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-Iona-Point-alignment.json",
+        "sha256": "cf718dbfb115f34864e072836dc5c4ce878be3a9fe3702f1544f57ace1d652a7",
+        "publisher_record": {
+          "type": "file",
+          "oid": "9685adb612f2a6f36c685fb9578eaa0303dd07d2",
+          "size": 13864,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-Iona-Point.geo.tif.json"
+        }
+      }
+    },
+    "1001-Kennedy-Green-Mobile-Homes": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-Kennedy-Green-Mobile-Homes-labels.json",
+        "sha256": "022483d12fae23ec321ab2c771c7762fed89dbe64788886e31dea5af1ff397da",
+        "publisher_record": {
+          "type": "file",
+          "oid": "91dd59e563d8e260e21b79f7a60d9a0e4130dd55",
+          "size": 241396,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-Kennedy-Green-Mobile-Homes.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-Kennedy-Green-Mobile-Homes-alignment.json",
+        "sha256": "4d069b19d24184562e0d99fd31fe3c9565b29bdcb516a951598136ae06d6fa94",
+        "publisher_record": {
+          "type": "file",
+          "oid": "95e692c500b9bee56265214b5729d641a052db77",
+          "size": 10413,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-Kennedy-Green-Mobile-Homes.geo.tif.json"
+        }
+      }
+    },
+    "1001-McGregor-College-Pkwy-South.1": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-McGregor-College-Pkwy-South.1-labels.json",
+        "sha256": "891b3842dcb64bcc1d26ff1f611180dd7b338b182c563799ed77b5ed5d9c7158",
+        "publisher_record": {
+          "type": "file",
+          "oid": "33b9dd45d87209f475991240bf7c7a019f9ee66f",
+          "size": 64143,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-McGregor-College-Pkwy-South.1.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-McGregor-College-Pkwy-South.1-alignment.json",
+        "sha256": "e03784ca9b1d7b97d485b2b4a1aa3a95e38d5eb3271870d441edc9093a0d3171",
+        "publisher_record": {
+          "type": "file",
+          "oid": "c0dd9265c05f5b9ff1c8156983ea50712cb2c241",
+          "size": 6934,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-McGregor-College-Pkwy-South.1.geo.tif.json"
+        }
+      }
+    },
+    "1001-McGregor-College-Pkwy-South.2": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-McGregor-College-Pkwy-South.2-labels.json",
+        "sha256": "e166983545d52595f13133cf2e1d1f0c7971c68a34c4e641877ef30829d2ad46",
+        "publisher_record": {
+          "type": "file",
+          "oid": "f98a793fc66fbaa2bc723ece279dac4e41879b8d",
+          "size": 66415,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-McGregor-College-Pkwy-South.2.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-McGregor-College-Pkwy-South.2-alignment.json",
+        "sha256": "2eee181b9b66e2a98749026588ab5bd481087fbe59898c467975c53db2b326aa",
+        "publisher_record": {
+          "type": "file",
+          "oid": "1723b8bf60aa87612859993bc59103f4e7531d18",
+          "size": 6623,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-McGregor-College-Pkwy-South.2.geo.tif.json"
+        }
+      }
+    },
+    "1001-McGregor-College-Pkwy-South.3": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-McGregor-College-Pkwy-South.3-labels.json",
+        "sha256": "fa6b1d3a1f6eaaa7aa8f4059ed715f9e9d8631de52dd31f120cf03821ca205b6",
+        "publisher_record": {
+          "type": "file",
+          "oid": "e0a2669a622bb9515e41621310e28f691c729c07",
+          "size": 197915,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-McGregor-College-Pkwy-South.3.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-McGregor-College-Pkwy-South.3-alignment.json",
+        "sha256": "414cf2a73fc96fa075688c3d0c148acea31517816c3dba46be1c5610a0225774",
+        "publisher_record": {
+          "type": "file",
+          "oid": "746fe49158ba9567fef04973cdc46871bdd3e8d4",
+          "size": 2563,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-McGregor-College-Pkwy-South.3.geo.tif.json"
+        }
+      }
+    },
+    "1001-Palmeto-Palms": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-Palmeto-Palms-labels.json",
+        "sha256": "ce55a5a39e981e626a129be16b9af4ae6d40863f61009e90f4d6f998a31e43cb",
+        "publisher_record": {
+          "type": "file",
+          "oid": "0f6676ea2150cc9b95940372ecafd537c6cd5042",
+          "size": 308488,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-Palmeto-Palms.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-Palmeto-Palms-alignment.json",
+        "sha256": "74d30922c5fa372407856d16c8cdcac3ed3f36aaa5c440edcf6741d5db1b78a2",
+        "publisher_record": {
+          "type": "file",
+          "oid": "ddc8f241dcdfe3032928b1bea00e1657933a8bdd",
+          "size": 21728,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-Palmeto-Palms.geo.tif.json"
+        }
+      }
+    },
+    "1001-San-Carlos-Island": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-San-Carlos-Island-labels.json",
+        "sha256": "2a65617626ed748cb9ef15d522efb271ee13de0c01117bccc3c9971a6e88b37d",
+        "publisher_record": {
+          "type": "file",
+          "oid": "c12be797309d257efcc7bfb878e217f6b481ab0c",
+          "size": 381900,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-San-Carlos-Island.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-San-Carlos-Island-alignment.json",
+        "sha256": "a6658ea087384bbfa68f4823489b23c56af7c436359b18ac0cf393847c42b7d5",
+        "publisher_record": {
+          "type": "file",
+          "oid": "5d348c09882ae8e2016b23f8c57abfb17d1363ee",
+          "size": 5024,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-San-Carlos-Island.geo.tif.json"
+        }
+      }
+    },
+    "1001-Summerlin-San-Carlos": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1001-Summerlin-San-Carlos-labels.json",
+        "sha256": "7da3eba0dcdbf23a5b8e20276b9b3649cbb0e1daaceb482ebc2c75c343168067",
+        "publisher_record": {
+          "type": "file",
+          "oid": "252d210b2cd1e6099d657ba8914e78cc8758f80a",
+          "size": 450655,
+          "path": "train/annotations/UAS/road_damage_assessment/1001-Summerlin-San-Carlos.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1001-Summerlin-San-Carlos-alignment.json",
+        "sha256": "9893edd4482c834ca4dfe9da80d947c43d0cf01f77944af6361e9a042f7389cd",
+        "publisher_record": {
+          "type": "file",
+          "oid": "0345aa20ee914dc5b54b13bc177f24aecf3df57f",
+          "size": 23812,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1001-Summerlin-San-Carlos.geo.tif.json"
+        }
+      }
+    },
+    "1002-Boca-Grande.1": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.1-labels.json",
+        "sha256": "5a3f76271bf15e00f61556e94dbac0c53f48851b2eb7bb646ee49fea8ec4bdc7",
+        "publisher_record": {
+          "type": "file",
+          "oid": "301cb0d95c399500a0a449f2ea56a764736606b8",
+          "size": 701966,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Boca-Grande.1.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.1-alignment.json",
+        "sha256": "46d242de02ac21f4be18a1f90533fe6979c339bddbc96723642ea5795a8ecff2",
+        "publisher_record": {
+          "type": "file",
+          "oid": "5aaaf7d9f622d5c9ae575c722c171698e1da1c6a",
+          "size": 18230,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Boca-Grande.1.geo.tif.json"
+        }
+      }
+    },
+    "1002-Boca-Grande.2": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.2-labels.json",
+        "sha256": "b02a153dea86993c3232580505e9431eb3048ce593a3e4a6a44dc4c618c6bf1e",
+        "publisher_record": {
+          "type": "file",
+          "oid": "4acc6064b766dd11e695f987e37ce83bbdf0559c",
+          "size": 66304,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Boca-Grande.2.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.2-alignment.json",
+        "sha256": "63517c6de59cd161574582a2aa1ca3612cf89e9af9a4f521166626e9647e5e1b",
+        "publisher_record": {
+          "type": "file",
+          "oid": "e4c5c88b39a6b867ee889f12af1c09426ca20791",
+          "size": 4761,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Boca-Grande.2.geo.tif.json"
+        }
+      }
+    },
+    "1002-Boca-Grande.3": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.3-labels.json",
+        "sha256": "375d339488301fe86ed5a999e01e6ded610891a6c8472fa657f97a066ae9d718",
+        "publisher_record": {
+          "type": "file",
+          "oid": "08358e6ac8850b20efdb22f5f732bf557976d022",
+          "size": 86761,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Boca-Grande.3.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.3-alignment.json",
+        "sha256": "a2f77ffcf1a2ea97f0f36245b40ddc303e0bbf2c74f20aa0edce1c026f49b444",
+        "publisher_record": {
+          "type": "file",
+          "oid": "53533723cd01bf8b7e55c135431415e276c10203",
+          "size": 4303,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Boca-Grande.3.geo.tif.json"
+        }
+      }
+    },
+    "1002-Boca-Grande.4": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.4-labels.json",
+        "sha256": "3ac74e68c653de120fb655ecaeabbd4fe6980b72bb7bc21eb98ce160bd32608d",
+        "publisher_record": {
+          "type": "file",
+          "oid": "e73fe97de4bb223dda901ac45fa138f7dca39974",
+          "size": 248368,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Boca-Grande.4.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.4-alignment.json",
+        "sha256": "6deb8b92c9d42de59b4140fede2f309007f1137aedc6e5bce13ed7cc1d67048b",
+        "publisher_record": {
+          "type": "file",
+          "oid": "349fb688f6a2d2e15d21c6a5ee7df39494a6b3b4",
+          "size": 11153,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Boca-Grande.4.geo.tif.json"
+        }
+      }
+    },
+    "1002-Boca-Grande.5": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.5-labels.json",
+        "sha256": "bd438664e6e5524e2f7da8f79201f0ec73c13b7a216d92fabccd8811dc1b30d4",
+        "publisher_record": {
+          "type": "file",
+          "oid": "a030ac534b30fce21f278208575f9eb1af40ed15",
+          "size": 281671,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Boca-Grande.5.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.5-alignment.json",
+        "sha256": "51c1a25b9e9dd5a05d893167d6aaa16bd22378d2b7ea45987474350df2baadfa",
+        "publisher_record": {
+          "type": "file",
+          "oid": "4edc524f586e14be9dd183f56af6da23be3a5639",
+          "size": 12257,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Boca-Grande.5.geo.tif.json"
+        }
+      }
+    },
+    "1002-Boca-Grande.6": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.6-labels.json",
+        "sha256": "3171878f87c4ba3571ec5279f874251f86866b954528b95cf2ec19dcfb566b52",
+        "publisher_record": {
+          "type": "file",
+          "oid": "f51c30c73fc06fe063473bbb460b114aa67201b0",
+          "size": 122847,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Boca-Grande.6.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Boca-Grande.6-alignment.json",
+        "sha256": "77327fc61429c77e15239e44decea1636198b3507c27e0af193fa8d69a53d3c6",
+        "publisher_record": {
+          "type": "file",
+          "oid": "a42d34baf0985f283084d4db0cb3c610e6a8d637",
+          "size": 5221,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Boca-Grande.6.geo.tif.json"
+        }
+      }
+    },
+    "1002-Ft-Myers-Beach-LCSO": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Ft-Myers-Beach-LCSO-labels.json",
+        "sha256": "253532ff89b4cf0bfccf1193fb997b93cee6471ed3a7066a77d6fd9c6dd9e402",
+        "publisher_record": {
+          "type": "file",
+          "oid": "ce5c35c83a49f02b4bf8838a2e509382d3a96bc8",
+          "size": 708417,
+          "path": "valid/annotations/UAS/road_damage_assessment/1002-Ft-Myers-Beach-LCSO.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Ft-Myers-Beach-LCSO-alignment.json",
+        "sha256": "28e2d7fb963ad64a74580e57aff75175575799436a46e2ffd50068b2f05b2844",
+        "publisher_record": {
+          "type": "file",
+          "oid": "54d83ea91889645315a3556e7fe71f4766c32201",
+          "size": 15163,
+          "path": "valid/annotations/UAS/road_alignment_adjustments/1002-Ft-Myers-Beach-LCSO.geo.tif.json"
+        }
+      }
+    },
+    "1002-Ft-Myers-Beach-TFD": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Ft-Myers-Beach-TFD-labels.json",
+        "sha256": "e67122e4ca36b657379922760bbc1d16637fba88a37ae0c717a6557fcf8725fc",
+        "publisher_record": {
+          "type": "file",
+          "oid": "84f1c4dc594ca76b684b1795a132d65d3eb2090b",
+          "size": 634377,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Ft-Myers-Beach-TFD.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Ft-Myers-Beach-TFD-alignment.json",
+        "sha256": "9a5adce5d3d9c476bd39d6c3a34af915a58a06f6f83f94a28f941727b5e240c7",
+        "publisher_record": {
+          "type": "file",
+          "oid": "13455746d468a26988e149d66f7c51573d085ea6",
+          "size": 13046,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Ft-Myers-Beach-TFD.geo.tif.json"
+        }
+      }
+    },
+    "1002-Kelly-Road": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Kelly-Road-labels.json",
+        "sha256": "457ca4059e31a8adc9ed479a6974a2a2c4681b650f36a3b7b787c3c35e4549c3",
+        "publisher_record": {
+          "type": "file",
+          "oid": "3e591816a5f43d3e6b21f138a8d5558275717465",
+          "size": 81698,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Kelly-Road.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Kelly-Road-alignment.json",
+        "sha256": "e08455f761a7d17cb6221eabe7ad8b362919cc90ad58c5d7196bf5defff88571",
+        "publisher_record": {
+          "type": "file",
+          "oid": "3191bd7c6506668415a19cd8ff1cc0f5bd867141",
+          "size": 4010,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Kelly-Road.geo.tif.json"
+        }
+      }
+    },
+    "1002-Palm-Acers.1": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.1-labels.json",
+        "sha256": "a49d85d3eda9c4d655dbed2a2124db86e0af51de461b1b90ce8a117942691d0b",
+        "publisher_record": {
+          "type": "file",
+          "oid": "339c91f11ea1f34ff5bc7d96df47539e051271fd",
+          "size": 117456,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Palm-Acers.1.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.1-alignment.json",
+        "sha256": "f73fc0d9259a7c1b6b609c6b7f4a3127cfdd1a9a1db11f41fa484f3c3fe5e3fa",
+        "publisher_record": {
+          "type": "file",
+          "oid": "083b304a09f43f11272b67550fb3f37c5c3b7493",
+          "size": 5823,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Palm-Acers.1.geo.tif.json"
+        }
+      }
+    },
+    "1002-Palm-Acers.2": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.2-labels.json",
+        "sha256": "648c295a0ee986f5e59e1cff2bbdfb136827ff6183d956ad59bc18976d78e5c9",
+        "publisher_record": {
+          "type": "file",
+          "oid": "43d20c95c148dad3e0198d18338fad5d5df861ef",
+          "size": 161085,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Palm-Acers.2.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.2-alignment.json",
+        "sha256": "76266b69e86983a9cd38ed80da6022b585ffe594065e08a4492b2f8421587d57",
+        "publisher_record": {
+          "type": "file",
+          "oid": "b5b85cba123467ca684c87438af17bc878797192",
+          "size": 5270,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Palm-Acers.2.geo.tif.json"
+        }
+      }
+    },
+    "1002-Palm-Acers.3": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.3-labels.json",
+        "sha256": "342fff9f335289b0c2fe1e172883c046f0dfd7a70da212063cae6868bb18647c",
+        "publisher_record": {
+          "type": "file",
+          "oid": "6da4eab2cf17d5689645ea54a22f5e787721e196",
+          "size": 101309,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Palm-Acers.3.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.3-alignment.json",
+        "sha256": "e59537c29da35b2393bfb7d8cb7a5740eb5942fcc6de77bb50073ec94402a811",
+        "publisher_record": {
+          "type": "file",
+          "oid": "c4b77a7ccf8b3c8df1d1f269e96e62122dc86cd5",
+          "size": 2293,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Palm-Acers.3.geo.tif.json"
+        }
+      }
+    },
+    "1002-Palm-Acers.4": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.4-labels.json",
+        "sha256": "45c22a8951d3e379ee962c12324dd51bb5ac96a1bf4ef8fd33ade3f5531c36c7",
+        "publisher_record": {
+          "type": "file",
+          "oid": "d09eb234bf7e9a29392a8f8b8508d5ba0c63fc46",
+          "size": 182521,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Palm-Acers.4.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Palm-Acers.4-alignment.json",
+        "sha256": "4fa60028d0c74b4d12105796273cf46174252a874f08e13280e6feb588d553cc",
+        "publisher_record": {
+          "type": "file",
+          "oid": "36ada35b8454f3d6571a932cf4f50fb8591bf29e",
+          "size": 9338,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Palm-Acers.4.geo.tif.json"
+        }
+      }
+    },
+    "1002-Sanibel-Causeway-North": {
+      "event": "Hurricane Ian 2022",
+      "labels": {
+        "path": "data/matched_roads/annotations/1002-Sanibel-Causeway-North-labels.json",
+        "sha256": "599f618b37056e994b1720ab24a1e3523f6eb11d61f0bfa608cfece5ccbcc027",
+        "publisher_record": {
+          "type": "file",
+          "oid": "17fa8f070e58b78270a274b65b56b43c073f9ccc",
+          "size": 122892,
+          "path": "train/annotations/UAS/road_damage_assessment/1002-Sanibel-Causeway-North.geo.tif.json"
+        }
+      },
+      "alignment": {
+        "path": "data/matched_roads/annotations/1002-Sanibel-Causeway-North-alignment.json",
+        "sha256": "1d4dbda159496b6776078fa7535ed43ca905fd1869f33d69ee242556efac3be3",
+        "publisher_record": {
+          "type": "file",
+          "oid": "81b1ab953cf6f591a495c2cb1418ccd6884d58b9",
+          "size": 748,
+          "path": "train/annotations/UAS/road_alignment_adjustments/1002-Sanibel-Causeway-North.geo.tif.json"
+        }
+      }
+    }
+  }
+}

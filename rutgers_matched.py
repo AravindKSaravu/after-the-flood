@@ -1,0 +1,165 @@
+"""One Rutgers login: verify upload, submit dependencies, stream logs, download and audit."""
+import argparse
+import getpass
+import json
+from pathlib import Path,PurePosixPath
+import re
+import shlex
+import tarfile
+import time
+
+import paramiko
+
+from matched_common import ROOT,SPEC,WORK,read,save,sha,protocol,historical
+
+REMOTE='/common/users/aks291/after-the-flood'
+REMOTE_WORK=REMOTE+'/work/matched_roads'
+CODE=['matched_common.py','matched_model.py','matched_data.py','matched_train.py','matched_test.py','matched_runtime.py',
+      'matched_data_ilab.sbatch','matched_train_ilab.sbatch','matched_test_ilab.sbatch']
+STAGES=[('data','matched_data_ilab.sbatch'),('train','matched_train_ilab.sbatch'),('test','matched_test_ilab.sbatch')]
+
+
+def parse_submission(output):
+    ids=[]
+    for line in output.splitlines():
+        m=re.fullmatch(r'(?:Submitted batch job )?(\d+)(?:;[\w.-]+)?',line.strip())
+        if m:ids.append(m[1])
+    if len(ids)!=1:raise RuntimeError('Submission did not return one unambiguous job ID. Full scheduler response: '+repr(output))
+    return ids[0]
+
+
+def command(client,code,timeout=120):
+    _,out,err=client.exec_command(code,timeout=timeout);stdout=out.read().decode();stderr=err.read().decode()
+    if out.channel.recv_exit_status():raise RuntimeError(stdout+stderr)
+    return stdout.strip()
+
+
+def package():
+    p=protocol();protected=historical();verification=read(SPEC/'implementation_verification.json')
+    assert verification['passed']
+    for name,digest in verification['source_sha256'].items():assert sha(ROOT/name)==digest,f'Retest changed source: {name}'
+    files={n:ROOT/n for n in CODE}
+    files.update({f.relative_to(ROOT).as_posix():f for f in SPEC.glob('*.json') if f.name!='submission_package.json'})
+    for value in p['development_manifests'].values():
+        path=ROOT/value['path'];assert sha(path)==value['sha256'];files[value['path']]=path
+    for r in read(SPEC/'crasar_sources.json')['scenes'].values():
+        for kind in ['labels','alignment']:
+            path=ROOT/r[kind]['path'];assert sha(path)==r[kind]['sha256'];files[r[kind]['path']]=path
+    manifest={name:sha(path) for name,path in files.items()};save(WORK/'upload_manifest.json',manifest)
+    archive=WORK/'matched-upload.tar.gz'
+    with tarfile.open(archive,'w:gz') as tar:
+        for name,path in files.items():tar.add(path,arcname=name,recursive=False)
+        tar.add(WORK/'upload_manifest.json',arcname='work/matched_roads/upload_manifest.json')
+    save(SPEC/'submission_package.json',{'sha256':sha(archive),'bytes':archive.stat().st_size,'files':manifest,
+                                        'historical_files_and_checkpoints_verified':protected,'scientific_training_started':False})
+    print(json.dumps({'package':str(archive),'bytes':archive.stat().st_size,'runs':6,'historical_verified':protected}),flush=True)
+    return archive
+
+
+def validate_member(name,job):
+    parts=PurePosixPath(name).parts
+    assert parts[:2]==('work','matched_roads') and '..' not in parts
+    tail=parts[2:]
+    assert tail
+    if tail[0]=='evaluation':return Path('evaluation',*tail[1:])
+    if tail[0]=='runs':
+        assert len(tail)>2 and tail[1]==str(job)
+        return Path('runs',*tail[2:])
+    assert len(tail)==1
+    return Path(tail[0])
+
+
+def download(client,sftp,job):
+    with sftp.open(REMOTE_WORK+'/artifacts.json','r') as f:manifest=json.loads(f.read())
+    destination=WORK/'rutgers'/str(job);destination.mkdir(parents=True,exist_ok=True)
+    for name in manifest:validate_member(name,job)
+    # One verified bundle avoids thousands of high-latency small SFTP transfers.
+    code='import json,tarfile,pathlib,hashlib; m=json.load(open("work/matched_roads/artifacts.json")); p=pathlib.Path("work/matched_roads/results-download.tar.gz"); t=tarfile.open(p,"w:gz"); [t.add(n,arcname=n,recursive=False) for n in m]; t.close(); print(hashlib.file_digest(p.open("rb"),"sha256").hexdigest())'
+    digest=command(client,f'cd {shlex.quote(REMOTE)} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}',timeout=600).splitlines()[-1]
+    remote=REMOTE_WORK+'/results-download.tar.gz';archive=destination/'results-download.tar.gz'
+    if not archive.exists() or sha(archive)!=digest:
+        temporary=archive.with_suffix('.partial');sftp.get(remote,str(temporary));assert sha(temporary)==digest;temporary.replace(archive)
+    with tarfile.open(archive,'r:gz') as tar:
+        seen=set()
+        for member in tar:
+            assert member.name in manifest and member.isfile() and member.name not in seen
+            seen.add(member.name);target=destination/validate_member(member.name,job);target.parent.mkdir(parents=True,exist_ok=True)
+            if target.exists():assert sha(target)==manifest[member.name];continue
+            temporary=target.with_suffix(target.suffix+'.partial')
+            with tar.extractfile(member) as src,temporary.open('wb') as out:
+                import shutil
+                shutil.copyfileobj(src,out,1024**2)
+            assert sha(temporary)==manifest[member.name];temporary.replace(target)
+        assert seen==set(manifest)
+    save(destination/'download_manifest.json',manifest)
+    from analyze_matched import analyze
+    analyze(job)
+    return destination
+
+
+def run(resume=False):
+    archive=None if resume else package();client=paramiko.SSHClient();client.load_host_keys(str(Path.home()/'.ssh/known_hosts'))
+    client.set_missing_host_key_policy(paramiko.RejectPolicy());jobs={}
+    try:
+        password=getpass.getpass('Rutgers password (input hidden): ')
+        client.connect('ilab1.cs.rutgers.edu',username='aks291',password=password,allow_agent=False,look_for_keys=False,timeout=30,auth_timeout=90)
+        del password;client.get_transport().set_keepalive(30);sftp=client.open_sftp()
+        if not resume:
+            command(client,f'mkdir -p {REMOTE_WORK} {REMOTE}/logs && test ! -e {REMOTE_WORK}/runs && test ! -e {REMOTE_WORK}/selected_checkpoints.json && mkdir {REMOTE_WORK}/submission.lock')
+            sftp.put(str(archive),REMOTE_WORK+'/upload.tar.gz')
+            assert command(client,f'sha256sum {REMOTE_WORK}/upload.tar.gz').split()[0]==sha(archive)
+            command(client,f'cd {REMOTE} && tar -xzf work/matched_roads/upload.tar.gz')
+        else:
+            try:
+                with sftp.open(REMOTE_WORK+'/submission.json','r') as f:jobs=json.loads(f.read())
+            except FileNotFoundError:pass
+        code='import hashlib,json,pathlib; m=json.load(open("work/matched_roads/upload_manifest.json")); assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest()==h for n,h in m.items()); print("UPLOAD VERIFIED")'
+        print(command(client,f'cd {REMOTE} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
+        for stage,script in STAGES:
+            if stage in jobs:continue
+            raw_path=REMOTE_WORK+'/submission-'+stage+'.txt';recovered=None
+            try:
+                with sftp.open(raw_path,'r') as f:recovered=parse_submission(f.read().decode())
+            except FileNotFoundError:pass
+            if recovered:job=recovered
+            else:
+                dependency='' if not jobs else '--dependency=afterok:'+list(jobs.values())[-1]+' '
+                cmd=f'cd {REMOTE} && sbatch --parsable {dependency}{script} 2>&1 | tee {raw_path}'
+                output=command(client,'bash -o pipefail -c '+shlex.quote(cmd));print('SLURM RESPONSE:\n'+output,flush=True)
+                save(WORK/('submission-'+stage+'.json'),{'response':output});job=parse_submission(output)
+            jobs[stage]=job
+            with sftp.open(REMOTE_WORK+'/submission.json','w') as f:f.write(json.dumps(jobs))
+            save(WORK/'status.json',{'jobs':jobs,'state':'SUBMITTED'})
+            print(json.dumps({'stage':stage,'job':job,'state':'SUBMITTED'}),flush=True)
+        offsets={stage:0 for stage in jobs};previous=None
+        while True:
+            states={stage:command(client,f'sacct -j {job} -X -n -o State,ExitCode') for stage,job in jobs.items()}
+            save(WORK/'status.json',{'jobs':jobs,'states':states,'state':'MONITORING'})
+            if states!=previous:print(json.dumps({'jobs':jobs,'states':states}),flush=True);previous=states
+            for stage,job in jobs.items():
+                try:
+                    with sftp.open(f'{REMOTE}/logs/matched-{stage}-{job}.log','rb') as f:f.seek(offsets[stage]);chunk=f.read()
+                    if chunk:
+                        with (WORK/f'{stage}-{job}-live.log').open('ab') as f:f.write(chunk)
+                        print(chunk.decode(errors='replace'),end='',flush=True);offsets[stage]+=len(chunk)
+                except FileNotFoundError:pass
+            if any(any(bad in s for bad in ['FAILED','CANCELLED','TIMEOUT','OUT_OF_MEMORY','NODE_FAIL']) for s in states.values()):
+                for stage,job in jobs.items():
+                    if 'PENDING' in states[stage]:command(client,'scancel '+job)
+                raise RuntimeError('Job failed; checkpoints/data preserved. '+str(states))
+            if all('COMPLETED' in s and '0:0' in s for s in states.values()):break
+            time.sleep(20)
+        destination=download(client,sftp,jobs['train'])
+        save(WORK/'status.json',{'jobs':jobs,'state':'DOWNLOADED_AND_INDEPENDENTLY_AUDITED','destination':str(destination)})
+        print('MATCHED ROAD-PIXEL RUNS COMPLETE, DOWNLOADED AND INDEPENDENTLY AUDITED',flush=True)
+    except BaseException as error:
+        save(WORK/'status.json',{'jobs':jobs,'state':'MONITOR_OR_JOB_ERROR','error':str(error)})
+        print('Resume existing submission without duplicate jobs: python rutgers_matched.py --resume',flush=True)
+        raise
+    finally:client.close()
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--package-only',action='store_true');parser.add_argument('--resume',action='store_true');args=parser.parse_args()
+    if args.package_only:package()
+    else:run(args.resume)

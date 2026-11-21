@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "objective": "Road-pixel flood status on acquisition-matched reviewed road labels; no distinct-road identity claim",
+  "train_events": [
+    "Hurricane Harvey 2017",
+    "Jiujiang flood 2022"
+  ],
+  "validation_events": [
+    "Hurricane Ian 2022",
+    "Hurricane Laura 2020"
+  ],
+  "test_event": "Hurricane Francine 2024",
+  "protected_test_events": [
+    "Germany flood 2021 held-out east",
+    "Hurricane Ida 2021",
+    "Hurricane Idalia 2023",
+    "Hurricane Michael 2018",
+    "Hurricane Florence 2018",
+    "Valencia flood October 2024",
+    "Rio Grande do Sul flood May 2024"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "methods": [
+    "frozen",
+    "tuned"
+  ],
+  "epochs": 20,
+  "patience": 4,
+  "steps_per_epoch": 128,
+  "batch_size": 16,
+  "input_pixels": 256,
+  "architecture": "MobileNetV3-Small RGB-only dense decoder; 24/48/576 skip features; no target mask input",
+  "trainable_encoder": "last3 blocks in tuned; none in frozen; BatchNorm always frozen",
+  "optimizer": {
+    "encoder_lr": 1e-05,
+    "decoder_lr": 0.0003,
+    "weight_decay": 0.001,
+    "gradient_clip": 1
+  },
+  "loss": "BCE over known road pixels + 0.5 soft Dice; all other pixels ignored",
+  "sampling": "Events balanced per batch; positive-containing and entirely clear labelled road crops balanced within event where both available",
+  "selection": "Maximize macro event F0.5 with each validation event recall>=0.5; else maximize minimum recall then F0.5. Tie macroIoU then earliest epoch. Thresholds0.05..0.95 step0.05; validation only.",
+  "metrics": "Conditional on reviewed road pixels only. Pixel precision,recall,flooded-road IoU,F0.5 and integer confusion counts; no automatic road extraction/passability claim.",
+  "validation_overlap": "Merge identical source windows; deterministic first-window ownership of shared scene/grid road pixels",
+  "jiujiang": {
+    "doi": "10.57760/sciencedb.j00001.01622",
+    "version": "V1",
+    "archive": {
+      "id": "07159b87e3b6f4fb71a755c2315b5810",
+      "datasetId": "548448cdcb0747b49977147ace3813c6",
+      "version": "V1",
+      "fcstr": "31253.11.sciencedb.j00001.01622.0195CB97",
+      "fileName": "UAVflood.zip",
+      "path": "/V1/UAVflood.zip",
+      "md5": "08cd5e5d82ad6a884bcf069b4abec0df",
+      "suffix": "zip",
+      "size": 1756947252,
+      "dir": false,
+      "link": false,
+      "url": "",
+      "from": "http",
+      "accountId": "",
+      "canPreview": true,
+      "canBot": false,
+      "md5ToCompute": false,
+      "mod": 667,
+      "createTime": "2025-08-21T13:00:57+08:00",
+      "modifyTime": "2025-08-21T13:00:57+08:00",
+      "index": 0,
+      "parentFileCount": 1
+    },
+    "url": "https://download.scidb.cn/download?fileId=07159b87e3b6f4fb71a755c2315b5810&path=/V1/UAVflood.zip&fileName=UAVflood.zip",
+    "clear_rgb": [
+      128,
+      0,
+      0
+    ],
+    "flood_rgb": [
+      0,
+      128,
+      0
+    ],
+    "all_rgb_colors": [
+      [
+        128,
+        0,
+        128
+      ],
+      [
+        128,
+        128,
+        0
+      ],
+      [
+        0,
+        0,
+        128
+      ],
+      [
+        128,
+        0,
+        0
+      ],
+      [
+        0,
+        128,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "annotation": "Manual same-image masks; independent reviewer process not established; entire event training only"
+  },
+  "fwisd": {
+    "dataset": "kevinxue112/FWISD",
+    "revision": "dc0bf1936e218b84363ae4edc068f0909e138a9b",
+    "clear_id": 3,
+    "flood_id": 4,
+    "annotation": "Publisher LabelMe self-inspection,manager review,final inspection; same image-specific masks",
+    "imagery_dates": "2024-09-16 to 2024-09-17 according to publisher; individual EXIF identity not assumed",
+    "publisher_splits": "Both folders are one completely held-out event; no fitting or selection"
+  },
+  "development_manifests": {
+    "train": {
+      "path": "work/matched_roads/source_train.jsonl",
+      "sha256": "542b0b1ff8fc1036730a54f4745e7af37fcde943413311d236f17119d5ba4731"
+    },
+    "validation": {
+      "path": "work/matched_roads/source_validation.jsonl",
+      "sha256": "25346ad884198e95784a1f21bcbf34eb337ed6821d3042127045f337472ddb63"
+    }
+  },
+  "crasar_clear": "Unmarked aligned road corridor, publisher default clear; exclude other adverse/unknown polygons",
+  "affine_max_residual_m": 0.001,
+  "minimum_known_road_pixels": 64,
+  "known_road_mask_radius_m": 4,
+  "source_notes": "Aerial imagery; missing geographic road IDs and physical resolution for new JPEG/PNG data; no satellite deployment claim",
+  "test_gate": "No test input preparation or inference until all six checkpoint hashes and validation thresholds/family are frozen",
+  "test_minimums": {
+    "flood_pixels": 1000,
+    "clear_pixels": 1000,
+    "images_with_flooded_road": 10
+  },
+  "historical_file_count": 4400,
+  "spec_hashes": {
+    "historical_reference.json": "769c7b49a6d2568c09a761c28282f4b5c3e0b92349531981d9c370d20d722369",
+    "fwisd_files.json": "4fcd934e4918a6b6cd576eacd4c019d97886dfc70c37b969a8c8fc2bfebd438e",
+    "crasar_sources.json": "c495d88ba365d416116a79e1e6e23f9715ae63711dc5f08d51754b83c0996636",
+    "cache_reference.json": "043530d7281cf47c4e73db864441a7eb214da2573fcafcd60ed6fb853b6e5779",
+    "jiujiang_archive_inventory.json": "64e9727f301961807cbfa4dc279065f7bd285580d6da4e7ea081e3272c5413c1",
+    "jiujiang_metadata_feasibility.json": "35bd8ae1385af5ff28977623474b8a1049ea1dab9fc56a61d7ec20d3e064984a"
+  }
+}

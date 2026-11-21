@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "checks": {
+    "metrics_thresholds_bitpacking_and_submission_recovery": true,
+    "explicit_publisher_palette_and_ignore_semantics": true,
+    "native_crasar_grid_masks_checked": 32,
+    "native_affine_residual_m": 2.01792621040273e-08,
+    "rgb_only_forward_gradients_ignored_pixels_and_frozen_batchnorm": true,
+    "two_complete_train_validation_checkpoint_reload_tile_inference_smokes": true,
+    "smoke_inputs_only_jiujiang_training_event": true,
+    "historical_result_and_checkpoint_hashes_unchanged": 4400,
+    "all_python_compilation_and_three_bash_syntax_checks": true
+  },
+  "source_sha256": {
+    "matched_common.py": "c9a67d69c1d9903d2c06ec8a32ae50fa82d89cd184b386699d611da4a5114dbb",
+    "matched_model.py": "dd3a96610cd511894d692b0b47c6dd86bd7aa3bdde827418152bfc0f426c0fb9",
+    "matched_data.py": "e9c03beb66ea014553e24f56aa270c51c23aec73096290afc2c6527a08f7faa5",
+    "matched_train.py": "cddcb097fb2bf194aa5c83176b4ef60bc33707e1f30344e66b63a7e1a5fcb329",
+    "matched_test.py": "2b3673f41ea9db001fd80ce92494a60b1b86b55a94a93f1aee41d870ed66e13d",
+    "matched_runtime.py": "08cfcffaf7ba87b479e8577e7e78f4df47a6ef92e9b6c11f800a4e741373d89c",
+    "matched_data_ilab.sbatch": "9676f6b6c15da568667210f252871702638f2da44aca072818640d451ca5ef5a",
+    "matched_train_ilab.sbatch": "264bad44f1445dc4473059c6b98b01c00802f3a7a7f19a3add014bcf443e9d1c",
+    "matched_test_ilab.sbatch": "088785b5d4561218665fa69712c3d67b84234c6dc163e211f7ecbda730f24e15",
+    "analyze_matched.py": "80332377e818ce16a30f4401c7667a9cfe20e9cd13ae7a3dbe4b20b948391502",
+    "rutgers_matched.py": "0ba6b6edb003b418eafb7161923bcb69cd9ee2da4f0ddd69f999345105bee9e2",
+    "test_matched.py": "ee6dcddd6d5cb21a904a3fde4b4c4be01bd902470e3e8cfbcd0820801a364220",
+    "matched_sources.py": "5592feda8c12947703e4e567216ef75d7f6b08d9fc47fadda30043d50ad45efd",
+    "matched_register.py": "3439922b8390d9f844befe52131ea984ba32aaf816ef3e3092f447ba712989f2",
+    "matched_qa.py": "87a57995908b80ad6f9586eb0ef39e7ee4d78fede5a358ed6d71b1304bc35cc5"
+  },
+  "scientific_gpu_training_started": false,
+  "new_test_images_loaded": false,
+  "scientific_validation_used_in_optimizer_smoke": false
+}
