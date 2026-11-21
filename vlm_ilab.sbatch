@@ -5,15 +5,27 @@
 #SBATCH --time=01:00:00
 #SBATCH --output=vlm-%j.log
 set -euo pipefail
-# Submitted with sbatch --chdir=<isolated experiment directory>. Only results are written there;
-# the temporary venv, pip temp files and model weights live on node-local scratch (no home quota).
+# Submitted with sbatch --chdir=<isolated experiment directory>. Results and the model-weight cache
+# (~1.4 GB) live there on /common/users; the small job venv and pip temp files use node scratch.
 export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 SCRATCH="${TMPDIR:-/tmp}/aks291-vlm-$SLURM_JOB_ID"
 mkdir -p "$SCRATCH"; trap 'rm -rf "$SCRATCH"' EXIT
-export TMPDIR="$SCRATCH" HF_HOME="$SCRATCH/hf"
+export TMPDIR="$SCRATCH" HF_HOME="$PWD/hf-cache"
 echo "scratch: $(df -h "$SCRATCH" | tail -1)"
-/common/system/venv/python313/bin/python -m venv --system-site-packages "$SCRATCH/env"
+BASE=/common/system/venv/python313/bin/python
+"$BASE" -m venv --system-site-packages "$SCRATCH/env"
+# The shared Rutgers interpreter is itself a venv, so --system-site-packages does not expose its
+# torch. Point the job venv at the shared site-packages (same approach as robust_gpu_runtime.py).
+PURELIB=$("$SCRATCH/env/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+"$BASE" - "$PURELIB/rutgers_shared_packages.pth" <<'PY'
+import sys
+from pathlib import Path
+paths = [p for p in sys.path if p and 'site-packages' in p and Path(p).is_dir()]
+Path(sys.argv[1]).write_text(''.join(f'import site; site.addsitedir({p!r})\n' for p in paths))
+print('inherited site-packages:', paths)
+PY
 source "$SCRATCH/env/bin/activate"
+python -c "import torch; print('torch visible in job venv:', torch.__version__)"
 python - > "$SCRATCH/constraints.txt" <<'PY'
 import importlib.metadata as m
 for p in ('torch', 'torchvision', 'numpy', 'pillow', 'scikit-learn'):

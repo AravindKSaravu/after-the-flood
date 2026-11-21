@@ -136,6 +136,11 @@ def main():
                 if len(text) > seen:
                     print(text[seen:], end='', flush=True); seen = len(text)
             if any(w in acct for w in ('FAILED', 'CANCELLED', 'TIMEOUT', 'OUT_OF_MEMORY', 'NODE_FAIL')):
+                time.sleep(5)
+                if exists(sftp, log):
+                    text = sftp.open(log).read().decode(errors='replace')
+                    print(text[seen:], end='', flush=True)
+                    (LOCAL / f'vlm-{job}-failed.log').write_text(text, encoding='utf-8')
                 state.pop('job', None); save_status(state)
                 raise RuntimeError(f'Job {job} ended {acct}; see log above. Re-run the launcher to resubmit.')
             if 'COMPLETED' in acct:
