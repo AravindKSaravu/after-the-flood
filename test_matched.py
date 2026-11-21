@@ -26,7 +26,7 @@ from matched_model import RoadPixels,road_loss
 from matched_test import road_target,probabilities
 from matched_train import Cache,train_one,state_hash,family_selection
 from analyze_matched import measured,counts,threshold_from_hist
-from rutgers_matched import parse_submission,validate_member,validate_data_retry,read_submission,save_submission,REMOTE_WORK,validate_test_retry,retry_test
+from rutgers_matched import parse_submission,validate_member,validate_data_retry,read_submission,save_submission,REMOTE_WORK,validate_test_retry,retry_test,recover_submission,dependency_argument
 
 
 def rejected(fn):
@@ -51,6 +51,15 @@ def run():
     assert counts(bits,np.array([1,1,0,0,0],bool))=={'tp':1,'fp':1,'fn':1,'tn':2}
     assert parse_submission('Login banner\n1362440;cluster\n')=='1362440'
     rejected(lambda:parse_submission('123\n124'));rejected(lambda:parse_submission('sbatch: error'))
+    assert recover_submission('sbatch.real: error: Batch job submission failed: Job dependency problem\n') is None
+    assert recover_submission('Submitted batch job 123')=='123'
+    rejected(lambda:recover_submission('123\n124'))
+    rejected(lambda:recover_submission('unknown submission failure'))
+    assert dependency_argument('123','COMPLETED 0:0')==''
+    assert dependency_argument('123','RUNNING 0:0')=='--dependency=afterok:123 '
+    assert dependency_argument('123','PENDING 0:0')=='--dependency=afterok:123 '
+    rejected(lambda:dependency_argument('123','FAILED 1:0'))
+    rejected(lambda:dependency_argument('123','COMPLETED 1:0'))
     rejected(lambda:validate_member('work/matched_roads/../evil','123'))
     assert validate_member('work/matched_roads/runs/123/tuned-2026/best.pt','123')==Path('runs/tuned-2026/best.pt')
     checks['metrics_thresholds_bitpacking_and_submission_recovery']=True

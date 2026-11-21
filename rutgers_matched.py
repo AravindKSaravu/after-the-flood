@@ -28,6 +28,21 @@ def parse_submission(output):
     return ids[0]
 
 
+def recover_submission(output):
+    if re.fullmatch(r'sbatch(?:\.real)?: error: Batch job submission failed: Job dependency problem',output.strip()):
+        return None # Explicit rejection: no job was created. All other ambiguous replies still stop.
+    return parse_submission(output)
+
+
+def dependency_argument(job,status):
+    state=scheduler_state(status)
+    if state=='COMPLETED':
+        assert status.split()[-1]=='0:0','Predecessor did not exit successfully: '+status
+        return ''
+    assert state in ['PENDING','RUNNING','CONFIGURING'],'Predecessor is not runnable: '+status
+    return '--dependency=afterok:'+job+' '
+
+
 def command(client,code,timeout=120):
     _,out,err=client.exec_command(code,timeout=timeout);stdout=out.read().decode();stderr=err.read().decode()
     if out.channel.recv_exit_status():raise RuntimeError(stdout+stderr)
@@ -221,11 +236,22 @@ def run(resume=False,retry=False,test_retry=False):
             if stage in jobs:continue
             raw_path=REMOTE_WORK+'/'+(raw_directory+'/' if raw_directory else '')+'submission-'+stage+'.txt';recovered=None
             try:
-                with sftp.open(raw_path,'r') as f:recovered=parse_submission(f.read().decode())
+                with sftp.open(raw_path,'r') as f:response=f.read().decode()
+                recovered=recover_submission(response)
+                if recovered is None:
+                    with sftp.open(raw_path+'.rejected-dependency','w') as f:f.write(response)
             except FileNotFoundError:pass
             if recovered:job=recovered
             else:
-                dependency='' if not jobs else '--dependency=afterok:'+list(jobs.values())[-1]+' '
+                dependency=''
+                if jobs:
+                    predecessor=list(jobs.values())[-1]
+                    state=command(client,f'sacct -j {predecessor} -X -n -o State%40,ExitCode')
+                    dependency=dependency_argument(predecessor,state)
+                if stage=='test' and not dependency:
+                    command(client,f'test ! -e {REMOTE_WORK}/test.jsonl && test ! -e {REMOTE_WORK}/evaluation && test ! -e {REMOTE_WORK}/artifacts.json')
+                    code='from matched_common import WORK,ROOT,read,sha,protocol; protocol(); s=read(WORK/"selected_checkpoints.json"); c=read(WORK/"family_selection.json"); assert len(s)==6 and c["selected_sha256"]==sha(WORK/"selected_checkpoints.json"); assert all(sha(ROOT/r["path"])==r["sha256"] for r in s.values()); print("FROZEN CHECKPOINTS VERIFIED; SUBMITTING TEST WITHOUT EXPIRED DEPENDENCY")'
+                    print(command(client,f'cd {REMOTE} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
                 cmd=f'cd {REMOTE} && sbatch --parsable {dependency}{script} 2>&1 | tee {raw_path}'
                 output=command(client,'bash -o pipefail -c '+shlex.quote(cmd));print('SLURM RESPONSE:\n'+output,flush=True)
                 save(WORK/('submission-'+stage+'.json'),{'response':output});job=parse_submission(output)
