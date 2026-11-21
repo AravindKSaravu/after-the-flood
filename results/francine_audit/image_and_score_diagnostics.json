@@ -1,0 +1,68 @@
+{
+  "frozen_2026": {
+    "positive_images": 243,
+    "zero_hit_positive_images": 110,
+    "under_10_percent_recall_positive_images": 169,
+    "clear_only_images_with_false_alarms": 978,
+    "fp_on_clear_only_images": 7784100,
+    "fraction_of_fp_on_clear_only_images": 0.9748282394495046,
+    "fraction_of_fn_in_10_largest_misses": 0.15021736813445546,
+    "flood_score_below_005": 0.5545725323817333,
+    "flood_score_below_050": 0.7664302878522649
+  },
+  "frozen_2027": {
+    "positive_images": 243,
+    "zero_hit_positive_images": 164,
+    "under_10_percent_recall_positive_images": 217,
+    "clear_only_images_with_false_alarms": 406,
+    "fp_on_clear_only_images": 2858909,
+    "fraction_of_fp_on_clear_only_images": 0.9910033856027132,
+    "fraction_of_fn_in_10_largest_misses": 0.14659130725343372,
+    "flood_score_below_005": 0.7100746363478762,
+    "flood_score_below_050": 0.8661215748765674
+  },
+  "frozen_2028": {
+    "positive_images": 243,
+    "zero_hit_positive_images": 130,
+    "under_10_percent_recall_positive_images": 195,
+    "clear_only_images_with_false_alarms": 790,
+    "fp_on_clear_only_images": 4834143,
+    "fraction_of_fp_on_clear_only_images": 0.9772405113036334,
+    "fraction_of_fn_in_10_largest_misses": 0.1486239684001261,
+    "flood_score_below_005": 0.6156301926425913,
+    "flood_score_below_050": 0.8147030292402532
+  },
+  "tuned_2026": {
+    "positive_images": 243,
+    "zero_hit_positive_images": 180,
+    "under_10_percent_recall_positive_images": 214,
+    "clear_only_images_with_false_alarms": 344,
+    "fp_on_clear_only_images": 1986959,
+    "fraction_of_fp_on_clear_only_images": 0.9927443727919476,
+    "fraction_of_fn_in_10_largest_misses": 0.14729170484584367,
+    "flood_score_below_005": 0.8290362362216395,
+    "flood_score_below_050": 0.905869817402588
+  },
+  "tuned_2027": {
+    "positive_images": 243,
+    "zero_hit_positive_images": 176,
+    "under_10_percent_recall_positive_images": 219,
+    "clear_only_images_with_false_alarms": 376,
+    "fp_on_clear_only_images": 2456422,
+    "fraction_of_fp_on_clear_only_images": 0.9910118243386354,
+    "fraction_of_fn_in_10_largest_misses": 0.14660965386234648,
+    "flood_score_below_005": 0.7432565247431394,
+    "flood_score_below_050": 0.8814107370061613
+  },
+  "tuned_2028": {
+    "positive_images": 243,
+    "zero_hit_positive_images": 117,
+    "under_10_percent_recall_positive_images": 166,
+    "clear_only_images_with_false_alarms": 771,
+    "fp_on_clear_only_images": 5295039,
+    "fraction_of_fp_on_clear_only_images": 0.9718460386966237,
+    "fraction_of_fn_in_10_largest_misses": 0.15336055925584563,
+    "flood_score_below_005": 0.6486484310959902,
+    "flood_score_below_050": 0.7876986600529028
+  }
+}

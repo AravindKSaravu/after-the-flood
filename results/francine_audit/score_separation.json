@@ -1,0 +1,24 @@
+{
+  "models": {
+    "tuned_2026": {
+      "binned_pairwise_ranking_concordance": 0.5903893413869642,
+      "lower_bound_unknown_within_bin_order": 0.5562410513000886,
+      "upper_bound_unknown_within_bin_order": 0.6245376314738399,
+      "clear_score_below_005": 0.9428257802508638
+    },
+    "tuned_2027": {
+      "binned_pairwise_ranking_concordance": 0.6050190780210015,
+      "lower_bound_unknown_within_bin_order": 0.5983663789355056,
+      "upper_bound_unknown_within_bin_order": 0.6116717771064976,
+      "clear_score_below_005": 0.8964867306446742
+    },
+    "tuned_2028": {
+      "binned_pairwise_ranking_concordance": 0.6491511037518559,
+      "lower_bound_unknown_within_bin_order": 0.6411170806843316,
+      "upper_bound_unknown_within_bin_order": 0.6571851268193803,
+      "clear_score_below_005": 0.8609086859731353
+    }
+  },
+  "purpose": "Post-hoc ranking diagnostic from saved10000-bin histograms, not a revised registered benchmark",
+  "caution": "Bounds describe unresolved within-bin ordering, not sampling confidence intervals. No threshold selected."
+}

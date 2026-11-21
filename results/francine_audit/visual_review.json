@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex visual inspection, not independent human ground truth",
+  "label_changes": false,
+  "notes": {
+    "1": "Flooded publisher polygon covers exposed asphalt, lane markings, cars and a side access. Tuned2026 marks all279097road-labelled pixels clear. Strong label-policy/visible-surface disagreement; shallow water or segment-level context cannot be adjudicated from this review.",
+    "2": "Dark water or wet appearance is visible along portions of the road and side access; other pavement and markings remain visible. Tuned2026 hits9.3%of flood-labelled pixels, frozen2026 more. This includes a genuine visible-water detection difficulty alongside broad segment labels.",
+    "3": "Broad clear-road-labelled corridor crosses very dark canopy/shadow; much of the road surface cannot be confirmed visually. Both models flag most of this support. Darkness/water/shadow confusion is plausible; attribution is not proved and the label/visibility needs independent review.",
+    "4": "Clear-road-labelled diagonal corridor crosses grass, tracks and shadow. The model flags large portions. Road identity and unobscured surface are uncertain; this is not evidence for silently changing the clear label.",
+    "5": "Another dark canopy corridor labelled clear produces a large false alarm. Its appearance resembles case03; these crops cannot be counted as independent geographic road failures.",
+    "6": "A narrow dark or muddy wedge at the right end of an otherwise light unpaved road is labelled flooded. Tuned2026 captures43.3%, a modest localized gain over the frozen control, but still misses most of that small labelled region.",
+    "7": "Road/access next to buildings and a vehicle is extremely dark. Tuned2026 improves slightly but recalls only4.7%of flooded-labelled pixels. RGB alone cannot reliably distinguish all water, shadow and exposed dark surface here.",
+    "8": "Strong water glint runs along the paved-road edge and an access road appears wet. Tuned2026 misses large parts; the frozen control catches more. Partial exposure and visible pavement coexist within the flooded polygon.",
+    "9": "Water glint and dark inundated-looking road margins are visible beside the lane markings. Tuned2026 recalls59.2%; frozen2026recalls most of the labelled strip. Fine-tuning loses visible-water detections, so label ambiguity is not the sole explanation.",
+    "10": "Strongly reflective roadside water is detected well: tuned2026recall93.2%. This illustrates success on a conspicuous appearance cue, not uniformly good transfer.",
+    "11": "A localized brown water-like patch at the entrance to a driveway is labelled flooded; the main paved road is labelled clear. Both models miss the entire positive area. This is a clear localized visual miss at a road/access transition.",
+    "12": "Main road is labelled clear while a shadowed access strip is labelled flooded. Both models miss the access. The dark region and its surroundings make visual adjudication uncertain.",
+    "13": "Only a small road strip at the top of a dark residential scene is labelled flooded. Both models miss it; broad scene darkness alone does not ensure a high flood score.",
+    "14": "Dark road/access strips near vehicles, boats and structures are labelled flooded. Both methods find scattered patches while missing most of the area. Surface visibility and partial water exposure require review."
+  },
+  "selection": "2 largest misses,3 largest clear-only false alarms,2 gains,2 losses,1large hit,4fixed-hash positive-image samples; seed2026 fixed, no new winner selected"
+}

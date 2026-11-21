@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "protected_files_unchanged": 8188,
+  "historical_reference_files": 4400,
+  "original_rgb_source_files_verified": 14,
+  "new_scientific_training": false,
+  "new_model_inference": false,
+  "thresholds_or_labels_changed": false,
+  "source_lock_sha256": "00ceca5a13a927099c035c0940cf5817f07e1df9191a61f896d716b885f29ea1"
+}

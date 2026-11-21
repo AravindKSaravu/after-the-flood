@@ -1,0 +1,16 @@
+{
+  "Hurricane Harvey 2017": {
+    "crops": 883,
+    "source_groups": 4,
+    "positive_crops": 462,
+    "positive_source_groups": 1,
+    "positive_pixel_fraction_before_balanced_sampling": 0.46885050275832385
+  },
+  "Jiujiang flood 2022": {
+    "crops": 3980,
+    "source_groups": 242,
+    "positive_crops": 185,
+    "positive_source_groups": 26,
+    "positive_pixel_fraction_before_balanced_sampling": 0.033501899420679666
+  }
+}

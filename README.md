@@ -6,6 +6,8 @@ Rank known road segments for verification using before-and-after SpaceNet 8 imag
 
 The [acquisition-matched road-pixel experiment](MATCHED_ROADS_RESULTS.md) is complete and frozen. Across three seeds on new Hurricane Francine imagery, fine-tuning raised pixel precision from 24.5% to 30.8%, while recall fell from 10.7% to 9.3% and flooded-road IoU fell from 7.8% to 7.5%. This does not establish robust flood detection. These conditional road-pixel metrics have different units from precision at 20 distinct roads. All 4,400 earlier result/checkpoint hashes matched. [Comparison and limitations](results/matched_roads/review/README.md).
 
+The [Francine error audit](FRANCINE_AUDIT.md) adds 14 saved-prediction examples, training-support counts and score/spatial diagnostics. It identifies narrow positive-event diversity, strong score-transfer failure and unresolved label/visibility disagreements. All evaluations remain frozen.
+
 ## Latest independent event: Valencia
 
 [Read the full new-event comparison](VALENCIA_RESULTS.md). All 22 saved post-event checkpoints scored 3,966 untouched Algemesí road segments, including 61 mapped flood exposures. Expanded road-focused seeds found 18/18/19 in 20 checks (91.7% mean), versus 17/18/16 for matched global controls (85.0%) and 10/10/9 for FloodNet-assisted models (48.3%). Restricting the queue to one checked segment per source road gives mean precisions of 68.3%, 55.0% and 26.7%. These are extent-derived exposure targets and correlated 100 m units on one event, not verified passability or universal accuracy.

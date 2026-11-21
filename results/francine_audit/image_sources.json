@@ -1,0 +1,408 @@
+[
+  {
+    "id": "img_dir/train/00725.png",
+    "reason": "Largest missed flooded-pixel counts, tuned2026",
+    "metrics": {
+      "id": "img_dir/train/00725.png",
+      "tp": 0,
+      "fp": 0,
+      "fn": 279097,
+      "tn": 0,
+      "precision": null,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/00725.png",
+      "tp": 14216,
+      "fp": 0,
+      "fn": 264881,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.05093569619164663,
+      "iou": 0.05093569619164663,
+      "f05": 0.21157217653239513
+    },
+    "case": 1,
+    "image": "data/francine_audit/FWISD/img_dir/train/00725.png",
+    "image_sha256": "c2fcc5ec9995d15298eeda90106e8c33cddb6585ef0056b2610dc663c6524dc1"
+  },
+  {
+    "id": "img_dir/train/00259.png",
+    "reason": "Largest missed flooded-pixel counts, tuned2026",
+    "metrics": {
+      "id": "img_dir/train/00259.png",
+      "tp": 26319,
+      "fp": 0,
+      "fn": 256527,
+      "tn": 6413,
+      "precision": 1.0,
+      "recall": 0.09305063532805838,
+      "iou": 0.09305063532805838,
+      "f05": 0.3390557608174749
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/00259.png",
+      "tp": 90995,
+      "fp": 0,
+      "fn": 191851,
+      "tn": 6413,
+      "precision": 1.0,
+      "recall": 0.3217121684591615,
+      "iou": 0.3217121684591615,
+      "f05": 0.7033962765875212
+    },
+    "case": 2,
+    "image": "data/francine_audit/FWISD/img_dir/train/00259.png",
+    "image_sha256": "b96dbbb732c40229142c9e093858198af7691f128330636fee340436b034eece"
+  },
+  {
+    "id": "img_dir/train/01764.png",
+    "reason": "Largest false-alarm pixel counts on clear-only images, tuned2026",
+    "metrics": {
+      "id": "img_dir/train/01764.png",
+      "tp": 0,
+      "fp": 132887,
+      "fn": 0,
+      "tn": 33990,
+      "precision": 0.0,
+      "recall": null,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/01764.png",
+      "tp": 0,
+      "fp": 154402,
+      "fn": 0,
+      "tn": 12475,
+      "precision": 0.0,
+      "recall": null,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "case": 3,
+    "image": "data/francine_audit/FWISD/img_dir/train/01764.png",
+    "image_sha256": "0365e09057e069735184871b052c02d9d8ab6a75e429aaa06a75ee21a41fa324"
+  },
+  {
+    "id": "img_dir/train/01821.png",
+    "reason": "Largest false-alarm pixel counts on clear-only images, tuned2026",
+    "metrics": {
+      "id": "img_dir/train/01821.png",
+      "tp": 0,
+      "fp": 131037,
+      "fn": 0,
+      "tn": 25619,
+      "precision": 0.0,
+      "recall": null,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/01821.png",
+      "tp": 0,
+      "fp": 137592,
+      "fn": 0,
+      "tn": 19064,
+      "precision": 0.0,
+      "recall": null,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "case": 4,
+    "image": "data/francine_audit/FWISD/img_dir/train/01821.png",
+    "image_sha256": "788caa8197c1bee762540d5317c9c2da02f73dae444ff3e773f336458b63d09b"
+  },
+  {
+    "id": "img_dir/train/02386.png",
+    "reason": "Largest false-alarm pixel counts on clear-only images, tuned2026",
+    "metrics": {
+      "id": "img_dir/train/02386.png",
+      "tp": 0,
+      "fp": 122714,
+      "fn": 0,
+      "tn": 26427,
+      "precision": 0.0,
+      "recall": null,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/02386.png",
+      "tp": 0,
+      "fp": 130031,
+      "fn": 0,
+      "tn": 19110,
+      "precision": 0.0,
+      "recall": null,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "case": 5,
+    "image": "data/francine_audit/FWISD/img_dir/train/02386.png",
+    "image_sha256": "749df4abd086db4f1e9ee018cfc39cb72fdf592e4b4bb502ad2e69bc3768cd67"
+  },
+  {
+    "id": "img_dir/train/00907.png",
+    "reason": "Largest flooded-pixel gains over matched frozen2026",
+    "metrics": {
+      "id": "img_dir/train/00907.png",
+      "tp": 3143,
+      "fp": 0,
+      "fn": 4121,
+      "tn": 43765,
+      "precision": 1.0,
+      "recall": 0.432681718061674,
+      "iou": 0.432681718061674,
+      "f05": 0.7922464206493245
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/00907.png",
+      "tp": 1759,
+      "fp": 0,
+      "fn": 5505,
+      "tn": 43765,
+      "precision": 1.0,
+      "recall": 0.24215308370044053,
+      "iou": 0.24215308370044053,
+      "f05": 0.615034965034965
+    },
+    "case": 6,
+    "image": "data/francine_audit/FWISD/img_dir/train/00907.png",
+    "image_sha256": "fd8c376ac0b9ad2780a88868bcbd1d0dc86d2470de1e81fcb0a964c6ad99e747"
+  },
+  {
+    "id": "img_dir/train/01519.png",
+    "reason": "Largest flooded-pixel gains over matched frozen2026",
+    "metrics": {
+      "id": "img_dir/train/01519.png",
+      "tp": 1420,
+      "fp": 0,
+      "fn": 28640,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.047238855622089154,
+      "iou": 0.047238855622089154,
+      "f05": 0.1986569669837717
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/01519.png",
+      "tp": 694,
+      "fp": 0,
+      "fn": 29366,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.023087159015302727,
+      "iou": 0.023087159015302727,
+      "f05": 0.10567669630892923
+    },
+    "case": 7,
+    "image": "data/francine_audit/FWISD/img_dir/train/01519.png",
+    "image_sha256": "7fd461f78257d0c11ec2f6f742829985d383c1dde742ca2d2f7254ee5528aa6d"
+  },
+  {
+    "id": "img_dir/train/00461.png",
+    "reason": "Largest flooded-pixel losses versus matched frozen2026",
+    "metrics": {
+      "id": "img_dir/train/00461.png",
+      "tp": 97787,
+      "fp": 0,
+      "fn": 187438,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.3428416162678587,
+      "iou": 0.3428416162678587,
+      "f05": 0.7228777612352947
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/00461.png",
+      "tp": 183321,
+      "fp": 0,
+      "fn": 101904,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.6427241651327898,
+      "iou": 0.6427241651327898,
+      "f05": 0.8999478649673198
+    },
+    "case": 8,
+    "image": "data/francine_audit/FWISD/img_dir/train/00461.png",
+    "image_sha256": "6bfbcc4ba87a012cfd72c62bf0c810753769f0a9daca97c383b9df31b83d3c0b"
+  },
+  {
+    "id": "img_dir/train/01154.png",
+    "reason": "Largest flooded-pixel losses versus matched frozen2026",
+    "metrics": {
+      "id": "img_dir/train/01154.png",
+      "tp": 139091,
+      "fp": 0,
+      "fn": 95725,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.5923403856636685,
+      "iou": 0.5923403856636685,
+      "f05": 0.8790098334133826
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/01154.png",
+      "tp": 219187,
+      "fp": 0,
+      "fn": 15629,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.933441503134369,
+      "iou": 0.933441503134369,
+      "f05": 0.9859396310064018
+    },
+    "case": 9,
+    "image": "data/francine_audit/FWISD/img_dir/train/01154.png",
+    "image_sha256": "dc26fc646e6cf7dda5908ee7441aa4a0bb8a725164c0291b9ec4f01b3a72ec31"
+  },
+  {
+    "id": "img_dir/train/01035.png",
+    "reason": "Large true-positive example, tuned2026",
+    "metrics": {
+      "id": "img_dir/train/01035.png",
+      "tp": 224353,
+      "fp": 0,
+      "fn": 16272,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.9323761038961039,
+      "iou": 0.9323761038961039,
+      "f05": 0.9857016951118461
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/01035.png",
+      "tp": 239298,
+      "fp": 0,
+      "fn": 1327,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.9944851948051948,
+      "iou": 0.9944851948051948,
+      "f05": 0.9988921513052494
+    },
+    "case": 10,
+    "image": "data/francine_audit/FWISD/img_dir/train/01035.png",
+    "image_sha256": "f8cedc25d0827018e553097e66108329d8dcb6a8212c89ee4b96e36e731f4296"
+  },
+  {
+    "id": "img_dir/val/00784.png",
+    "reason": "Fixed-hash sample among positive images, independent of model score",
+    "metrics": {
+      "id": "img_dir/val/00784.png",
+      "tp": 0,
+      "fp": 0,
+      "fn": 11268,
+      "tn": 182737,
+      "precision": null,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "frozen_metrics": {
+      "id": "img_dir/val/00784.png",
+      "tp": 0,
+      "fp": 0,
+      "fn": 11268,
+      "tn": 182737,
+      "precision": null,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "case": 11,
+    "image": "data/francine_audit/FWISD/img_dir/val/00784.png",
+    "image_sha256": "31a3f70666dbd7bb37db6759d74c965ed0b6a9b4dd5a49dbf5adfb005bcb099e"
+  },
+  {
+    "id": "img_dir/train/00249.png",
+    "reason": "Fixed-hash sample among positive images, independent of model score",
+    "metrics": {
+      "id": "img_dir/train/00249.png",
+      "tp": 0,
+      "fp": 0,
+      "fn": 21418,
+      "tn": 182716,
+      "precision": null,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/00249.png",
+      "tp": 1,
+      "fp": 0,
+      "fn": 21417,
+      "tn": 182716,
+      "precision": 1.0,
+      "recall": 4.668970025212438e-05,
+      "iou": 4.668970025212438e-05,
+      "f05": 0.00023340491083932407
+    },
+    "case": 12,
+    "image": "data/francine_audit/FWISD/img_dir/train/00249.png",
+    "image_sha256": "3390d59130eb4f5eb823c2c3462565a4cd654ed6e2529826a13a51a44ddb85b4"
+  },
+  {
+    "id": "img_dir/train/01587.png",
+    "reason": "Fixed-hash sample among positive images, independent of model score",
+    "metrics": {
+      "id": "img_dir/train/01587.png",
+      "tp": 0,
+      "fp": 0,
+      "fn": 8804,
+      "tn": 0,
+      "precision": null,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/01587.png",
+      "tp": 0,
+      "fp": 0,
+      "fn": 8804,
+      "tn": 0,
+      "precision": null,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "case": 13,
+    "image": "data/francine_audit/FWISD/img_dir/train/01587.png",
+    "image_sha256": "3e4c2f540898119786b85aa7f64d719604df087fbf8778f99250a3222f7560df"
+  },
+  {
+    "id": "img_dir/train/02421.png",
+    "reason": "Fixed-hash sample among positive images, independent of model score",
+    "metrics": {
+      "id": "img_dir/train/02421.png",
+      "tp": 14961,
+      "fp": 0,
+      "fn": 137868,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.09789372435859686,
+      "iou": 0.09789372435859686,
+      "f05": 0.35173717397130805
+    },
+    "frozen_metrics": {
+      "id": "img_dir/train/02421.png",
+      "tp": 20074,
+      "fp": 0,
+      "fn": 132755,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.1313494166683025,
+      "iou": 0.1313494166683025,
+      "f05": 0.4305415549597855
+    },
+    "case": 14,
+    "image": "data/francine_audit/FWISD/img_dir/train/02421.png",
+    "image_sha256": "2cb0f0f518a977d612b7e32e2a613b92972c426409bbc6f32888ce2793ac9574"
+  }
+]
