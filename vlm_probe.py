@@ -137,7 +137,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     pfile = OUT / 'protocol.json'
     if pfile.exists():
-        assert json.loads(pfile.read_text()) == protocol, 'protocol changed; use a new namespace'
+        # Compare in JSON form (tuples are stored as lists).
+        assert json.loads(pfile.read_text()) == json.loads(json.dumps(protocol)), 'protocol changed; use a new namespace'
     else:
         write_json(pfile, protocol)
     assert not (OUT / 'metrics.json').exists(), 'metrics already frozen; not overwriting'
