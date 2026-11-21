@@ -19,13 +19,13 @@ This project does not compute the fastest rescue route, measure lives saved, est
 | Latest AI-assisted development review | Complete decisions for 65 training and 17 validation candidates. Locked AI-v3 retains sparse support in 21 training images and five weak validation images. |
 | Prospective Greece/Daniel 2023 test | 15 candidates reserved; not independently road-labelled. No model-developer visual inspection or test inference. |
 | New independently verified aerial test event | **Not secured.** The source search is documented; do not claim otherwise. |
-| New Rutgers GPU study | Training-only package prepared and locally verified, **not submitted or scientifically trained**. |
+| New Rutgers GPU study | Training-only package prepared and locally verified, **not submitted or scientifically trained**. Go/no-go decision (21 Nov 2026): **no-go** for the registered 12-run comparison; package stays frozen. See [ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md). |
 | Current model improvement claim | None from the new AI-label preparation. Synthetic software checks are not accuracy results. |
 | Historical integrity | 8,231 protected result/checkpoint files matched the current reference at the latest milestone. |
 
 The immediate scientific bottleneck is independently verified, acquisition-matched road truth for a new aerial event. The five-image AI validation set is too small and shares annotation bias. More GPU time or a larger encoder alone is not established as the solution.
 
-Current detailed handoff: [ROBUST_GPU_PREPARATION.md](ROBUST_GPU_PREPARATION.md). Source-search status: [NEW_AERIAL_TEST_SEARCH.md](NEW_AERIAL_TEST_SEARCH.md).
+Current detailed handoff: [ROBUST_GPU_PREPARATION.md](ROBUST_GPU_PREPARATION.md). Go/no-go decision and re-entry criteria: [ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md) (evidence: `robust_go_no_go.py` -> `results/robust_roads/go_no_go/evidence.json`). Source-search status: [NEW_AERIAL_TEST_SEARCH.md](NEW_AERIAL_TEST_SEARCH.md).
 
 ## 3. Workspace, repository and execution environment
 
@@ -189,6 +189,7 @@ Never overwrite or rerun completed inference in its published namespace. Preserv
 | Francine / audit | `results/matched_roads/heldout/published_lock.json`, `independent_verification.json`; `results/francine_audit/` |
 | New weak labels | `results/robust_roads/ai_v3/labels_lock.json`, `summary.json`, `verification.json`; raw targets/manifests in `work/robust_roads/ai_v3/` |
 | New prepared GPU study | `results/robust_roads/gpu_v2/protocol.json`, `protocol_lock.json`, `package.json`, `archive_verification.json` |
+| Go/no-go evidence (no training) | `results/robust_roads/go_no_go/evidence.json` |
 | Test not yet qualified | `results/robust_roads/new_test_qualification.json`, `independent_review_packet.json` |
 
 Treat protocol/lock/source bytes and audited numerical artifacts as the authority for their experiment. A report or old prose claim does not override them. Administrative remote artifact exceptions are explicitly coded; never apply them to scientific labels/checkpoints. `.gitattributes` preserves frozen/source bytes across platforms: do not casually normalize line endings, regenerate JSON or bulk-format hashed code.
@@ -219,8 +220,8 @@ git status --short
 
 1. Check current files/status against this handoff. Preserve all historical hashes and the AI-v3/protocol locks.
 2. Secure independent acquisition-matched aerial road labels on a genuinely new event. The reserved Greece packet is a possible reviewer handoff, not qualified truth. Record review provenance, uncertainty, event independence, positive/clear support and exclusions before scoring. The source may fail feasibility; do not invent roads to pass a gate.
-3. Decide and document whether the sparse AI-only study is scientifically worthwhile before spending GPU time. Stronger, independently reviewed development supervision and more acquisition groups are preferable. Any augmentation with legacy training data needs an explicit new registered arm and role/target-semantic audit.
-4. If authorized to execute the prepared exploratory study, use the isolated launcher and interactive Rutgers login, run the GPU preflight, record job IDs and monitor/recover existing jobs. No new run has happened as of this handoff.
+3. **Decided: no-go** for the sparse AI-only study as registered ([ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md)). Every validation image is single-class (2 flooded / 3 clear regions), so whole-image guessing reaches macro IoU 1.0 and predicting all-flooded reaches 0.50. Next: build a successor development set meeting criteria A–C there (≥3 events, ≥30 flooded and ≥30 clear regions, mixed-class images, independent labels), or register a legacy+AI-v3 arm with a role/target-semantic audit, then a new `gpu_v3/` protocol. Keep `gpu_v2/` frozen.
+4. Only if the no-go is explicitly overridden or its criteria are met: to execute the prepared exploratory study, use the isolated launcher and interactive Rutgers login, run the GPU preflight, record job IDs and monitor/recover existing jobs. No new run has happened as of this handoff.
 5. Freeze all new selections/checkpoints/thresholds before a separately qualified test stage; independently audit its counts and then freeze that new evaluation. Do not select a winner or fix labels from its outcomes.
 6. Present precision and recall/IoU or AP together with support counts, event variability, false alarms, misses and runtime. Do not use one favorable metric or the81.7% development result as a universal accuracy claim.
 

@@ -1,0 +1,103 @@
+{
+  "purpose": "Go/no-go evidence for gpu_v2 exploratory study; no training, no test data",
+  "label_lock_sha256": "7c24c0d9ea27b3f1aed4c629f504c758b2b0f3f8367bcf20d8456e7eb4b106a8",
+  "protocol_selection": "Three-seed mean of macro validation-event IoU at threshold0.5; no test selection",
+  "protocol_threshold_rule": "Grid0.05:0.05:0.95, maximize mean F1 with mean recall>=0.60 and every seed/event recall>=0.40; otherwise0.5 descriptive only",
+  "structure": {
+    "train": {
+      "images": 21,
+      "image_class_mix": {
+        "clear_only": 2,
+        "flooded_only": 16,
+        "both": 3
+      },
+      "labelled_regions": {
+        "clear": 5,
+        "flooded": 19
+      },
+      "events": {
+        "Trami-Kristine 2024": {
+          "images": 2,
+          "flooded_pixels": 2000,
+          "clear_pixels": 1475
+        },
+        "California floods 2023": {
+          "images": 18,
+          "flooded_pixels": 165520,
+          "clear_pixels": 15104
+        },
+        "Maiduguri floods 2024": {
+          "images": 1,
+          "flooded_pixels": 3855,
+          "clear_pixels": 0
+        }
+      },
+      "largest_event_share_of_flooded_pixels": 0.9658
+    },
+    "validation": {
+      "images": 5,
+      "image_class_mix": {
+        "flooded_only": 2,
+        "clear_only": 3
+      },
+      "labelled_regions": {
+        "flooded": 2,
+        "clear": 3
+      },
+      "events": {
+        "Italy floods 2023": {
+          "images": 3,
+          "flooded_pixels": 560,
+          "clear_pixels": 1312
+        },
+        "Slovenia floods 2023": {
+          "images": 2,
+          "flooded_pixels": 2040,
+          "clear_pixels": 850
+        }
+      },
+      "largest_event_share_of_flooded_pixels": 0.7846
+    }
+  },
+  "validation_per_image_recount": {
+    "AIFS:109": {
+      "event": "Italy floods 2023",
+      "flooded": 560,
+      "clear": 0
+    },
+    "AIFS:111": {
+      "event": "Slovenia floods 2023",
+      "flooded": 2040,
+      "clear": 0
+    },
+    "AIFS:116": {
+      "event": "Slovenia floods 2023",
+      "flooded": 0,
+      "clear": 850
+    },
+    "AIFS:139": {
+      "event": "Italy floods 2023",
+      "flooded": 0,
+      "clear": 700
+    },
+    "AIFS:140": {
+      "event": "Italy floods 2023",
+      "flooded": 0,
+      "clear": 612
+    }
+  },
+  "validation_known_pixels": 4762,
+  "label_free_reference_macro_iou": {
+    "predict_all_clear": 0.0,
+    "predict_all_flooded": 0.5025,
+    "image_level_oracle_whole_image_one_label": 1.0,
+    "image_oracle_but_miss_AIFS:109": 0.5,
+    "image_oracle_but_miss_AIFS:111": 0.5
+  },
+  "findings": [
+    "Every validation image contains a single class, so per-image (scene-level) decisions can reach macro IoU 1.0 without any road-level discrimination.",
+    "Each validation event contains exactly one flooded region; missing that one region moves macro IoU by 0.5.",
+    "Label-free all-flooded prediction scores macro IoU about 0.50, so a mid-range model score is not interpretable without these references.",
+    "The registered per-event recall>=0.40 threshold condition is decided by one region per event."
+  ]
+}
