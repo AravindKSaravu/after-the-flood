@@ -9,6 +9,10 @@ SPEC=ROOT/'results/matched_roads'
 WORK=ROOT/'work/matched_roads'
 RAW=ROOT/'data/matched_roads'
 BINS=10000
+# Exact administrative artifact from the archived, original distinct-upload.tar.gz.
+# The later local verification includes launcher/Slurm fixes. Neither copy is a result.
+REMOTE_ADMIN_VERSIONS={'results/distinct_roads/implementation_verification.json':
+                      'e6adb5647d374742eba7deedd4e3159339c43ceb1b77c3c77e9af4344e702c0d'}
 
 
 def read(p):return json.loads(Path(p).read_text(encoding='utf8'))
@@ -25,12 +29,18 @@ def protocol():
     p=read(SPEC/'protocol.json');assert sha(SPEC/'protocol.json')==read(SPEC/'protocol_lock.json')['sha256']
     for name,digest in p['spec_hashes'].items():assert sha(SPEC/name)==digest,name
     return p
+def historical_digest_ok(name,actual,expected,local=True):
+    return actual==expected or (not local and REMOTE_ADMIN_VERSIONS.get(name)==actual)
+
 def historical(local=True):
     ref=read(SPEC/'historical_reference.json');checked=0
     for name,digest in ref.items():
         path=ROOT/name
         if not local and not path.exists():continue
-        assert sha(path)==digest,name;checked+=1
+        actual=sha(path)
+        assert historical_digest_ok(name,actual,digest,local),name
+        if actual!=digest:print({'verified_original_remote_administrative_artifact':name,'sha256':actual},flush=True)
+        checked+=1
     return checked
 
 

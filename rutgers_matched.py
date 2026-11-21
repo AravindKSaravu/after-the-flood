@@ -97,27 +97,83 @@ def download(client,sftp,job):
     return destination
 
 
-def run(resume=False):
+def validate_data_retry(states):
+    assert set(states)=={'data','train','test'}
+    assert states['data'].split()[0]=='FAILED','Retry is restricted to the failed data job'
+    for stage in ['train','test']:
+        assert states[stage].split()[0] in ['PENDING','CANCELLED'],'Dependent job may have started; inspect before retry'
+
+
+def read_submission(sftp):
+    with sftp.open(REMOTE_WORK+'/submission.json','r') as f:value=json.loads(f.read())
+    if 'jobs' not in value:return value,'' # Original launch format.
+    directory=value['raw_directory']
+    assert not directory or re.fullmatch(r'attempts/retry-\d+',directory)
+    return value['jobs'],directory
+
+
+def save_submission(sftp,jobs,directory):
+    destination=REMOTE_WORK+'/submission.json'
+    with sftp.open(destination+'.tmp','w') as f:f.write(json.dumps({'jobs':jobs,'raw_directory':directory}))
+    sftp.posix_rename(destination+'.tmp',destination)
+
+
+def retry_data(client,sftp,archive):
+    old,_=read_submission(sftp)
+    assert set(old)=={'data','train','test'} and all(v.isdigit() for v in old.values())
+    states={stage:command(client,f'sacct -j {job} -X -n -o State,ExitCode') for stage,job in old.items()}
+    validate_data_retry(states)
+    log=command(client,f'tail -n 50 {REMOTE}/logs/matched-data-{old["data"]}.log')
+    assert 'AssertionError: results/distinct_roads/implementation_verification.json' in log,'Unexpected failure; do not blindly retry'
+    command(client,f'test ! -e {REMOTE_WORK}/train.jsonl && test ! -e {REMOTE_WORK}/validation.jsonl && test ! -e {REMOTE_WORK}/test.jsonl && test ! -e {REMOTE_WORK}/runs && test ! -e {REMOTE_WORK}/selected_checkpoints.json')
+    # Confirm the diagnosis against the exact old upload; never alter that historical file.
+    digest=command(client,f'sha256sum {REMOTE}/results/distinct_roads/implementation_verification.json').split()[0]
+    from matched_common import REMOTE_ADMIN_VERSIONS
+    assert digest==REMOTE_ADMIN_VERSIONS['results/distinct_roads/implementation_verification.json'],'Remote artifact is not the known archived version'
+    history=REMOTE_WORK+'/attempts/'+old['data'];command(client,'mkdir -p '+history)
+    save(WORK/('failed-attempt-'+old['data']+'.json'),{'jobs':old,'states':states,'log':log,'known_admin_sha256':digest})
+    for name in ['submission.json','submission-data.txt','submission-train.txt','submission-test.txt','upload_manifest.json']:
+        with sftp.open(REMOTE_WORK+'/'+name,'rb') as f:payload=f.read()
+        with sftp.open(history+'/'+name,'wb') as f:f.write(payload)
+    with sftp.open(history+'/diagnosis.json','w') as f:
+        f.write(json.dumps({'jobs':old,'states':states,'known_admin_sha256':digest,'old_evaluations_modified':False}))
+    for stage in ['train','test']:
+        if states[stage].split()[0]=='PENDING':command(client,'scancel '+old[stage])
+    sftp.put(str(archive),REMOTE_WORK+'/retry-upload.tar.gz')
+    assert command(client,f'sha256sum {REMOTE_WORK}/retry-upload.tar.gz').split()[0]==sha(archive)
+    command(client,f'cd {REMOTE} && tar -xzf work/matched_roads/retry-upload.tar.gz')
+    # One atomic switch preserves all old scheduler responses and makes interrupted retry resumable.
+    directory='attempts/retry-'+old['data'];command(client,'mkdir -p '+REMOTE_WORK+'/'+directory)
+    save_submission(sftp,{},directory)
+    print(json.dumps({'failed_attempt_preserved':old,'verified_original_admin_sha256':digest,'resubmitting_data_chain':True}),flush=True)
+    return directory
+
+
+def run(resume=False,retry=False):
     archive=None if resume else package();client=paramiko.SSHClient();client.load_host_keys(str(Path.home()/'.ssh/known_hosts'))
-    client.set_missing_host_key_policy(paramiko.RejectPolicy());jobs={}
+    client.set_missing_host_key_policy(paramiko.RejectPolicy());jobs={};raw_directory=''
     try:
         password=getpass.getpass('Rutgers password (input hidden): ')
         client.connect('ilab1.cs.rutgers.edu',username='aks291',password=password,allow_agent=False,look_for_keys=False,timeout=30,auth_timeout=90)
         del password;client.get_transport().set_keepalive(30);sftp=client.open_sftp()
-        if not resume:
+        if retry:
+            raw_directory=retry_data(client,sftp,archive)
+        elif not resume:
             command(client,f'mkdir -p {REMOTE_WORK} {REMOTE}/logs && test ! -e {REMOTE_WORK}/runs && test ! -e {REMOTE_WORK}/selected_checkpoints.json && mkdir {REMOTE_WORK}/submission.lock')
             sftp.put(str(archive),REMOTE_WORK+'/upload.tar.gz')
             assert command(client,f'sha256sum {REMOTE_WORK}/upload.tar.gz').split()[0]==sha(archive)
             command(client,f'cd {REMOTE} && tar -xzf work/matched_roads/upload.tar.gz')
         else:
             try:
-                with sftp.open(REMOTE_WORK+'/submission.json','r') as f:jobs=json.loads(f.read())
+                jobs,raw_directory=read_submission(sftp)
             except FileNotFoundError:pass
         code='import hashlib,json,pathlib; m=json.load(open("work/matched_roads/upload_manifest.json")); assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest()==h for n,h in m.items()); print("UPLOAD VERIFIED")'
         print(command(client,f'cd {REMOTE} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
+        code='from matched_common import historical; print({"existing_remote_historical_files_verified":historical(local=False)})'
+        print(command(client,f'cd {REMOTE} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
         for stage,script in STAGES:
             if stage in jobs:continue
-            raw_path=REMOTE_WORK+'/submission-'+stage+'.txt';recovered=None
+            raw_path=REMOTE_WORK+'/'+(raw_directory+'/' if raw_directory else '')+'submission-'+stage+'.txt';recovered=None
             try:
                 with sftp.open(raw_path,'r') as f:recovered=parse_submission(f.read().decode())
             except FileNotFoundError:pass
@@ -128,7 +184,7 @@ def run(resume=False):
                 output=command(client,'bash -o pipefail -c '+shlex.quote(cmd));print('SLURM RESPONSE:\n'+output,flush=True)
                 save(WORK/('submission-'+stage+'.json'),{'response':output});job=parse_submission(output)
             jobs[stage]=job
-            with sftp.open(REMOTE_WORK+'/submission.json','w') as f:f.write(json.dumps(jobs))
+            save_submission(sftp,jobs,raw_directory)
             save(WORK/'status.json',{'jobs':jobs,'state':'SUBMITTED'})
             print(json.dumps({'stage':stage,'job':job,'state':'SUBMITTED'}),flush=True)
         offsets={stage:0 for stage in jobs};previous=None
@@ -160,6 +216,8 @@ def run(resume=False):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--package-only',action='store_true');parser.add_argument('--resume',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--package-only',action='store_true');mode.add_argument('--resume',action='store_true')
+    mode.add_argument('--retry-data',action='store_true',help='Recover the diagnosed administrative preflight failure only');args=parser.parse_args()
     if args.package_only:package()
-    else:run(args.resume)
+    else:run(args.resume,args.retry_data)

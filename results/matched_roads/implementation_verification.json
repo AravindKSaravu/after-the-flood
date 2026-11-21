@@ -2,6 +2,7 @@
   "passed": true,
   "checks": {
     "metrics_thresholds_bitpacking_and_submission_recovery": true,
+    "exact_archived_admin_version_only_and_failed_preflight_retry_guards": true,
     "explicit_publisher_palette_and_ignore_semantics": true,
     "native_crasar_grid_masks_checked": 32,
     "native_affine_residual_m": 2.01792621040273e-08,
@@ -12,7 +13,7 @@
     "all_python_compilation_and_three_bash_syntax_checks": true
   },
   "source_sha256": {
-    "matched_common.py": "c9a67d69c1d9903d2c06ec8a32ae50fa82d89cd184b386699d611da4a5114dbb",
+    "matched_common.py": "c4b2198a344fd2ddd83534ee71af126d0504b11d9655622c8055013f4cdccd0f",
     "matched_model.py": "dd3a96610cd511894d692b0b47c6dd86bd7aa3bdde827418152bfc0f426c0fb9",
     "matched_data.py": "e9c03beb66ea014553e24f56aa270c51c23aec73096290afc2c6527a08f7faa5",
     "matched_train.py": "cddcb097fb2bf194aa5c83176b4ef60bc33707e1f30344e66b63a7e1a5fcb329",
@@ -22,8 +23,8 @@
     "matched_train_ilab.sbatch": "264bad44f1445dc4473059c6b98b01c00802f3a7a7f19a3add014bcf443e9d1c",
     "matched_test_ilab.sbatch": "088785b5d4561218665fa69712c3d67b84234c6dc163e211f7ecbda730f24e15",
     "analyze_matched.py": "80332377e818ce16a30f4401c7667a9cfe20e9cd13ae7a3dbe4b20b948391502",
-    "rutgers_matched.py": "0ba6b6edb003b418eafb7161923bcb69cd9ee2da4f0ddd69f999345105bee9e2",
-    "test_matched.py": "ee6dcddd6d5cb21a904a3fde4b4c4be01bd902470e3e8cfbcd0820801a364220",
+    "rutgers_matched.py": "4fa6a25db731e79013c726fef01d876347e4b10cb5197f6ec0db06b8b67300a5",
+    "test_matched.py": "e2ecdc8ae5af4b7b98bbac35ed273d57da17b8a26769e042b0abd1aeec3306c0",
     "matched_sources.py": "5592feda8c12947703e4e567216ef75d7f6b08d9fc47fadda30043d50ad45efd",
     "matched_register.py": "3439922b8390d9f844befe52131ea984ba32aaf816ef3e3092f447ba712989f2",
     "matched_qa.py": "87a57995908b80ad6f9586eb0ef39e7ee4d78fede5a358ed6d71b1304bc35cc5"

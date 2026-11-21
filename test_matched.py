@@ -6,6 +6,8 @@ import tempfile
 import subprocess
 import py_compile
 import shutil
+import io
+import json
 
 import numpy as np
 from PIL import Image
@@ -15,13 +17,13 @@ from shapely.geometry import LineString,Polygon
 from shapely.strtree import STRtree
 import torch
 
-from matched_common import ROOT,SPEC,WORK,read,save,sha,rows,protocol,historical,histogram,metrics,choose_threshold,epoch_key,write_rows
+from matched_common import ROOT,SPEC,WORK,read,save,sha,rows,protocol,historical,histogram,metrics,choose_threshold,epoch_key,write_rows,historical_digest_ok,REMOTE_ADMIN_VERSIONS
 from matched_data import palette_target,scene_affine,original_road_target
 from matched_model import RoadPixels,road_loss
 from matched_test import road_target,probabilities
 from matched_train import Cache,train_one,state_hash,family_selection
 from analyze_matched import measured,counts,threshold_from_hist
-from rutgers_matched import parse_submission,validate_member
+from rutgers_matched import parse_submission,validate_member,validate_data_retry,read_submission,save_submission,REMOTE_WORK
 
 
 def rejected(fn):
@@ -49,6 +51,33 @@ def run():
     rejected(lambda:validate_member('work/matched_roads/../evil','123'))
     assert validate_member('work/matched_roads/runs/123/tuned-2026/best.pt','123')==Path('runs/tuned-2026/best.pt')
     checks['metrics_thresholds_bitpacking_and_submission_recovery']=True
+    admin='results/distinct_roads/implementation_verification.json';original=REMOTE_ADMIN_VERSIONS[admin]
+    canonical=read(SPEC/'historical_reference.json')[admin]
+    assert historical_digest_ok(admin,original,canonical,False)
+    assert not historical_digest_ok(admin,original,canonical,True)
+    assert not historical_digest_ok('results/old/metrics.json',original,canonical,False)
+    assert not historical_digest_ok(admin,'unknown',canonical,False)
+    validate_data_retry({'data':'FAILED 1:0','train':'CANCELLED 0:0','test':'PENDING 0:0'})
+    rejected(lambda:validate_data_retry({'data':'RUNNING 0:0','train':'PENDING 0:0','test':'PENDING 0:0'}))
+    rejected(lambda:validate_data_retry({'data':'FAILED 1:0','train':'COMPLETED 0:0','test':'PENDING 0:0'}))
+    class MockSFTP:
+        def __init__(self):self.files={}
+        def open(self,name,mode):
+            owner=self
+            class Handle(io.BytesIO):
+                def write(self,payload):return super().write(payload.encode() if isinstance(payload,str) else payload)
+                def close(self):
+                    if 'w' in mode:owner.files[name]=self.getvalue()
+                    super().close()
+            return Handle(self.files.get(name,b''))
+        def posix_rename(self,source,destination):self.files[destination]=self.files.pop(source)
+    sftp=MockSFTP();old={'data':'123','train':'124','test':'125'}
+    sftp.files[REMOTE_WORK+'/submission.json']=json.dumps(old).encode()
+    assert read_submission(sftp)==(old,'')
+    save_submission(sftp,{},'attempts/retry-123');assert read_submission(sftp)==({},'attempts/retry-123')
+    save_submission(sftp,{'data':'126'},'attempts/retry-123')
+    assert read_submission(sftp)==({'data':'126'},'attempts/retry-123')
+    checks['exact_archived_admin_version_only_and_failed_preflight_retry_guards']=True
 
     palette=np.array(p['jiujiang']['all_rgb_colors'],np.uint8)[None]
     target=palette_target(palette)
