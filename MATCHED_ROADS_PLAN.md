@@ -1,6 +1,6 @@
 # Acquisition-matched, reviewed road-pixel experiment
 
-Status: implemented and locally verified; ready for interactive Rutgers submission. No new scientific GPU training or Francine test predictions yet. The user explicitly accepted road-pixel precision, recall and IoU, with the absence of geographic road identities disclosed. This study cannot validate a queue of twenty distinct physical roads.
+Status: COMPLETE, DOWNLOADED, INDEPENDENTLY AUDITED AND FROZEN. Data1364922, GPU1364923 and test1365975 exited0:0. See MATCHED_ROADS_RESULTS.md. This registered plan records choices fixed before testing; recovery notes below are historical. No further training/testing is required to complete this experiment.
 
 Train on the permitted CRASAR Hurricane Harvey development imagery plus the new Jiujiang 2022 UAVFlood event. Validate on the existing permitted Ian and Laura development imagery. Reserve the complete new Hurricane Francine 2024 FWISD event as test, including both publisher folders; neither folder is used for fitting or checkpoint selection. All earlier held-out events and evaluations remain excluded and frozen. Germany's original split is unchanged.
 

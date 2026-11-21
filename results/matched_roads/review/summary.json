@@ -1,0 +1,149 @@
+{
+  "unit": "native pixels conditional on publisher-labelled roads",
+  "test_event": "Hurricane Francine 2024",
+  "test_images": 3750,
+  "test_summary": {
+    "images": 3750,
+    "exact_duplicates_removed": 0,
+    "positive_pixels": 15032086,
+    "clear_pixels": 216745835,
+    "images_with_flooded_road": 243,
+    "selected_sha256": "97e500ecd6e01bed838623ed51d754fa213b1f072e36c42f0c195f14bedfc764",
+    "family_selection_sha256": "9b755c07cd4f3d5ed8d1d95f994e07cc01db3475eb8f7727d64f6ba5686a3378"
+  },
+  "families": {
+    "frozen": {
+      "runs": {
+        "frozen_2026": {
+          "tp": 2131161,
+          "fp": 7985099,
+          "fn": 12900925,
+          "tn": 208760736,
+          "precision": 0.21066688677436127,
+          "recall": 0.14177413567218813,
+          "iou": 0.09258999308560104,
+          "f05": 0.19200642930590675,
+          "threshold": 0.85,
+          "checkpoint_sha256": "76f9faa3f918d0af55552a2b8fab92016c6fd959897d714f0558c1c3fa03435b"
+        },
+        "frozen_2027": {
+          "tp": 1175821,
+          "fp": 2884863,
+          "fn": 13856265,
+          "tn": 213860972,
+          "precision": 0.2895623003415188,
+          "recall": 0.07822074727353209,
+          "iou": 0.06562618445807933,
+          "f05": 0.18798204510964123,
+          "threshold": 0.85,
+          "checkpoint_sha256": "9642e0303bf8e14786b219d95a77a688d6c959422df0ec6a178eb915e37856f5"
+        },
+        "frozen_2028": {
+          "tp": 1524184,
+          "fp": 4946728,
+          "fn": 13507902,
+          "tn": 211799107,
+          "precision": 0.23554392332950905,
+          "recall": 0.10139537519942342,
+          "iou": 0.07629001401184274,
+          "f05": 0.18625890959208993,
+          "threshold": 0.85,
+          "checkpoint_sha256": "c4e2bd6261787298efda59eeacba7e4cfa89abc53b537e0f4b4b336f176fc8c9"
+        }
+      },
+      "mean": {
+        "precision": 0.24525770348179637,
+        "recall": 0.10713008604838122,
+        "iou": 0.0781687305185077,
+        "f05": 0.18874912800254598
+      }
+    },
+    "tuned": {
+      "runs": {
+        "tuned_2026": {
+          "tp": 1057409,
+          "fp": 2001481,
+          "fn": 13974677,
+          "tn": 214744354,
+          "precision": 0.34568389186927284,
+          "recall": 0.07034346397432797,
+          "iou": 0.062077954664457535,
+          "f05": 0.1938944417864307,
+          "threshold": 0.8,
+          "checkpoint_sha256": "09b99e0a86b93884dfecd6dab50cbfe3cc7e49ff6bee5134d844626112c80595"
+        },
+        "tuned_2027": {
+          "tp": 1096503,
+          "fp": 2478701,
+          "fn": 13935583,
+          "tn": 214267134,
+          "precision": 0.30669662486392385,
+          "recall": 0.07294416756263901,
+          "iou": 0.06261871610910463,
+          "f05": 0.18690666883215307,
+          "threshold": 0.85,
+          "checkpoint_sha256": "22ef406fb5807e6daa2955cbddc161de0ceb7932a1871805d1667120a3270abf"
+        },
+        "tuned_2028": {
+          "tp": 2032955,
+          "fp": 5448434,
+          "fn": 12999131,
+          "tn": 211297401,
+          "precision": 0.27173496793175705,
+          "recall": 0.13524104372473655,
+          "iou": 0.09926286051330728,
+          "f05": 0.22609671121096608,
+          "threshold": 0.85,
+          "checkpoint_sha256": "1867dc83897d5b0c8e76dc270d9fa7ff175df1f0961fb12b0a831a5631e891da"
+        }
+      },
+      "mean": {
+        "precision": 0.3080384948883179,
+        "recall": 0.09284289175390117,
+        "iou": 0.07465317709562315,
+        "f05": 0.20229927394318328
+      }
+    }
+  },
+  "tuned_minus_frozen": {
+    "precision": 0.06278079140652154,
+    "recall": -0.01428719429448004,
+    "iou": -0.0035155534228845514,
+    "f05": 0.013550145940637304
+  },
+  "validation_seed_means_by_event": {
+    "frozen": {
+      "Hurricane Ian 2022": {
+        "precision": 0.22485195536374675,
+        "recall": 0.5366584990859279,
+        "iou": 0.1866032034028145,
+        "f05": 0.25336147635314543
+      },
+      "Hurricane Laura 2020": {
+        "precision": 0.832155742671639,
+        "recall": 0.6289974572951729,
+        "iou": 0.5565503138681601,
+        "f05": 0.7801471848045521
+      }
+    },
+    "tuned": {
+      "Hurricane Ian 2022": {
+        "precision": 0.24841774692599078,
+        "recall": 0.5329248693059596,
+        "iou": 0.20384165975869326,
+        "f05": 0.27801956143286605
+      },
+      "Hurricane Laura 2020": {
+        "precision": 0.8312350998449999,
+        "recall": 0.6645621302953654,
+        "iou": 0.5848208771997773,
+        "f05": 0.7909612479281657
+      }
+    }
+  },
+  "selected_before_test": "tuned",
+  "source_metrics_sha256": "b91479297d10b956bf03967500701334973fe9f8dcb6ca58bd8701c2aa8abe8a",
+  "source_published_lock_sha256": "00ceca5a13a927099c035c0940cf5817f07e1df9191a61f896d716b885f29ea1",
+  "three_seeds_are_not_independent_events": true,
+  "no_model_selection_or_threshold_change_on_test": true
+}

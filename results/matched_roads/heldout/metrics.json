@@ -1,0 +1,112 @@
+{
+  "event": "Hurricane Francine 2024",
+  "unit": "image-specific reviewed road pixels; not distinct physical roads",
+  "scope": "Flood status conditional on known road-labelled pixels; other pixels ignored. No target masks enter the model.",
+  "models": {
+    "frozen_2026": {
+      "tp": 2131161,
+      "fp": 7985099,
+      "fn": 12900925,
+      "tn": 208760736,
+      "precision": 0.21066688677436127,
+      "recall": 0.14177413567218813,
+      "iou": 0.09258999308560104,
+      "f05": 0.19200642930590675,
+      "threshold": 0.85,
+      "checkpoint_sha256": "76f9faa3f918d0af55552a2b8fab92016c6fd959897d714f0558c1c3fa03435b"
+    },
+    "tuned_2026": {
+      "tp": 1057409,
+      "fp": 2001481,
+      "fn": 13974677,
+      "tn": 214744354,
+      "precision": 0.34568389186927284,
+      "recall": 0.07034346397432797,
+      "iou": 0.062077954664457535,
+      "f05": 0.1938944417864307,
+      "threshold": 0.8,
+      "checkpoint_sha256": "09b99e0a86b93884dfecd6dab50cbfe3cc7e49ff6bee5134d844626112c80595"
+    },
+    "frozen_2027": {
+      "tp": 1175821,
+      "fp": 2884863,
+      "fn": 13856265,
+      "tn": 213860972,
+      "precision": 0.2895623003415188,
+      "recall": 0.07822074727353209,
+      "iou": 0.06562618445807933,
+      "f05": 0.18798204510964123,
+      "threshold": 0.85,
+      "checkpoint_sha256": "9642e0303bf8e14786b219d95a77a688d6c959422df0ec6a178eb915e37856f5"
+    },
+    "tuned_2027": {
+      "tp": 1096503,
+      "fp": 2478701,
+      "fn": 13935583,
+      "tn": 214267134,
+      "precision": 0.30669662486392385,
+      "recall": 0.07294416756263901,
+      "iou": 0.06261871610910463,
+      "f05": 0.18690666883215307,
+      "threshold": 0.85,
+      "checkpoint_sha256": "22ef406fb5807e6daa2955cbddc161de0ceb7932a1871805d1667120a3270abf"
+    },
+    "frozen_2028": {
+      "tp": 1524184,
+      "fp": 4946728,
+      "fn": 13507902,
+      "tn": 211799107,
+      "precision": 0.23554392332950905,
+      "recall": 0.10139537519942342,
+      "iou": 0.07629001401184274,
+      "f05": 0.18625890959208993,
+      "threshold": 0.85,
+      "checkpoint_sha256": "c4e2bd6261787298efda59eeacba7e4cfa89abc53b537e0f4b4b336f176fc8c9"
+    },
+    "tuned_2028": {
+      "tp": 2032955,
+      "fp": 5448434,
+      "fn": 12999131,
+      "tn": 211297401,
+      "precision": 0.27173496793175705,
+      "recall": 0.13524104372473655,
+      "iou": 0.09926286051330728,
+      "f05": 0.22609671121096608,
+      "threshold": 0.85,
+      "checkpoint_sha256": "1867dc83897d5b0c8e76dc270d9fa7ff175df1f0961fb12b0a831a5631e891da"
+    }
+  },
+  "test_summary": {
+    "images": 3750,
+    "exact_duplicates_removed": 0,
+    "positive_pixels": 15032086,
+    "clear_pixels": 216745835,
+    "images_with_flooded_road": 243,
+    "selected_sha256": "97e500ecd6e01bed838623ed51d754fa213b1f072e36c42f0c195f14bedfc764",
+    "family_selection_sha256": "9b755c07cd4f3d5ed8d1d95f994e07cc01db3475eb8f7727d64f6ba5686a3378"
+  },
+  "validation_selected_family": "tuned",
+  "references": {
+    "always_clear": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 15032086,
+      "tn": 216745835,
+      "precision": null,
+      "recall": 0.0,
+      "iou": 0.0,
+      "f05": 0.0
+    },
+    "always_flooded": {
+      "tp": 15032086,
+      "fp": 216745835,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.06485555628053113,
+      "recall": 1.0,
+      "iou": 0.06485555628053113,
+      "f05": 0.07977596667650841
+    }
+  },
+  "selection_on_test": false
+}

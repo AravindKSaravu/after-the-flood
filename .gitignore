@@ -6,3 +6,5 @@
 __pycache__/
 *.pyc
 /results/overlays/qa/
+/results/matched_roads/heldout/labels/
+/results/matched_roads/heldout/predictions/*.bin

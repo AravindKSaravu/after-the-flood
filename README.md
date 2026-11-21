@@ -4,7 +4,7 @@ Rank known road segments for verification using before-and-after SpaceNet 8 imag
 
 [Start with the project overview and results](OVERVIEW.md).
 
-The next experiment is [acquisition-matched road-pixel flood classification](MATCHED_ROADS_PLAN.md): train on Harvey/Jiujiang, validate on Ian/Laura, and reserve the complete Francine event for testing. Six tuned/frozen MobileNetV3-Small dense-decoder runs are prepared and locally verified, awaiting interactive Rutgers submission. This evaluates pixel precision/recall/IoU within publisher-labelled roads; it does not supply a new twenty-distinct-road score. All earlier evaluations remain frozen.
+The [acquisition-matched road-pixel experiment](MATCHED_ROADS_RESULTS.md) is complete and frozen. Across three seeds on new Hurricane Francine imagery, fine-tuning raised pixel precision from 24.5% to 30.8%, while recall fell from 10.7% to 9.3% and flooded-road IoU fell from 7.8% to 7.5%. This does not establish robust flood detection. These conditional road-pixel metrics have different units from precision at 20 distinct roads. All 4,400 earlier result/checkpoint hashes matched. [Comparison and limitations](results/matched_roads/review/README.md).
 
 ## Latest independent event: Valencia
 

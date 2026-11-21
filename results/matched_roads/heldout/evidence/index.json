@@ -1,0 +1,26 @@
+[
+  {
+    "id": "img_dir/train/00001.png",
+    "model": "tuned_2026",
+    "figure": "dc62d9e43cf0ebeb1af2efcf.jpg",
+    "selection": "First two mapped-positive and first two clear-only images by fixed ID; not selected by score"
+  },
+  {
+    "id": "img_dir/train/00003.png",
+    "model": "tuned_2026",
+    "figure": "95a68f246684c18f79ac82e2.jpg",
+    "selection": "First two mapped-positive and first two clear-only images by fixed ID; not selected by score"
+  },
+  {
+    "id": "img_dir/train/00011.png",
+    "model": "tuned_2026",
+    "figure": "012ff30f083665bf148a14ac.jpg",
+    "selection": "First two mapped-positive and first two clear-only images by fixed ID; not selected by score"
+  },
+  {
+    "id": "img_dir/train/00050.png",
+    "model": "tuned_2026",
+    "figure": "3530b25d24f513561ca7211f.jpg",
+    "selection": "First two mapped-positive and first two clear-only images by fixed ID; not selected by score"
+  }
+]

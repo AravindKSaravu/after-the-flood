@@ -1,0 +1,266 @@
+{
+  "frozen_2026": {
+    "path": "work/matched_roads/runs/1364923/frozen-2026/best.pt",
+    "sha256": "76f9faa3f918d0af55552a2b8fab92016c6fd959897d714f0558c1c3fa03435b",
+    "method": "frozen",
+    "seed": 2026,
+    "epoch": 8,
+    "validation": {
+      "threshold_bin": 8500,
+      "threshold": 0.85,
+      "events": {
+        "Hurricane Ian 2022": {
+          "tp": 212801,
+          "fp": 943291,
+          "fn": 179400,
+          "tn": 22537717,
+          "precision": 0.1840692609238711,
+          "recall": 0.5425814824541498,
+          "iou": 0.15934277404881497,
+          "f05": 0.21209814915333566
+        },
+        "Hurricane Laura 2020": {
+          "tp": 33658,
+          "fp": 9037,
+          "fn": 16551,
+          "tn": 1195965,
+          "precision": 0.7883358707108561,
+          "recall": 0.6703579039614411,
+          "iou": 0.568105863687,
+          "f05": 0.761531116933422
+        }
+      },
+      "mean_f05": 0.48681463304337885,
+      "mean_iou": 0.36372431886790746,
+      "minimum_event_recall": 0.5425814824541498,
+      "recall_floor_met": true,
+      "selection_key": [
+        1,
+        0.48681463304337885,
+        0.36372431886790746,
+        0.5425814824541498,
+        -8500
+      ]
+    }
+  },
+  "tuned_2026": {
+    "path": "work/matched_roads/runs/1364923/tuned-2026/best.pt",
+    "sha256": "09b99e0a86b93884dfecd6dab50cbfe3cc7e49ff6bee5134d844626112c80595",
+    "method": "tuned",
+    "seed": 2026,
+    "epoch": 16,
+    "validation": {
+      "threshold_bin": 8000,
+      "threshold": 0.8,
+      "events": {
+        "Hurricane Ian 2022": {
+          "tp": 198359,
+          "fp": 584157,
+          "fn": 193842,
+          "tn": 22896851,
+          "precision": 0.25348874655598097,
+          "recall": 0.5057585268777999,
+          "iou": 0.20316215978155552,
+          "f05": 0.2815787568510603
+        },
+        "Hurricane Laura 2020": {
+          "tp": 33242,
+          "fp": 7291,
+          "fn": 16967,
+          "tn": 1197711,
+          "precision": 0.8201218760022697,
+          "recall": 0.6620725367961919,
+          "iou": 0.5781217391304347,
+          "f05": 0.7827503873486514
+        }
+      },
+      "mean_f05": 0.5321645720998559,
+      "mean_iou": 0.3906419494559951,
+      "minimum_event_recall": 0.5057585268777999,
+      "recall_floor_met": true,
+      "selection_key": [
+        1,
+        0.5321645720998559,
+        0.3906419494559951,
+        0.5057585268777999,
+        -8000
+      ]
+    }
+  },
+  "frozen_2027": {
+    "path": "work/matched_roads/runs/1364923/frozen-2027/best.pt",
+    "sha256": "9642e0303bf8e14786b219d95a77a688d6c959422df0ec6a178eb915e37856f5",
+    "method": "frozen",
+    "seed": 2027,
+    "epoch": 12,
+    "validation": {
+      "threshold_bin": 8500,
+      "threshold": 0.85,
+      "events": {
+        "Hurricane Ian 2022": {
+          "tp": 221935,
+          "fp": 824538,
+          "fn": 170266,
+          "tn": 22656470,
+          "precision": 0.21207905029561203,
+          "recall": 0.5658705612683292,
+          "iou": 0.1824014846240648,
+          "f05": 0.24238804235737457
+        },
+        "Hurricane Laura 2020": {
+          "tp": 32680,
+          "fp": 5616,
+          "fn": 17529,
+          "tn": 1199386,
+          "precision": 0.8533528305828285,
+          "recall": 0.6508793244239081,
+          "iou": 0.5854008060904613,
+          "f05": 0.8033708141381464
+        }
+      },
+      "mean_f05": 0.5228794282477605,
+      "mean_iou": 0.38390114535726305,
+      "minimum_event_recall": 0.5658705612683292,
+      "recall_floor_met": true,
+      "selection_key": [
+        1,
+        0.5228794282477605,
+        0.38390114535726305,
+        0.5658705612683292,
+        -8500
+      ]
+    }
+  },
+  "tuned_2027": {
+    "path": "work/matched_roads/runs/1364923/tuned-2027/best.pt",
+    "sha256": "22ef406fb5807e6daa2955cbddc161de0ceb7932a1871805d1667120a3270abf",
+    "method": "tuned",
+    "seed": 2027,
+    "epoch": 12,
+    "validation": {
+      "threshold_bin": 8500,
+      "threshold": 0.85,
+      "events": {
+        "Hurricane Ian 2022": {
+          "tp": 213677,
+          "fp": 693196,
+          "fn": 178524,
+          "tn": 22787812,
+          "precision": 0.23561954099416346,
+          "recall": 0.5448150310682532,
+          "iou": 0.1968652944498649,
+          "f05": 0.265787710653525
+        },
+        "Hurricane Laura 2020": {
+          "tp": 31609,
+          "fp": 5355,
+          "fn": 18600,
+          "tn": 1199647,
+          "precision": 0.8551293150091981,
+          "recall": 0.6295484873229898,
+          "iou": 0.5688755309193003,
+          "f05": 0.7979451190265822
+        }
+      },
+      "mean_f05": 0.5318664148400536,
+      "mean_iou": 0.3828704126845826,
+      "minimum_event_recall": 0.5448150310682532,
+      "recall_floor_met": true,
+      "selection_key": [
+        1,
+        0.5318664148400536,
+        0.3828704126845826,
+        0.5448150310682532,
+        -8500
+      ]
+    }
+  },
+  "frozen_2028": {
+    "path": "work/matched_roads/runs/1364923/frozen-2028/best.pt",
+    "sha256": "c4e2bd6261787298efda59eeacba7e4cfa89abc53b537e0f4b4b336f176fc8c9",
+    "method": "frozen",
+    "seed": 2028,
+    "epoch": 9,
+    "validation": {
+      "threshold_bin": 8500,
+      "threshold": 0.85,
+      "events": {
+        "Hurricane Ian 2022": {
+          "tp": 196698,
+          "fp": 509813,
+          "fn": 195503,
+          "tn": 22971195,
+          "precision": 0.2784075548717571,
+          "recall": 0.5015234535353046,
+          "iou": 0.21806535153556375,
+          "f05": 0.3055982375487261
+        },
+        "Hurricane Laura 2020": {
+          "tp": 28406,
+          "fp": 4826,
+          "fn": 21803,
+          "tn": 1200176,
+          "precision": 0.8547785267212326,
+          "recall": 0.5657551435001693,
+          "iou": 0.5161442718270192,
+          "f05": 0.7755396233420881
+        }
+      },
+      "mean_f05": 0.5405689304454071,
+      "mean_iou": 0.36710481168129144,
+      "minimum_event_recall": 0.5015234535353046,
+      "recall_floor_met": true,
+      "selection_key": [
+        1,
+        0.5405689304454071,
+        0.36710481168129144,
+        0.5015234535353046,
+        -8500
+      ]
+    }
+  },
+  "tuned_2028": {
+    "path": "work/matched_roads/runs/1364923/tuned-2028/best.pt",
+    "sha256": "1867dc83897d5b0c8e76dc270d9fa7ff175df1f0961fb12b0a831a5631e891da",
+    "method": "tuned",
+    "seed": 2028,
+    "epoch": 12,
+    "validation": {
+      "threshold_bin": 8500,
+      "threshold": 0.85,
+      "events": {
+        "Hurricane Ian 2022": {
+          "tp": 215005,
+          "fp": 624383,
+          "fn": 177196,
+          "tn": 22856625,
+          "precision": 0.2561449532278279,
+          "recall": 0.5482010499718256,
+          "iou": 0.21149752504465938,
+          "f05": 0.28669221679401286
+        },
+        "Hurricane Laura 2020": {
+          "tp": 35250,
+          "fp": 7819,
+          "fn": 14959,
+          "tn": 1197183,
+          "precision": 0.818454108523532,
+          "recall": 0.7020653667669143,
+          "iou": 0.6074653615495967,
+          "f05": 0.7921882374092636
+        }
+      },
+      "mean_f05": 0.5394402271016382,
+      "mean_iou": 0.40948144329712804,
+      "minimum_event_recall": 0.5482010499718256,
+      "recall_floor_met": true,
+      "selection_key": [
+        1,
+        0.5394402271016382,
+        0.40948144329712804,
+        0.5482010499718256,
+        -8500
+      ]
+    }
+  }
+}

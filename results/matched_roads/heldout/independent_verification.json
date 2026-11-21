@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "historical_files_and_checkpoints_unchanged": 4400,
+  "new_checkpoints_verified": 6,
+  "exact_native_pixel_confusions_independently_reconstructed": true,
+  "all_probabilities_thresholded_only_at_validation_selected_thresholds": true,
+  "checkpoint_epoch_threshold_and_family_selected_only_on_validation": true,
+  "recommended_family": "tuned",
+  "test_images": 3750,
+  "test_event": "Hurricane Francine 2024",
+  "not_twenty_distinct_roads": true
+}

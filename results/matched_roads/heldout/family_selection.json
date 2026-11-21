@@ -1,0 +1,31 @@
+{
+  "recommended": "tuned",
+  "families": {
+    "frozen": {
+      "all_seeds_recall_floor_met": true,
+      "mean_f05": 0.5167543305788488,
+      "mean_iou": 0.3715767586354873,
+      "mean_minimum_recall": 0.5366584990859279,
+      "selection_key": [
+        1,
+        0.5167543305788488,
+        0.3715767586354873,
+        0.0
+      ]
+    },
+    "tuned": {
+      "all_seeds_recall_floor_met": true,
+      "mean_f05": 0.534490404680516,
+      "mean_iou": 0.3943312684792353,
+      "mean_minimum_recall": 0.5329248693059596,
+      "selection_key": [
+        1,
+        0.534490404680516,
+        0.3943312684792353,
+        0.0
+      ]
+    }
+  },
+  "validation_only": true,
+  "selected_sha256": "97e500ecd6e01bed838623ed51d754fa213b1f072e36c42f0c195f14bedfc764"
+}
