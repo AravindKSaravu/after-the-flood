@@ -1,0 +1,10 @@
+{
+  "tool": "Playwright CLI",
+  "fixture": "Synthetic DEMO:001 only",
+  "saved_review_survived_reload": true,
+  "freeze_survived_reload": true,
+  "frozen_edit_http_status": 400,
+  "real_review_records_created_by_tests": 0,
+  "real_candidate_count": 97,
+  "screenshot_local": "output/playwright/road-review-demo.png"
+}

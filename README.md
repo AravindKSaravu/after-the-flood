@@ -8,6 +8,8 @@ The [acquisition-matched road-pixel experiment](MATCHED_ROADS_RESULTS.md) is com
 
 The [Francine error audit](FRANCINE_AUDIT.md) adds 14 saved-prediction examples, training-support counts and score/spatial diagnostics. It identifies narrow positive-event diversity, strong score-transfer failure and unresolved label/visibility disagreements. All evaluations remain frozen.
 
+The [next reviewed-aerial study](ROBUST_ROADS_PLAN.md) has 97 candidate images across six event groups, development-label QA and tested MobileNet/ResNet/EfficientNet implementations. It is awaiting genuine human road-label review; no new accuracy result or GPU training is claimed. The [annotation handoff](ROAD_LABEL_REVIEW_GUIDE.md) explains the local tool and immutable label gate. All 8,231 protected historical files still match.
+
 ## Latest independent event: Valencia
 
 [Read the full new-event comparison](VALENCIA_RESULTS.md). All 22 saved post-event checkpoints scored 3,966 untouched Algemesí road segments, including 61 mapped flood exposures. Expanded road-focused seeds found 18/18/19 in 20 checks (91.7% mean), versus 17/18/16 for matched global controls (85.0%) and 10/10/9 for FloodNet-assisted models (48.3%). Restricting the queue to one checked segment per source road gives mean precisions of 68.3%, 55.0% and 26.7%. These are extent-derived exposure targets and correlated 100 m units on one event, not verified passability or universal accuracy.

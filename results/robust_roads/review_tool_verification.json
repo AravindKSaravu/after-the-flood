@@ -1,0 +1,18 @@
+{
+  "synthetic_mask_and_review_checks": "passed",
+  "real_annotations_created": false,
+  "registered_candidates": 97,
+  "historical_files_unchanged": 8231,
+  "checks": [
+    "unknown is ignore",
+    "review acknowledgement required",
+    "out-of-bounds and crossed geometry rejected",
+    "contradictory labels rejected",
+    "unknown overrides known",
+    "incomplete review cannot freeze",
+    "exact native pixel counts",
+    "frozen labels refuse edits",
+    "demo isolation",
+    "event-disjoint roles"
+  ]
+}

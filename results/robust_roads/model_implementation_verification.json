@@ -1,0 +1,49 @@
+{
+  "synthetic_checks": [
+    {
+      "family": "mobilenet_dense",
+      "parameters": 1031169,
+      "output_size_checked": [
+        64,
+        96
+      ],
+      "forward_backward_and_reload": "passed",
+      "loss": 1.0510272979736328
+    },
+    {
+      "family": "mobilenet_unet",
+      "parameters": 2082945,
+      "output_size_checked": [
+        64,
+        96
+      ],
+      "forward_backward_and_reload": "passed",
+      "loss": 1.075117826461792
+    },
+    {
+      "family": "resnet34_unet",
+      "parameters": 22696353,
+      "output_size_checked": [
+        64,
+        96
+      ],
+      "forward_backward_and_reload": "passed",
+      "loss": 0.940107524394989
+    },
+    {
+      "family": "efficientnet_b0_unet",
+      "parameters": 5847773,
+      "output_size_checked": [
+        64,
+        96
+      ],
+      "forward_backward_and_reload": "passed",
+      "loss": 1.0978416204452515
+    }
+  ],
+  "unknown_pixel_gradient_zero": true,
+  "pretrained_weights_downloaded": false,
+  "scientific_training_started": false,
+  "test_inference_started": false,
+  "historical_files_unchanged": 8231
+}

@@ -5,6 +5,8 @@
 /results/evidence/
 __pycache__/
 *.pyc
+/.playwright-cli/
+/output/playwright/
 /results/overlays/qa/
 /results/matched_roads/heldout/labels/
 /results/matched_roads/heldout/predictions/*.bin
