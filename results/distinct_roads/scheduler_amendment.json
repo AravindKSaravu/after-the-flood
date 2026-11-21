@@ -1,0 +1,16 @@
+{
+  "reason": "Rutgers explicitly rejected CPU count requests before allocating any distinct-road job",
+  "change": "Remove only #SBATCH --cpus-per-task=4 from each job script; OMP_NUM_THREADS=4 remains",
+  "original_upload_sha256": {
+    "distinct_data_ilab.sbatch": "f938bbc86f7a434e49d3aad159e716e9de49bfb9db8dce195ac1d63440bf0e34",
+    "distinct_train_ilab.sbatch": "f1351a7cea269327f90110cc1dd72e80ee0d6a6869b1ad2257ae0fca5e755c41",
+    "distinct_test_ilab.sbatch": "02168b6ff4961eeb7f2b13c42c9c7bf0aff527fb50390f8a846089d35017951c"
+  },
+  "corrected_sha256": {
+    "distinct_data_ilab.sbatch": "92dd9c3f05b2caeeb088063cf52204f8b358601bc9d4becfa8a07da99b443ba2",
+    "distinct_train_ilab.sbatch": "b6cde27f10710d39541ea3e13dbcccbfc100bcb1ce5e8a6ebdd50c2a1517cd7d",
+    "distinct_test_ilab.sbatch": "bf5b6be2e1a1f8526282e8b9a9d1eb624af0de94c236c864880138cb3c0235cd"
+  },
+  "scientific_protocol_changed": false,
+  "training_started": false
+}

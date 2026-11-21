@@ -15,7 +15,7 @@ from multievent_train import RoadFocused
 
 def main():
     p=protocol();torch.set_num_threads(4)
-    from rutgers_distinct import parse_submission,parse_recovery,check_empty_recovery,REMOTE
+    from rutgers_distinct import parse_submission,parse_recovery,check_empty_recovery,rejected_cpu_submission,scheduler_script_bytes,REMOTE
     assert parse_submission('Slurm site notice\n1359000;ilab\n')=='1359000'
     assert parse_submission('Submitted batch job 1359001\n')=='1359001'
     for response in ['site notice only','1359000\n1359001']:
@@ -26,6 +26,17 @@ def main():
     assert parse_recovery(accounting)=={'data':'1359000'}
     assert parse_recovery('1358081|flood-data-v2|'+REMOTE+'|COMPLETED|0:0',allow_empty=True)=={}
     check_empty_recovery('', ['submission.lock','upload_manifest.json'], ['expansion-data-1358081.log'])
+    rejection='sbatch.real: error: Job rejected: Please do not specify the number of CPUs. There is actually no limit.\nsbatch.real: error: Batch job submission failed: Unspecified error'
+    assert rejected_cpu_submission(rejection)
+    assert not rejected_cpu_submission(rejection+'\n1359000')
+    check_empty_recovery('',['submission-data.txt'],[],{'submission-data.txt':rejection})
+    for script in ROOT.glob('distinct_*_ilab.sbatch'):
+        current=script.read_bytes();assert b'\r' not in current
+        original=current.replace(b'#!/bin/bash -l\n',b'#!/bin/bash -l\n#SBATCH --cpus-per-task=4\n',1)
+        assert scheduler_script_bytes(original,current)==current
+        try:scheduler_script_bytes(original+b'echo unexpected\n',current)
+        except AssertionError:pass
+        else:raise AssertionError('Scheduler repair must reject unrelated source changes')
     for queue,files,logs in [(f'1359000|flood-distinct-data|{REMOTE}|PENDING',[],[]),
                              ('',['train.jsonl'],[]),('',['submission-data.txt'],[]),
                              ('',[],['distinct-data-1359000.log']),('unexpected response',[],[])]:

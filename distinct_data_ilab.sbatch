@@ -1,6 +1,5 @@
 #!/bin/bash -l
 #SBATCH --job-name=flood-distinct-data
-#SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=01:00:00
 #SBATCH --output=logs/distinct-data-%j.log

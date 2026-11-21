@@ -4,6 +4,7 @@ import getpass
 import json
 import re
 import datetime
+import hashlib
 from pathlib import Path,PurePosixPath
 import shlex
 import tarfile
@@ -53,7 +54,14 @@ def parse_recovery(output,allow_empty=False):
     return jobs
 
 
-def check_empty_recovery(queue,work_files,log_files):
+def rejected_cpu_submission(response):
+    lines=[line.strip() for line in response.splitlines() if line.strip()]
+    return (bool(lines) and all(line.startswith('sbatch.real: error:') for line in lines)
+            and any('Job rejected: Please do not specify the number of CPUs.' in line for line in lines)
+            and any('Batch job submission failed:' in line for line in lines))
+
+
+def check_empty_recovery(queue,work_files,log_files,rejections=None):
     """Accounting alone is insufficient evidence that submission never happened."""
     for line in queue.splitlines():
         fields=[v.strip() for v in line.split('|')]
@@ -61,16 +69,43 @@ def check_empty_recovery(queue,work_files,log_files):
         assert fields[2].rstrip('/')!=REMOTE and not fields[1].startswith('flood-distinct-'),f'Active project job requires recovery: {line}'
     output_names={'train.jsonl','validation.jsonl','development_lock.json','selected_checkpoints.json','runs','evaluation','test.jsonl','submission.json'}
     evidence=output_names.intersection(work_files)
-    evidence.update(n for n in work_files if n.startswith('runtime-') or n.startswith('submission-'))
+    rejections=rejections or {}
+    evidence.update(n for n in work_files if n.startswith('runtime-') or
+                    (n.startswith('submission-') and not rejected_cpu_submission(rejections.get(n,''))))
     evidence.update(n for n in log_files if n.startswith('distinct-'))
     assert not evidence,f'Experiment artifacts exist despite empty accounting; inspect without resubmitting: {sorted(evidence)}'
+
+
+def scheduler_script_bytes(uploaded,current):
+    assert b'#SBATCH --cpus-per-task' not in current
+    assert uploaded.replace(b'#SBATCH --cpus-per-task=4\n',b'')==current,'Only the rejected CPU-count directive may change'
+    return current
+
+
+def repair_scheduler(sftp,manifest):
+    changes={}
+    for _,script,_ in STAGES:
+        target=REMOTE+'/'+script
+        with sftp.open(target,'rb') as f:before=f.read()
+        after=scheduler_script_bytes(before,(ROOT/script).read_bytes())
+        assert hashlib.sha256(before).hexdigest() in {manifest[script],sha(ROOT/script)}
+        changes[script]={'before_sha256':hashlib.sha256(before).hexdigest(),'submitted_sha256':sha(ROOT/script)}
+        if before!=after:
+            with sftp.open(target+'.scheduler.tmp','wb') as f:f.write(after)
+            sftp.posix_rename(target+'.scheduler.tmp',target)
+    record={'reason':'Rutgers rejects explicit CPU counts; only --cpus-per-task=4 removed','scripts':changes}
+    save(WORK/'scheduler_repair.json',record)
+    with sftp.open(REMOTE_WORK+'/scheduler_repair.json','w') as f:f.write(json.dumps(record))
+    print('SCHEDULER REPAIR VERIFIED: removed rejected CPU directives from all three job scripts.',flush=True)
 
 
 def recover_jobs(client,sftp):
     # An empty accounting response requires live-queue and artifact checks too.
     manifest=read(WORK/'upload_manifest.json')
     with sftp.open(REMOTE_WORK+'/upload_manifest.json','r') as f:assert json.loads(f.read())==manifest
-    code='import hashlib,json,pathlib; m=json.load(open("work/distinct_roads/upload_manifest.json")); assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest()==h for n,h in m.items()); print("EXISTING UPLOAD VERIFIED")'
+    accepted={n:[h] for n,h in manifest.items()}
+    for _,script,_ in STAGES:accepted[script].append(sha(ROOT/script))
+    code='import hashlib,pathlib; m='+repr(accepted)+'; assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest() in h for n,h in m.items()); print("EXISTING UPLOAD VERIFIED")'
     print(command(client,f'cd {shlex.quote(REMOTE)} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
     created=sftp.stat(REMOTE_WORK+'/submission.lock').st_mtime
     start=(datetime.datetime.fromtimestamp(created,datetime.timezone.utc)-datetime.timedelta(days=1)).strftime('%Y-%m-%d')
@@ -82,7 +117,13 @@ def recover_jobs(client,sftp):
     print('LIVE QUEUE:\n'+(queue or '(empty)'),flush=True)
     jobs=parse_recovery(output,allow_empty=True)
     if not jobs:
-        check_empty_recovery(queue,work_files,log_files)
+        rejections={}
+        for name in work_files:
+            if name.startswith('submission-'):
+                with sftp.open(REMOTE_WORK+'/'+name,'r') as f:rejections[name]=f.read().decode()
+        check_empty_recovery(queue,work_files,log_files,rejections)
+        save(WORK/'rejected_submission_evidence.json',rejections)
+        repair_scheduler(sftp,manifest)
         print('NO PRIOR SUBMISSION FOUND: accounting, live queue and experiment outputs checked. Submitting the verified experiment.',flush=True)
     return jobs
 
