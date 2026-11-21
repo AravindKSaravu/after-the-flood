@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "existing_result_files_unchanged": 4332,
+  "new_checkpoint_files_unchanged": 9,
+  "previous_checkpoints_unchanged": 22,
+  "original_test_source_files_unchanged": 10,
+  "spatial_index_shift_checks_against_direct_intersections": 12,
+  "review_cases_with_explicit_uncertainty": 26,
+  "no_retraining_relabeling_or_replacement_predictions": true
+}

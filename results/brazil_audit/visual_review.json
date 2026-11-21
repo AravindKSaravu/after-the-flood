@@ -1,0 +1,33 @@
+{
+  "reviewer": "Codex image inspection; not independent human ground truth",
+  "scope": "26 diagnostic contexts: 8 fixed-hash mapped positives, 8 fixed-hash mapped negatives, 5 leading false alarms, 1 mapped hit, and 4 extreme-ranked positive locations; two extremes share one source road",
+  "frozen_labels_unchanged": true,
+  "observations": {
+    "1": "Curved connector is partly shaded by a tree. Its precise alignment is uncertain; the surrounding intersection has exposed pavement. No obvious standing water.",
+    "2": "Narrow source road runs near buildings and tree cover, while the larger visible street is farther west. Do not confuse that larger road with this one-lane residential source. Local correspondence needs independent review.",
+    "3": "Line follows a visible paved street. No obvious inundation. Useful aligned mapped-negative reference.",
+    "4": "Very narrow lane among dense roofs. Occlusion prevents a confident road-surface or sub-meter alignment judgement.",
+    "5": "Line generally follows the visible street and intersection; pavement and vehicles are visible. No obvious inundation.",
+    "6": "Short source road generally follows visible pavement; trees obscure its end. No obvious inundation.",
+    "7": "Line follows the carriageway. Markings and vehicles remain visible; no obvious floodwater.",
+    "8": "Line generally follows the narrow visible street. A nearby mapped flood patch does not intersect this source unit. No obvious inundation along the selected line.",
+    "9": "Mapped-positive earth-surface street appears textured and brown; flooding cannot be distinguished reliably from unpaved ground at this scale. The mapped extent covers the corridor but does not independently verify water in this image.",
+    "10": "Source line traverses a dense roof/lane corridor where road correspondence is difficult. Flag local alignment/road identity; do not assert a global imagery shift. Mapped-positive extent overlaps buildings as well as the corridor.",
+    "11": "Mapped-positive line follows a visible street with exposed pavement and vehicles. No obvious continuous inundation at RGB acquisition time; temporal or proxy-target disagreement is plausible. Gray at the top is outside available context imagery, not necessarily an invalid model crop.",
+    "12": "Narrow street and roof boundaries are visible within a block-shaped mapped extent. No unambiguous visible water along the target line; roof/shadow occlusion limits certainty.",
+    "13": "Strong image/target discrepancy: entire source unit lies in the eroded mapped-positive interior, while pavement and white junction markings are clearly exposed in the earlier RGB. The road line generally follows the carriageway. This is not proof the later hydraulic map is wrong.",
+    "14": "Short bent residential source is partly hidden among roofs and vegetation. On-road inundation and alignment are uncertain. Mapped extent is not visual confirmation.",
+    "15": "Short Beco 4 source is explicitly tagged service=alley. Its position among roofs deserves local inspection; lack of a broad visible street is not by itself proof of an alignment error. No unambiguous water.",
+    "16": "Narrow source corridor is substantially shadowed/obscured. A broad mapped-positive area includes surrounding roofs. Visible flooding on the actual line cannot be established.",
+    "17": "Highest-ranked false alarm: dark narrow corridor among red-roof buildings, no mapped flood overlap and no obvious visible floodwater. Roof/shadow association is a hypothesis, not a demonstrated feature attribution.",
+    "18": "Second-ranked false alarm: narrow brown/dark street among roofs and trees. Nearby blue extent remains off the selected source line. No unambiguous on-road floodwater.",
+    "19": "Third-ranked false alarm: narrow dark residential corridor between red roofs. No mapped flood overlap or unambiguous visible floodwater.",
+    "20": "Fifth-ranked false alarm: dark internal residential corridor. Nearby flood-map coverage is spatially separate. The small input contains substantial roofs and shadows.",
+    "21": "Sixth-ranked false alarm: short access corridor/parking near roofs and vegetation. No obvious on-road floodwater. Model input contains considerable non-road context.",
+    "22": "Only mapped top-20 hit for this seed is a private service road between roofs. The dark corridor does not independently demonstrate floodwater. A mapped hit is not automatically a visually verified flooded road.",
+    "23": "Avenida Guaiba location ranked 29: broad muddy floodwater is plainly visible along/adjacent to the shoreline corridor; parts are tree-obscured. Supports a genuine flood-scene miss below the inspection cutoff, with exact pavement coverage still uncertain.",
+    "24": "Adjacent location on the same Avenida Guaiba source road, rank 34. Muddy water surrounds trees and encroaches on the corridor. This is not a second independent source-road failure.",
+    "25": "Mapped-positive short Rua da Roseira location ranks 2745. Exposed pavement and vehicles are visible despite full eroded-interior overlap. A low model score here need not be a visible-flood miss at the earlier image time.",
+    "26": "Lowest-ranked mapped positive is a short secondary_link crossing the divided-road corridor. Its near-perpendicular direction is consistent with a connector and is not proof of incorrect alignment. Exposed pavement/markings remain visible under the later mapped-positive footprint."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "positive_overlap_groups": {
+    "partial_positive_under_50pct": {
+      "count": 126,
+      "median_saved_rank": 1470.0
+    },
+    "strong_positive_at_least_90pct": {
+      "count": 74,
+      "median_saved_rank": 1460.0
+    }
+  },
+  "model_feature_shapes_for_128px_input": {
+    "local": [
+      48,
+      8,
+      8
+    ],
+    "final": [
+      576,
+      4,
+      4
+    ]
+  },
+  "spatial_cell_spacing_m": {
+    "local": 4.8,
+    "final": 9.6
+  },
+  "model_crops_valid_fraction_min": 0.85833740234375,
+  "source_rasters": [
+    {
+      "name": "22_213131133031_1040010096551700-visual.tif",
+      "dtype": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "color_interpretation": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "crs": "EPSG:32722"
+    },
+    {
+      "name": "22_213131133120_1040010096551700-visual.tif",
+      "dtype": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "color_interpretation": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "crs": "EPSG:32722"
+    }
+  ],
+  "no_new_model_predictions": true
+}

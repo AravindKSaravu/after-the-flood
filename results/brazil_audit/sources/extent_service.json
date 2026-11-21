@@ -1,0 +1,556 @@
+{
+ "extent": {
+  "ymin": -3538216.1331697926,
+  "xmin": -5710771.543532163,
+  "ymax": -3458437.8780262955,
+  "xmax": -5678543.901042696,
+  "spatialReference": {
+   "falseM": -100000,
+   "xyTolerance": 0.001,
+   "mUnits": 10000,
+   "zUnits": 10000,
+   "latestWkid": 3857,
+   "zTolerance": 0.001,
+   "wkid": 102100,
+   "xyUnits": 148923141.92838538,
+   "mTolerance": 0.001,
+   "falseX": -20037700,
+   "falseY": -30241100,
+   "falseZ": -100000
+  }
+ },
+ "supportsApplyEditsWithGlobalIds": false,
+ "maxRecordCount": 2000,
+ "infoInEstimates": [
+  "extent",
+  "count"
+ ],
+ "type": "Feature Layer",
+ "supportsAttachmentsByUploadId": true,
+ "editingInfo": {"lastEditDate": 1789717416757},
+ "supportedAppendCapabilities": "Features,Attachments",
+ "supportsAttachmentsResizing": true,
+ "id": 0,
+ "spatialReference": {
+  "falseM": -100000,
+  "xyTolerance": 0.001,
+  "mUnits": 10000,
+  "zUnits": 10000,
+  "latestWkid": 3857,
+  "zTolerance": 0.001,
+  "wkid": 102100,
+  "xyUnits": 148923141.92838538,
+  "mTolerance": 0.001,
+  "falseX": -20037700,
+  "falseY": -30241100,
+  "falseZ": -100000
+ },
+ "supportsSubtypeEditing": true,
+ "supportsStatistics": true,
+ "supportedExportFormats": "csv,excel,featureCollection,filegdb,geojson,kml,shapefile,sqlite",
+ "standardMaxRecordCount": 2000,
+ "isDataVersioned": false,
+ "hasGeometryProperties": true,
+ "templates": [],
+ "supportsAdvancedQueries": true,
+ "currentVersion": 12.1,
+ "advancedEditingCapabilities": {
+  "supportsAsyncApplyEdits": true,
+  "supportsApplyEditsbyUploadID": true,
+  "supportsReturnEditResults": true,
+  "supportedSqlFormatsInCalculate": ["standard"],
+  "supportedApplyEditsUploadIDFormats": "JSON,PBF"
+ },
+ "objectIdField": "objectid",
+ "supportsQuantizationEditMode": true,
+ "hasContingentValuesDefinition": false,
+ "name": "EMSN194_Vector_Layers_Extent_Temporal_Evolution_08_05_2024",
+ "displayField": "date_time",
+ "supportsCalculate": true,
+ "fields": [
+  {
+   "nullable": false,
+   "editable": false,
+   "defaultValue": null,
+   "name": "objectid",
+   "length": 4,
+   "alias": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "nullable": true,
+   "defaultValue": null,
+   "editable": true,
+   "domain": null,
+   "name": "area_ha",
+   "alias": "Maximum Flood Extent (ha)",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "nullable": true,
+   "defaultValue": "dd/mm/yyyy Thh:mm:ssZ",
+   "editable": true,
+   "domain": null,
+   "name": "date_time",
+   "length": 50,
+   "alias": "Date and Time",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "nullable": true,
+   "defaultValue": "dd/mm/yyyy",
+   "editable": true,
+   "domain": null,
+   "name": "event_date",
+   "length": 50,
+   "alias": "Event Date",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "nullable": true,
+   "defaultValue": "997",
+   "editable": true,
+   "domain": null,
+   "name": "or_src_id",
+   "length": 50,
+   "alias": "Origin Source Identifier",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "nullable": true,
+   "defaultValue": null,
+   "editable": true,
+   "name": "source_objectid",
+   "alias": "Source objectid",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "virtual": true,
+   "nullable": true,
+   "editable": false,
+   "defaultValue": null,
+   "domain": null,
+   "name": "SHAPE__Length",
+   "alias": "SHAPE__Length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "virtual": true,
+   "nullable": true,
+   "editable": false,
+   "defaultValue": null,
+   "domain": null,
+   "name": "SHAPE__Area",
+   "alias": "SHAPE__Area",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "maxRecordCountFactor": 1,
+ "dateFieldsTimeReference": {
+  "timeZoneIANA": "Etc/UTC",
+  "respectsDaylightSaving": false,
+  "timeZone": "UTC"
+ },
+ "supportsFieldDescriptionProperty": true,
+ "allowGeometryUpdates": true,
+ "useStandardizedQueries": true,
+ "globalIdField": null,
+ "sourceSpatialReference": {
+  "wkt": "PROJCS[\"WGS_1984_Web_Mercator_Auxiliary_Sphere\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Mercator_Auxiliary_Sphere\"],PARAMETER[\"False_Easting\",0.0],PARAMETER[\"False_Northing\",0.0],PARAMETER[\"Central_Meridian\",0.0],PARAMETER[\"Standard_Parallel_1\",0.0],PARAMETER[\"Auxiliary_Sphere_Type\",0.0],UNIT[\"Meter\",1.0]]",
+  "wkid": 3857
+ },
+ "description": "",
+ "syncCanReturnChanges": true,
+ "supportsAsyncDelete": true,
+ "supportedSpatialRelationships": [
+  "esriSpatialRelIntersects",
+  "esriSpatialRelContains",
+  "esriSpatialRelCrosses",
+  "esriSpatialRelEnvelopeIntersects",
+  "esriSpatialRelOverlaps",
+  "esriSpatialRelTouches",
+  "esriSpatialRelWithin"
+ ],
+ "geometryProperties": {
+  "shapeAreaFieldName": "SHAPE__Area",
+  "shapeLengthFieldName": "SHAPE__Length",
+  "units": "esriMeters"
+ },
+ "supportsRollbackOnFailureParameter": true,
+ "isDataReplicaTracked": false,
+ "standardMaxRecordCountNoGeometry": 16000,
+ "supportsTruncate": true,
+ "indexes": [
+  {
+   "name": "a2842_ix1",
+   "isUnique": false,
+   "description": "",
+   "fields": "shape",
+   "isAscending": true
+  },
+  {
+   "name": "r3133_sde_rowid_uk",
+   "isUnique": true,
+   "description": "",
+   "fields": "objectid",
+   "isAscending": true
+  }
+ ],
+ "supportedAppendSourceFilterFormats": "csv,excel,featureCollection,featureService,geojson,imageCollection,jsonl,pbf,shapefile",
+ "editFieldsInfo": null,
+ "htmlPopupType": "esriServerHTMLPopupTypeNone",
+ "GUIDFormat": "O",
+ "minScale": 0,
+ "hasAttachments": false,
+ "queryBinsCapabilities": {
+  "supportedNormalizationTypes": [
+   "boxCox",
+   "field",
+   "inverse",
+   "log",
+   "naturalLog",
+   "percentOfTotal",
+   "squareRoot"
+  ],
+  "supportsNormalization": true,
+  "supportsSnapToData": true,
+  "supportsFixedIntervalBin": true,
+  "supportsStackBy": true,
+  "supportsDateBin": true,
+  "supportsSplitBy": true,
+  "supportsClassificationBin": true,
+  "supportsAggIds": true,
+  "supportsReturnFullIntervalBin": true,
+  "supportsFirstDayOfWeek": true,
+  "supportedStatisticTypes": [
+   "count",
+   "sum",
+   "min",
+   "max",
+   "avg",
+   "stddev",
+   "var",
+   "percentile_cont",
+   "percentile_disc"
+  ],
+  "supportsAutoIntervalBin": true,
+  "supportsFixedBoundariesBin": true
+ },
+ "advancedQueryCapabilities": {
+  "supportsSqlExpression": true,
+  "supportsQueryWithResultType": true,
+  "supportsQueryRelatedPagination": true,
+  "supportsQueryWithCacheHint": false,
+  "supportsQueryWithDatumTransformation": true,
+  "supportsCurrentUserQueries": true,
+  "supportsQueryAttachmentsWithReturnUrl": true,
+  "fullTextSearchCapabilities": {
+   "supportsOperator": true,
+   "supportsSearchOperator": true
+  },
+  "supportsDefaultSR": true,
+  "supportsQueryDateBins": true,
+  "supportsQueryBins": true,
+  "supportsQueryWithLodSR": true,
+  "supportsPaginationOnAggregatedQueries": true,
+  "supportsPagination": true,
+  "supportsMaxRecordCountFactor": true,
+  "supportsDegeneratedQuantizedGeometry": true,
+  "fullTextSearchableFields": [],
+  "supportsStatistics": true,
+  "supportsOrderBy": true,
+  "supportsQueryAttachmentWithTypeWildcard": true,
+  "supportsReturningGeometryProperties": true,
+  "supportsFullTextSearch": true,
+  "supportsQueryWithDistance": true,
+  "supportsLod": true,
+  "supportsQueryAttachmentOrderByFields": true,
+  "supportsCountDistinct": true,
+  "supportsAdvancedQueryRelated": true,
+  "supportsQueryAttachments": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryAttachmentsCountOnly": true,
+  "supportsISODOW": true,
+  "supportsOrderByOnlyOnLayerFields": false,
+  "supportsOutFieldSqlExpression": true,
+  "supportsTopFeaturesQuery": true,
+  "supportsReturningGeometryEnvelope": true,
+  "supportsDistinct": true,
+  "supportsReturningGeometryCentroid": true,
+  "supportsQueryAnalytic": true,
+  "supportsPercentileStatistics": true,
+  "supportsISOWeek": true,
+  "supportsHavingClause": true
+ },
+ "supportsValidateSQL": true,
+ "serviceItemId": "bc6dc7aab00a4ef797123f99ec6b57ce",
+ "allowUpdateWithoutMValues": true,
+ "types": [],
+ "supportsCoordinatesQuantization": true,
+ "capabilities": "Query",
+ "maxScale": 0,
+ "supportsAppend": true,
+ "supportsExceedsLimitStatistics": true,
+ "advancedQueryAnalyticCapabilities": {
+  "supportsAsync": true,
+  "supportsLinearRegression": true,
+  "supportsPercentileAnalytic": false
+ },
+ "hasMetadata": false,
+ "supportedAppendFormats": "csv,excel,featureCollection,featureService,geojson,imageCollection,jsonl,pbf,shapefile",
+ "tileMaxRecordCount": 2000,
+ "typeIdField": "",
+ "supportsASyncCalculate": true,
+ "supportedQueryFormats": "JSON, geoJSON, PBF",
+ "sqlParserVersion": "PG_11.4.0",
+ "drawingInfo": {
+  "renderer": {
+   "field1": "date_time",
+   "authoringInfo": {"colorRamp": {
+    "colorRamps": [
+     {
+      "toColor": [
+       217,
+       189,
+       126,
+       255
+      ],
+      "fromColor": [
+       217,
+       189,
+       126,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       97,
+       83,
+       219,
+       255
+      ],
+      "fromColor": [
+       97,
+       83,
+       219,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       237,
+       95,
+       161,
+       255
+      ],
+      "fromColor": [
+       237,
+       95,
+       161,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       76,
+       172,
+       217,
+       255
+      ],
+      "fromColor": [
+       76,
+       172,
+       217,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       87,
+       222,
+       82,
+       255
+      ],
+      "fromColor": [
+       87,
+       222,
+       82,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       59,
+       140,
+       94,
+       255
+      ],
+      "fromColor": [
+       59,
+       140,
+       94,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       130,
+       56,
+       55,
+       255
+      ],
+      "fromColor": [
+       130,
+       56,
+       55,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       216,
+       157,
+       250,
+       255
+      ],
+      "fromColor": [
+       216,
+       157,
+       250,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       70,
+       77,
+       130,
+       255
+      ],
+      "fromColor": [
+       70,
+       77,
+       130,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       125,
+       245,
+       229,
+       255
+      ],
+      "fromColor": [
+       125,
+       245,
+       229,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       218,
+       90,
+       250,
+       255
+      ],
+      "fromColor": [
+       218,
+       90,
+       250,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       232,
+       133,
+       90,
+       255
+      ],
+      "fromColor": [
+       232,
+       133,
+       90,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     },
+     {
+      "toColor": [
+       197,
+       240,
+       132,
+       255
+      ],
+      "fromColor": [
+       197,
+       240,
+       132,
+       255
+      ],
+      "type": "algorithmic",
+      "algorithm": "esriCIELabAlgorithm"
+     }
+    ],
+    "type": "multipart"
+   }},
+   "uniqueValueInfos": [{
+    "symbol": {
+     "outline": null,
+     "color": [
+      0,
+      197,
+      255,
+      255
+     ],
+     "style": "esriSFSSolid",
+     "type": "esriSFS"
+    },
+    "label": "08/05/2024 T22:00:00Z",
+    "value": "08/05/2024 T22:00:00Z"
+   }],
+   "type": "uniqueValue",
+   "fieldDelimiter": ","
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "geometryField": {
+  "sqlType": "sqlTypeOther",
+  "nullable": true,
+  "editable": true,
+  "name": "shape",
+  "typeName": "st_geometry",
+  "length": 2147483647,
+  "type": "esriFieldTypeGeometry"
+ },
+ "copyrightText": "",
+ "geometryType": "esriGeometryPolygon",
+ "supportsLayerOverrides": true
+}

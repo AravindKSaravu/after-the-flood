@@ -1,0 +1,5 @@
+{
+  "story.json": "https://arcgis-maps.jrc.ec.europa.eu/portal/sharing/rest/content/items/3b79b96ad67a4e0ba784ffef6a00c0d7/data?f=json",
+  "webmap.json": "https://arcgis-maps.jrc.ec.europa.eu/portal/sharing/rest/content/items/b946f65b3f8448d994bd6fca4d6146ee/data?f=json",
+  "extent_service.json": "https://arcgis-maps.jrc.ec.europa.eu/hosted_server/rest/services/Hosted/EMSN194_Vector_Layers_Extent_Temporal_Evolution_08_05_2024/FeatureServer/0?f=pjson"
+}

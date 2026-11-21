@@ -1,0 +1,437 @@
+{
+  "fixed_candidate_labels_exactly_reproduced": 2747,
+  "source_hashes_verified": true,
+  "exported_RGB_and_mask_crops_reconstructed_exactly": 70,
+  "reviewed_cases": [
+    {
+      "case": 1,
+      "segment_id": "Porto2024:OSM451653110:0",
+      "parent_id": "OSM:451653110",
+      "mapped_label": 0,
+      "rank": 834,
+      "score": -1.8857486248016357,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 16.26186113628781,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 162.09523529602077,
+      "context_observed_fraction": 1.0,
+      "figure": "case_01.jpg"
+    },
+    {
+      "case": 2,
+      "segment_id": "Porto2024:OSM38460874:1",
+      "parent_id": "OSM:38460874",
+      "mapped_label": 0,
+      "rank": 118,
+      "score": 1.8498632232658565,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 99.99999999938237,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 98.81487842387901,
+      "context_observed_fraction": 1.0,
+      "figure": "case_02.jpg"
+    },
+    {
+      "case": 3,
+      "segment_id": "Porto2024:OSM581308362:6",
+      "parent_id": "OSM:581308362",
+      "mapped_label": 0,
+      "rank": 426,
+      "score": -0.5212627500295639,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 100.0000000000692,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 171.88097027694806,
+      "context_observed_fraction": 1.0,
+      "figure": "case_03.jpg"
+    },
+    {
+      "case": 4,
+      "segment_id": "Porto2024:OSM654098690:0",
+      "parent_id": "OSM:654098690",
+      "mapped_label": 0,
+      "rank": 2628,
+      "score": -7.0512473583221436,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 46.94676946734216,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 393.2849776176968,
+      "context_observed_fraction": 1.0,
+      "figure": "case_04.jpg"
+    },
+    {
+      "case": 5,
+      "segment_id": "Porto2024:OSM38268705:0",
+      "parent_id": "OSM:38268705",
+      "mapped_label": 0,
+      "rank": 1600,
+      "score": -3.6054970026016235,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 100.0000000003285,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 83.66528414806983,
+      "context_observed_fraction": 1.0,
+      "figure": "case_05.jpg"
+    },
+    {
+      "case": 6,
+      "segment_id": "Porto2024:OSM219006102:1",
+      "parent_id": "OSM:219006102",
+      "mapped_label": 0,
+      "rank": 1886,
+      "score": -4.222799301147461,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 23.865589761049726,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 134.3019249977588,
+      "context_observed_fraction": 1.0,
+      "figure": "case_06.jpg"
+    },
+    {
+      "case": 7,
+      "segment_id": "Porto2024:OSM328059862:0",
+      "parent_id": "OSM:328059862",
+      "mapped_label": 0,
+      "rank": 1207,
+      "score": -2.787798047065735,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 100.00000000004809,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 198.247578564069,
+      "context_observed_fraction": 1.0,
+      "figure": "case_07.jpg"
+    },
+    {
+      "case": 8,
+      "segment_id": "Porto2024:OSM38268703:1",
+      "parent_id": "OSM:38268703",
+      "mapped_label": 0,
+      "rank": 2304,
+      "score": -5.327329635620117,
+      "selection_reasons": [
+        "fixed_hash_sample_label_0"
+      ],
+      "road_length_m": 99.99999999956313,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 70.73475273892332,
+      "context_observed_fraction": 1.0,
+      "figure": "case_08.jpg"
+    },
+    {
+      "case": 9,
+      "segment_id": "Porto2024:OSM306249198:1",
+      "parent_id": "OSM:306249198",
+      "mapped_label": 1,
+      "rank": 758,
+      "score": -1.688032180070877,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 100.00000000003459,
+      "interior_overlap_fraction": 0.9291569766846177,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_09.jpg"
+    },
+    {
+      "case": 10,
+      "segment_id": "Porto2024:OSM275303418:0",
+      "parent_id": "OSM:275303418",
+      "mapped_label": 1,
+      "rank": 1007,
+      "score": -2.3847497701644897,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 94.2450053342676,
+      "interior_overlap_fraction": 0.5530414585715545,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_10.jpg"
+    },
+    {
+      "case": 11,
+      "segment_id": "Porto2024:OSM223300624:4",
+      "parent_id": "OSM:223300624",
+      "mapped_label": 1,
+      "rank": 1408,
+      "score": -3.1956741213798523,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 99.99999999991851,
+      "interior_overlap_fraction": 0.6120500740669665,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 0.8617138888888889,
+      "figure": "case_11.jpg"
+    },
+    {
+      "case": 12,
+      "segment_id": "Porto2024:OSM449243656:0",
+      "parent_id": "OSM:449243656",
+      "mapped_label": 1,
+      "rank": 924,
+      "score": -2.1574679613113403,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 99.99999999987087,
+      "interior_overlap_fraction": 0.11411005044287853,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_12.jpg"
+    },
+    {
+      "case": 13,
+      "segment_id": "Porto2024:OSM470020261:5",
+      "parent_id": "OSM:470020261",
+      "mapped_label": 1,
+      "rank": 2459,
+      "score": -5.96450138092041,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 100.00000000002859,
+      "interior_overlap_fraction": 1.0,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_13.jpg"
+    },
+    {
+      "case": 14,
+      "segment_id": "Porto2024:OSM941754235:2",
+      "parent_id": "OSM:941754235",
+      "mapped_label": 1,
+      "rank": 144,
+      "score": 1.329907238483429,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 75.71153299896764,
+      "interior_overlap_fraction": 0.5672424277681243,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_14.jpg"
+    },
+    {
+      "case": 15,
+      "segment_id": "Porto2024:OSM453504945:0",
+      "parent_id": "OSM:453504945",
+      "mapped_label": 1,
+      "rank": 2497,
+      "score": -6.1184916496276855,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 31.235875979661905,
+      "interior_overlap_fraction": 0.5343463322894344,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_15.jpg"
+    },
+    {
+      "case": 16,
+      "segment_id": "Porto2024:OSM449243681:0",
+      "parent_id": "OSM:449243681",
+      "mapped_label": 1,
+      "rank": 522,
+      "score": -0.8713449835777283,
+      "selection_reasons": [
+        "fixed_hash_sample_label_1"
+      ],
+      "road_length_m": 100.00000000014487,
+      "interior_overlap_fraction": 0.48145937034518527,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_16.jpg"
+    },
+    {
+      "case": 17,
+      "segment_id": "Porto2024:OSM938804307:0",
+      "parent_id": "OSM:938804307",
+      "mapped_label": 0,
+      "rank": 1,
+      "score": 8.365222930908203,
+      "selection_reasons": [
+        "first_five_queue_false_alarms"
+      ],
+      "road_length_m": 66.94035328951703,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 242.8381823286915,
+      "context_observed_fraction": 1.0,
+      "figure": "case_17.jpg"
+    },
+    {
+      "case": 18,
+      "segment_id": "Porto2024:OSM919022135:0",
+      "parent_id": "OSM:919022135",
+      "mapped_label": 0,
+      "rank": 2,
+      "score": 7.914551734924316,
+      "selection_reasons": [
+        "first_five_queue_false_alarms"
+      ],
+      "road_length_m": 99.99999999990982,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 19.286849279901496,
+      "context_observed_fraction": 1.0,
+      "figure": "case_18.jpg"
+    },
+    {
+      "case": 19,
+      "segment_id": "Porto2024:OSM927948768:0",
+      "parent_id": "OSM:927948768",
+      "mapped_label": 0,
+      "rank": 3,
+      "score": 7.00976824760437,
+      "selection_reasons": [
+        "first_five_queue_false_alarms"
+      ],
+      "road_length_m": 76.22960139695385,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 65.43892140771517,
+      "context_observed_fraction": 1.0,
+      "figure": "case_19.jpg"
+    },
+    {
+      "case": 20,
+      "segment_id": "Porto2024:OSM943135358:0",
+      "parent_id": "OSM:943135358",
+      "mapped_label": 0,
+      "rank": 5,
+      "score": 6.382460117340088,
+      "selection_reasons": [
+        "first_five_queue_false_alarms"
+      ],
+      "road_length_m": 67.66000294147503,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 32.4262147736507,
+      "context_observed_fraction": 1.0,
+      "figure": "case_20.jpg"
+    },
+    {
+      "case": 21,
+      "segment_id": "Porto2024:OSM312466794:1",
+      "parent_id": "OSM:312466794",
+      "mapped_label": 0,
+      "rank": 6,
+      "score": 6.184981346130371,
+      "selection_reasons": [
+        "first_five_queue_false_alarms"
+      ],
+      "road_length_m": 14.699208754669623,
+      "interior_overlap_fraction": 0.0,
+      "distance_to_extent_m": 142.9495450798829,
+      "context_observed_fraction": 1.0,
+      "figure": "case_21.jpg"
+    },
+    {
+      "case": 22,
+      "segment_id": "Porto2024:OSM973024682:0",
+      "parent_id": "OSM:973024682",
+      "mapped_label": 1,
+      "rank": 4,
+      "score": 6.999464988708496,
+      "selection_reasons": [
+        "queue_mapped_hit"
+      ],
+      "road_length_m": 77.21512108674195,
+      "interior_overlap_fraction": 0.9641042216093962,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_22.jpg"
+    },
+    {
+      "case": 23,
+      "segment_id": "Porto2024:OSM38224911:4",
+      "parent_id": "OSM:38224911",
+      "mapped_label": 1,
+      "rank": 29,
+      "score": 3.7035982608795166,
+      "selection_reasons": [
+        "highest_or_lowest_ranked_mapped_miss"
+      ],
+      "road_length_m": 99.99999999947403,
+      "interior_overlap_fraction": 0.5556927491076067,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_23.jpg"
+    },
+    {
+      "case": 24,
+      "segment_id": "Porto2024:OSM38224911:7",
+      "parent_id": "OSM:38224911",
+      "mapped_label": 1,
+      "rank": 34,
+      "score": 3.5504446029663086,
+      "selection_reasons": [
+        "highest_or_lowest_ranked_mapped_miss"
+      ],
+      "road_length_m": 100.00000000025454,
+      "interior_overlap_fraction": 0.9247816986586946,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_24.jpg"
+    },
+    {
+      "case": 25,
+      "segment_id": "Porto2024:OSM317885040:1",
+      "parent_id": "OSM:317885040",
+      "mapped_label": 1,
+      "rank": 2745,
+      "score": -10.653097152709961,
+      "selection_reasons": [
+        "highest_or_lowest_ranked_mapped_miss"
+      ],
+      "road_length_m": 11.34910869337454,
+      "interior_overlap_fraction": 1.0,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_25.jpg"
+    },
+    {
+      "case": 26,
+      "segment_id": "Porto2024:OSM927780530:0",
+      "parent_id": "OSM:927780530",
+      "mapped_label": 1,
+      "rank": 2747,
+      "score": -11.805387496948242,
+      "selection_reasons": [
+        "highest_or_lowest_ranked_mapped_miss"
+      ],
+      "road_length_m": 15.119165104973757,
+      "interior_overlap_fraction": 0.8755000196013321,
+      "distance_to_extent_m": 0.0,
+      "context_observed_fraction": 1.0,
+      "figure": "case_26.jpg"
+    }
+  ],
+  "road_shift_5m_changes_label_or_eligibility": 83,
+  "shift_diagnostic_not_new_evaluation": true,
+  "representative_roc_auc": 0.4850791734206667,
+  "mean_logit_positive": -3.1643311656756654,
+  "mean_logit_clear": -2.9678593866288834,
+  "image_time": "2024-05-08T13:24:13Z",
+  "extent_time": "2024-05-08T22:00:00Z",
+  "offset_hours": 8.5964,
+  "observed_tile_crs": [
+    "EPSG:32722",
+    "EPSG:32722"
+  ],
+  "old_result_and_new_checkpoint_files_verified": 4341,
+  "no_fitting_new_predictions_or_label_edits": true
+}
