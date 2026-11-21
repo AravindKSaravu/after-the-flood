@@ -15,7 +15,7 @@ from multievent_train import RoadFocused
 
 def main():
     p=protocol();torch.set_num_threads(4)
-    from rutgers_distinct import parse_submission,parse_recovery,REMOTE
+    from rutgers_distinct import parse_submission,parse_recovery,check_empty_recovery,REMOTE
     assert parse_submission('Slurm site notice\n1359000;ilab\n')=='1359000'
     assert parse_submission('Submitted batch job 1359001\n')=='1359001'
     for response in ['site notice only','1359000\n1359001']:
@@ -24,6 +24,14 @@ def main():
         else:raise AssertionError('Ambiguous/missing submission must fail without resubmitting')
     accounting=f'1359000|flood-distinct-data|{REMOTE}|COMPLETED|0:0\n'
     assert parse_recovery(accounting)=={'data':'1359000'}
+    assert parse_recovery('1358081|flood-data-v2|'+REMOTE+'|COMPLETED|0:0',allow_empty=True)=={}
+    check_empty_recovery('', ['submission.lock','upload_manifest.json'], ['expansion-data-1358081.log'])
+    for queue,files,logs in [(f'1359000|flood-distinct-data|{REMOTE}|PENDING',[],[]),
+                             ('',['train.jsonl'],[]),('',['submission-data.txt'],[]),
+                             ('',[],['distinct-data-1359000.log']),('unexpected response',[],[])]:
+        try:check_empty_recovery(queue,files,logs)
+        except AssertionError:pass
+        else:raise AssertionError('Existing or uncertain submission must prevent a fresh job')
     for response in ['',accounting+accounting,accounting+f'1359002|flood-distinct-test|{REMOTE}|PENDING|0:0']:
         try:parse_recovery(response)
         except AssertionError:pass

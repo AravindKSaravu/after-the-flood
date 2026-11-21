@@ -32,16 +32,18 @@ def parse_submission(output):
     return ids[0]
 
 
-def parse_recovery(output):
+def parse_recovery(output,allow_empty=False):
     jobs={}
     for stage,_,name in STAGES:
         matches=[]
         for line in output.splitlines():
             fields=[v.strip() for v in line.split('|')]
-            if len(fields)>=5 and fields[0].isdigit() and fields[1]==name and fields[2].rstrip('/')==REMOTE:
+            if len(fields)>=5 and fields[0].isdigit() and fields[1]==name:
+                assert fields[2].rstrip('/')==REMOTE,f'Unexpected working directory for {name}: {fields[2]}'
                 matches.append(fields[0])
         assert len(matches)<=1,f'Ambiguous {stage} jobs; inspect accounting without resubmitting: {matches}'
         if matches:jobs[stage]=matches[0]
+    if not jobs and allow_empty:return {}
     assert 'data' in jobs,'No existing data job visible yet; retry recovery after accounting updates. No jobs submitted.'
     seen_missing=False
     for stage,_,_ in STAGES:
@@ -51,8 +53,21 @@ def parse_recovery(output):
     return jobs
 
 
+def check_empty_recovery(queue,work_files,log_files):
+    """Accounting alone is insufficient evidence that submission never happened."""
+    for line in queue.splitlines():
+        fields=[v.strip() for v in line.split('|')]
+        assert len(fields)==4 and fields[0].isdigit(),f'Unrecognized live queue response: {line!r}'
+        assert fields[2].rstrip('/')!=REMOTE and not fields[1].startswith('flood-distinct-'),f'Active project job requires recovery: {line}'
+    output_names={'train.jsonl','validation.jsonl','development_lock.json','selected_checkpoints.json','runs','evaluation','test.jsonl','submission.json'}
+    evidence=output_names.intersection(work_files)
+    evidence.update(n for n in work_files if n.startswith('runtime-') or n.startswith('submission-'))
+    evidence.update(n for n in log_files if n.startswith('distinct-'))
+    assert not evidence,f'Experiment artifacts exist despite empty accounting; inspect without resubmitting: {sorted(evidence)}'
+
+
 def recover_jobs(client,sftp):
-    # Never submit a replacement data job based on an empty accounting response.
+    # An empty accounting response requires live-queue and artifact checks too.
     manifest=read(WORK/'upload_manifest.json')
     with sftp.open(REMOTE_WORK+'/upload_manifest.json','r') as f:assert json.loads(f.read())==manifest
     code='import hashlib,json,pathlib; m=json.load(open("work/distinct_roads/upload_manifest.json")); assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest()==h for n,h in m.items()); print("EXISTING UPLOAD VERIFIED")'
@@ -60,8 +75,16 @@ def recover_jobs(client,sftp):
     created=sftp.stat(REMOTE_WORK+'/submission.lock').st_mtime
     start=(datetime.datetime.fromtimestamp(created,datetime.timezone.utc)-datetime.timedelta(days=1)).strftime('%Y-%m-%d')
     output=command(client,f'sacct -u aks291 -X -S {start} -n -P -o JobIDRaw,JobName%100,WorkDir%200,State,ExitCode')
+    queue=command(client,"squeue -u aks291 -h -o '%i|%j|%Z|%T'")
+    work_files=sftp.listdir(REMOTE_WORK);log_files=sftp.listdir(REMOTE+'/logs')
+    save(WORK/'recovery_diagnostics.json',{'accounting':output,'live_queue':queue,'remote_work_files':work_files,'remote_log_files':log_files})
     print('RECOVERY ACCOUNTING:\n'+output,flush=True)
-    return parse_recovery(output)
+    print('LIVE QUEUE:\n'+(queue or '(empty)'),flush=True)
+    jobs=parse_recovery(output,allow_empty=True)
+    if not jobs:
+        check_empty_recovery(queue,work_files,log_files)
+        print('NO PRIOR SUBMISSION FOUND: accounting, live queue and experiment outputs checked. Submitting the verified experiment.',flush=True)
+    return jobs
 
 
 def command(client,text,timeout=90):
@@ -159,9 +182,11 @@ def run(resume=None,recover=False):
                 if stage in jobs:continue
                 dependency='' if not jobs else '--dependency=afterok:'+list(jobs.values())[-1]+' '
                 raw_path=REMOTE_WORK+'/submission-'+stage+'.txt'
-                submission=f'cd {shlex.quote(REMOTE)} && sbatch --parsable {dependency}{shlex.quote(script)} | tee {shlex.quote(raw_path)}'
+                submission=f'cd {shlex.quote(REMOTE)} && sbatch --parsable {dependency}{shlex.quote(script)} 2>&1 | tee {shlex.quote(raw_path)}'
+                print('SUBMITTING '+stage+': '+submission,flush=True)
                 output=command(client,'bash -o pipefail -c '+shlex.quote(submission))
                 save(WORK/('submission-'+stage+'.json'),{'response':output})
+                print('SLURM RESPONSE:\n'+(output or '(empty)'),flush=True)
                 job=parse_submission(output);jobs[stage]=job
                 with sftp.open(REMOTE_WORK+'/submission.json','w') as f:f.write(json.dumps(jobs))
                 save(state_path,{'jobs':jobs,'state':'SUBMITTED'})
