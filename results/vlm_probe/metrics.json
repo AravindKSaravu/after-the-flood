@@ -1,0 +1,186 @@
+{
+  "area": "germany-east (frozen test)",
+  "eligible": 233,
+  "flooded": 84,
+  "primary_variant_selected_on_validation": "clip_vitb32_post_probe",
+  "test": {
+    "clip_vitb32_zeroshot": {
+      "found": 10,
+      "precision_at_20": 0.5,
+      "recall_at_20": 0.11904761904761904,
+      "average_precision": 0.40374170182145486
+    },
+    "clip_vitb32_post_probe": {
+      "found": 15,
+      "precision_at_20": 0.75,
+      "recall_at_20": 0.17857142857142858,
+      "average_precision": 0.6449833653561491
+    },
+    "clip_vitb32_paired_probe": {
+      "found": 9,
+      "precision_at_20": 0.45,
+      "recall_at_20": 0.10714285714285714,
+      "average_precision": 0.489743344736286
+    },
+    "siglip_vitb16_zeroshot": {
+      "found": 11,
+      "precision_at_20": 0.55,
+      "recall_at_20": 0.13095238095238096,
+      "average_precision": 0.4092558989556163
+    },
+    "siglip_vitb16_post_probe": {
+      "found": 16,
+      "precision_at_20": 0.8,
+      "recall_at_20": 0.19047619047619047,
+      "average_precision": 0.7108915113388555
+    },
+    "siglip_vitb16_paired_probe": {
+      "found": 15,
+      "precision_at_20": 0.75,
+      "recall_at_20": 0.17857142857142858,
+      "average_precision": 0.6354022746088167
+    }
+  },
+  "validation": {
+    "clip_vitb32_zeroshot": {
+      "found": 9,
+      "precision_at_20": 0.45,
+      "recall_at_20": 0.20930232558139536,
+      "average_precision": 0.3933116408884
+    },
+    "clip_vitb32_post_probe": {
+      "found": 17,
+      "precision_at_20": 0.85,
+      "recall_at_20": 0.3953488372093023,
+      "average_precision": 0.6125289232915505
+    },
+    "clip_vitb32_paired_probe": {
+      "found": 4,
+      "precision_at_20": 0.2,
+      "recall_at_20": 0.09302325581395349,
+      "average_precision": 0.28899816961810565
+    },
+    "siglip_vitb16_zeroshot": {
+      "found": 8,
+      "precision_at_20": 0.4,
+      "recall_at_20": 0.18604651162790697,
+      "average_precision": 0.3659484082006884
+    },
+    "siglip_vitb16_post_probe": {
+      "found": 12,
+      "precision_at_20": 0.6,
+      "recall_at_20": 0.27906976744186046,
+      "average_precision": 0.4770463379448109
+    },
+    "siglip_vitb16_paired_probe": {
+      "found": 9,
+      "precision_at_20": 0.45,
+      "recall_at_20": 0.20930232558139536,
+      "average_precision": 0.37404863631452645
+    }
+  },
+  "probe_selection": {
+    "clip_vitb32_post_probe": {
+      "C": 10.0,
+      "validation_ap": 0.6125289232915505,
+      "trials": [
+        {
+          "C": 0.01,
+          "ap": 0.5714087692460692
+        },
+        {
+          "C": 0.1,
+          "ap": 0.5902771490191172
+        },
+        {
+          "C": 1.0,
+          "ap": 0.6076909933120965
+        },
+        {
+          "C": 10.0,
+          "ap": 0.6125289232915505
+        }
+      ]
+    },
+    "clip_vitb32_paired_probe": {
+      "C": 10.0,
+      "validation_ap": 0.28899816961810565,
+      "trials": [
+        {
+          "C": 0.01,
+          "ap": 0.2684890848451129
+        },
+        {
+          "C": 0.1,
+          "ap": 0.2581551572025647
+        },
+        {
+          "C": 1.0,
+          "ap": 0.27846908896615197
+        },
+        {
+          "C": 10.0,
+          "ap": 0.28899816961810565
+        }
+      ]
+    },
+    "siglip_vitb16_post_probe": {
+      "C": 0.1,
+      "validation_ap": 0.4770463379448109,
+      "trials": [
+        {
+          "C": 0.01,
+          "ap": 0.4549331585060098
+        },
+        {
+          "C": 0.1,
+          "ap": 0.4770463379448109
+        },
+        {
+          "C": 1.0,
+          "ap": 0.47152259815243014
+        },
+        {
+          "C": 10.0,
+          "ap": 0.4556800711355296
+        }
+      ]
+    },
+    "siglip_vitb16_paired_probe": {
+      "C": 10.0,
+      "validation_ap": 0.37404863631452645,
+      "trials": [
+        {
+          "C": 0.01,
+          "ap": 0.34300430203230436
+        },
+        {
+          "C": 0.1,
+          "ap": 0.34109237346486465
+        },
+        {
+          "C": 1.0,
+          "ap": 0.36364327522516954
+        },
+        {
+          "C": 10.0,
+          "ap": 0.37404863631452645
+        }
+      ]
+    }
+  },
+  "frozen_reference_found_at_20": {
+    "mobilenet_post_logistic": 15,
+    "image_change": 4,
+    "random_expected": 7.210300429184549
+  },
+  "embedding_seconds": {
+    "clip_vitb32": 47.83346024295315,
+    "siglip_vitb16": 75.35851506295148
+  },
+  "runtime": {
+    "torch": "2.13.0+cu126",
+    "open_clip": "2.32.0",
+    "device": "NVIDIA RTX A4500"
+  }
+}

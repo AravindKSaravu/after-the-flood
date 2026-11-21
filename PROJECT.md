@@ -20,7 +20,7 @@ This project does not compute the fastest rescue route, measure lives saved, est
 | Prospective Greece/Daniel 2023 test | 15 candidates reserved; not independently road-labelled. No model-developer visual inspection or test inference. |
 | New independently verified aerial test event | **Not secured.** The source search is documented; do not claim otherwise. |
 | New Rutgers GPU study | Training-only package prepared and locally verified, **not submitted or scientifically trained**. Go/no-go decision (21 Nov 2026): **no-go** for the registered 12-run comparison; package stays frozen. See [ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md). |
-| Current model improvement claim | None from the new AI-label preparation. Synthetic software checks are not accuracy results. |
+| Current model improvement claim | None from the AI-label preparation. VLM comparison (job 1367532): zero-shot 10–11/20 without labels; VLM probes tie the CNN (15–16/20), not a significant gain. |
 | Historical integrity | 8,231 protected result/checkpoint files matched the current reference at the latest milestone. |
 
 **Current goal (user, 21 Nov 2026):** this is a final deep-learning course project. The bar is a good class presentation: **max 3 slides, 3 minutes**; graded 25 pts by the instructor + 25 pts by an LLM rubric (demo/visualization 10, LLM/GenAI/DL techniques 15, +5 VC/NeurIPS bonus; prompt injection = 0), not solving operational flood response. **Verdict: the existing frozen results are sufficient; stop searching for new data; no new GPU training is required for the presentation.** Story, headline numbers and slide outline: [PRESENTATION_STORY.md](PRESENTATION_STORY.md).
@@ -114,6 +114,7 @@ The following summarizes saved results; consult each report/JSON for precise tar
 | Florence, 66 / 65 | Every compared model 20/20 | Almost all candidates positive; cannot identify a best model. [EVENT_EXPANSION_RESULTS.md](EVENT_EXPANSION_RESULTS.md). |
 | Valencia, 3,966 locations / 61 positive | Focused segment P20 91.7%; distinct-source-road P20 68.3%; matched distinct global 55.0% | Correlated segments inflate segment-level interpretation; use the distinct-road number for the distinct-road question. [VALENCIA_RESULTS.md](VALENCIA_RESULTS.md). |
 | Brazil, 2,747 locations / 1,471 source ways | Validation-selected top2 BCE seeds 1/1/2 in 20: mean 6.7%, below the capped random reference 10.8% | Acquisition/target mismatch and model failure remain. [DISTINCT_ROADS_RESULTS.md](DISTINCT_ROADS_RESULTS.md), [BRAZIL_AUDIT.md](BRAZIL_AUDIT.md). |
+| Germany test, VLM foundation models (job 1367532) | CLIP/SigLIP zero-shot 10/11 in 20 with no labels; linear probes 15/16 (AP 0.65/0.71) vs MobileNet 15 (AP 0.67) | Zero-shot beats change baseline/random; probes tie the CNN (bootstrap CIs include 0). [VLM_RESULTS.md](VLM_RESULTS.md). |
 | Francine, 3,750 images | Frozen: P24.5%, R10.7%, IoU7.8%; tuned: P30.8%, R9.3%, IoU7.5% (three-seed means) | Precision improvement came with worse recall/IoU; no reliable transfer established. [MATCHED_ROADS_RESULTS.md](MATCHED_ROADS_RESULTS.md). |
 
 Metric definitions:
@@ -216,7 +217,7 @@ git status --short
 - `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` cover different software paths. Rerun checks relevant to a change, not every expensive historical experiment. Synthetic checks must remain visibly distinct from scientific training.
 - **Do not run `run.py all` or `run.py evaluate` against the existing results folder.** They are original reproduction commands and can overwrite frozen outputs. A genuinely new run requires isolated work/output locations and an explicit protocol.
 - Existing demo: open `results/demo/index.html` if the ignored export exists, or serve that directory locally. It is an offline saved-ranking/map/evidence demo, not the new pixel model or a live Rutgers monitor. Regenerating the original export also writes evidence; do not do it casually inside frozen namespaces.
-- VLM foundation-model comparison (`vlm_probe.py`, launcher `rutgers_vlm.py`): Slurm job **1367472** submitted 21 Nov 2026 in `/common/users/aks291/after-the-flood/experiments/vlm-probe-722e7ab7dc24`. Recover with the same launcher (it resumes from `work/vlm_probe/ilab-status.json`); never resubmit blindly.
+- VLM foundation-model comparison **completed**: iLab job **1367532** in `/common/users/aks291/after-the-flood/experiments/vlm-probe-data-ddfee60ff27b`; results downloaded to `results/vlm_probe/` (frozen; script refuses overwrite). Earlier jobs 1367472/1367491/1367503/1367514/1367520 failed in setup before any test scoring. iLab notes: the shared interpreter is a venv (bridge its site-packages with a .pth), node /tmp has a ~2 GB per-user quota, and open_clip 2.32 needs transformers<5.
 - Do not assume an old job is still active. Completed known jobs include1357150(multi-event),1358081/1358082(expansion),1362431/1362432/1362433(distinct),1364922/1364923/1365975(matched Francine). Verify relevant live status through the proper launcher/Slurm when needed; never resume one to launch a different experiment.
 
 ## 12. Next actions and user constraints

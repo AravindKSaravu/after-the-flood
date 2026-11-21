@@ -25,11 +25,14 @@ The task: given a budget of **20 road inspections** after a flood, rank known ro
 | Valencia 2024, new event, 3,966 road segments (61 flooded, 1.5%) | **18, 18, 19 /20 (91.7%)** road-focused, 3 seeds | Global-context model 85.0% | 0.31/20 | [VALENCIA_RESULTS.md](VALENCIA_RESULTS.md) |
 | Hurricane Michael 2018, 282 roads (6 flooded; best possible 6/20) | **3, 3, 2 /20** road-focused | Global-context 1, 0, 1 /20 | 0.43/20 | `results/multievent/heldout/metrics.json` |
 
+| Germany test, **vision-language foundation models** (iLab GPU job 1367532) | **CLIP/SigLIP zero-shot, no labels: 10 and 11/20**; CLIP/SigLIP linear probe: **15 and 16/20** (AP 0.65/0.71) | MobileNet original 15/20 (AP 0.67); change baseline 4/20 | 7.2/20 | [VLM_RESULTS.md](VLM_RESULTS.md) |
+
 Points to say out loud:
 
 - Pretrained CNN features beat a hand-crafted change detector **15 vs 4** on the same held-out roads.
 - With no retraining, the Germany-trained model is still **about 3× better than random** on a different continent.
 - Making the model look at the road itself, rather than the whole scene, helped on both new events where it was tested: Valencia 91.7% vs 85.0%, and Michael 2.7 vs 0.7 flooded roads per 20.
+- **Foundation models:** with no flood labels at all, CLIP/SigLIP zero-shot finds 10–11/20, 2.5× the change detector. With a small trained head, VLM features match our CNN (15–16/20). The bootstrap shows a tie, not a significant gain. The gains come from supervision, not from a bigger backbone.
 - Valencia caveat to state honestly: neighbouring segments of one road are correlated. Counting one location per distinct road, the score is **68.3%**, against 55.0% for the matched global model. That is still a large gain over a 1.5% base rate.
 
 ## What did not work (a strip on slide 3, so the results are credible)
@@ -60,7 +63,7 @@ Points to say out loud:
 | Rubric item | What we have | Gap |
 | --- | --- | --- |
 | Demo / visualization (10) | Offline map demo with ranked queue and before/after evidence (`results/demo/`), Valencia queue map, overlays | Put one strong visual on every slide |
-| DL techniques (15) | Pretrained CNN encoders (MobileNetV3, ResNet-34, EfficientNet-B0), U-Net style decoders, GPU fine-tuning, multi-event training, road-focused pooling, ranking losses, held-out transfer tests | **No LLM / vision-language / GenAI component yet.** This is the biggest scoring gap. |
+| DL techniques (15) | Pretrained CNN encoders (MobileNetV3, ResNet-34, EfficientNet-B0), U-Net style decoders, GPU fine-tuning, multi-event training, road-focused pooling, ranking losses, held-out transfer tests, **CLIP/SigLIP vision-language zero-shot and linear probes (done, iLab GPU)** | Closed: the VLM comparison is complete ([VLM_RESULTS.md](VLM_RESULTS.md)) |
 | VC / NeurIPS bonus (+5) | Real disaster use case, transfer evaluation across 6+ events, honest failure audit | Stronger with a foundation-model comparison |
 
 **Recommended single addition: a vision-language foundation-model comparison.**
@@ -81,7 +84,7 @@ Points to say out loud:
 - Small demo screenshot.
 
 **Slide 2: Key result (≈70 s).**
-- Bar chart, Germany held-out roads: pixel-change baseline 4/20, random 7.2/20, our model **15/20** (plus VLM zero-shot/probe bars if run).
+- Bar chart, Germany held-out roads: change baseline 4/20, random 7.2/20, **CLIP/SigLIP zero-shot (no labels) 10/11**, our CNN **15/20**, SigLIP probe **16/20**.
 - Second panel: Louisiana, a new event with no retraining: **12/20 vs 4.1 random (~3×)**.
 - One sentence: pretrained deep features beat a hand-crafted detector 15 vs 4.
 

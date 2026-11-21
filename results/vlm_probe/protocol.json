@@ -1,0 +1,36 @@
+{
+  "question": "VLM zero-shot and linear probe vs frozen MobileNetV3 pipeline, Germany split",
+  "manifest_sha256": "92b7c52b644cf1ae8d07db684bb784ea5a1fa653efff06ff9b8d623b1cb6b461",
+  "models": {
+    "clip_vitb32": [
+      "ViT-B-32",
+      "openai"
+    ],
+    "siglip_vitb16": [
+      "ViT-B-16-SigLIP",
+      "webli"
+    ]
+  },
+  "prompts": {
+    "flooded": [
+      "an aerial photo of a flooded road",
+      "a satellite image of a road covered by flood water",
+      "an overhead view of a street submerged under muddy water"
+    ],
+    "dry": [
+      "an aerial photo of a dry road",
+      "a satellite image of a clear, dry road",
+      "an overhead view of a street with no water on it"
+    ]
+  },
+  "selection": "Primary = linear-probe variant (model x {post, paired}) with the highest validation AP; C grid {0.01,0.1,1,10} chosen on validation AP as in benchmark.fit_head. Zero-shot: mean over a road's after-event crops of cos(image, mean flooded prompt) - cos(image, mean dry prompt); no fitted parameters. All test results reported.",
+  "budget": 20,
+  "seed": 2026,
+  "probe_head": "benchmark.fit_head (PCA64 train-only, StandardScaler, LogisticRegression)",
+  "frozen_reference_found_at_20": {
+    "mobilenet_post_logistic": 15,
+    "image_change": 4,
+    "random_expected": 7.210300429184549
+  },
+  "test_split_touched_only_after_this_file": true
+}
