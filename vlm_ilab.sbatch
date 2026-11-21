@@ -38,7 +38,7 @@ cat "$SCRATCH/constraints.txt"
 grep -q '^torch==' "$SCRATCH/constraints.txt"
 TORCH=$(python -c 'import torch; print(torch.__version__)')
 # transformers + sentencepiece: SigLIP's text tokenizer (CLIP uses open_clip's built-in BPE tokenizer).
-PKGS="open_clip_torch==2.32.0 rasterio==1.5.2 shapely==2.2.0 pyproj==3.8.0 transformers sentencepiece"
+PKGS="open_clip_torch==2.32.0 rasterio==1.5.2 shapely==2.2.0 pyproj==3.8.0 transformers>=4.40,<5 sentencepiece"
 # Guard: abort before downloading anything if pip would replace torch or pull CUDA wheels.
 python -m pip install --dry-run --quiet --report "$SCRATCH/plan.json" -c "$SCRATCH/constraints.txt" $PKGS
 python - "$SCRATCH/plan.json" <<'PY'
