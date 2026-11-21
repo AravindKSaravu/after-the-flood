@@ -23,7 +23,9 @@ This project does not compute the fastest rescue route, measure lives saved, est
 | Current model improvement claim | None from the new AI-label preparation. Synthetic software checks are not accuracy results. |
 | Historical integrity | 8,231 protected result/checkpoint files matched the current reference at the latest milestone. |
 
-The immediate scientific bottleneck is independently verified, acquisition-matched road truth for a new aerial event. The five-image AI validation set is too small and shares annotation bias. More GPU time or a larger encoder alone is not established as the solution.
+**Current goal (user, 21 Nov 2026):** this is a final deep-learning course project. The bar is a good class presentation (the Nov-20 class decks are 1–4 slides: problem, model, headline result vs baseline), not solving operational flood response. **Verdict: the existing frozen results are sufficient; stop searching for new data; no new GPU training is required for the presentation.** Story, headline numbers and slide outline: [PRESENTATION_STORY.md](PRESENTATION_STORY.md).
+
+Research-only note (not needed for the course): the immediate scientific bottleneck is independently verified, acquisition-matched road truth for a new aerial event. The five-image AI validation set is too small and shares annotation bias. More GPU time or a larger encoder alone is not established as the solution.
 
 Current detailed handoff: [ROBUST_GPU_PREPARATION.md](ROBUST_GPU_PREPARATION.md). Go/no-go decision and re-entry criteria: [ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md) (evidence: `robust_go_no_go.py` -> `results/robust_roads/go_no_go/evidence.json`). Source-search status: [NEW_AERIAL_TEST_SEARCH.md](NEW_AERIAL_TEST_SEARCH.md).
 
@@ -218,6 +220,7 @@ git status --short
 
 ## 12. Next actions and user constraints
 
+0. **Course priority:** build the presentation from [PRESENTATION_STORY.md](PRESENTATION_STORY.md). Items 2–5 below are optional research extensions, not course requirements.
 1. Check current files/status against this handoff. Preserve all historical hashes and the AI-v3/protocol locks.
 2. Secure independent acquisition-matched aerial road labels on a genuinely new event. The reserved Greece packet is a possible reviewer handoff, not qualified truth. Record review provenance, uncertainty, event independence, positive/clear support and exclusions before scoring. The source may fail feasibility; do not invent roads to pass a gate.
 3. **Decided: no-go** for the sparse AI-only study as registered ([ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md)). Every validation image is single-class (2 flooded / 3 clear regions), so whole-image guessing reaches macro IoU 1.0 and predicting all-flooded reaches 0.50. Next: build a successor development set meeting criteria A–C there (≥3 events, ≥30 flooded and ≥30 clear regions, mixed-class images, independent labels), or register a legacy+AI-v3 arm with a role/target-semantic audit, then a new `gpu_v3/` protocol. Keep `gpu_v2/` frozen.
