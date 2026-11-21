@@ -37,7 +37,8 @@ PY
 cat "$SCRATCH/constraints.txt"
 grep -q '^torch==' "$SCRATCH/constraints.txt"
 TORCH=$(python -c 'import torch; print(torch.__version__)')
-PKGS="open_clip_torch==2.32.0 rasterio==1.5.2 shapely==2.2.0 pyproj==3.8.0"
+# transformers + sentencepiece: SigLIP's text tokenizer (CLIP uses open_clip's built-in BPE tokenizer).
+PKGS="open_clip_torch==2.32.0 rasterio==1.5.2 shapely==2.2.0 pyproj==3.8.0 transformers sentencepiece"
 # Guard: abort before downloading anything if pip would replace torch or pull CUDA wheels.
 python -m pip install --dry-run --quiet --report "$SCRATCH/plan.json" -c "$SCRATCH/constraints.txt" $PKGS
 python - "$SCRATCH/plan.json" <<'PY'
@@ -48,7 +49,7 @@ bad = [n for n in names if n in ('torch', 'torchvision', 'numpy') or n.startswit
 assert not bad, f'refusing to install heavy/conflicting packages: {bad}'
 PY
 python -m pip install --quiet -c "$SCRATCH/constraints.txt" $PKGS
-python -c "import torch, open_clip, sklearn; assert torch.__version__ == '$TORCH'; assert torch.cuda.is_available(); print('torch', torch.__version__, 'open_clip', open_clip.__version__, torch.cuda.get_device_name(0))"
+python -c "import torch, open_clip, sklearn, transformers; print('transformers', transformers.__version__); assert torch.__version__ == '$TORCH'; assert torch.cuda.is_available(); print('torch', torch.__version__, 'open_clip', open_clip.__version__, torch.cuda.get_device_name(0))"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 python vlm_probe.py --threads 4
 echo VLM_PROBE_DONE
