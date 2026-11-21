@@ -20,8 +20,8 @@
     "distinct_train_ilab.sbatch": "f1351a7cea269327f90110cc1dd72e80ee0d6a6869b1ad2257ae0fca5e755c41",
     "distinct_test_ilab.sbatch": "02168b6ff4961eeb7f2b13c42c9c7bf0aff527fb50390f8a846089d35017951c",
     "analyze_distinct.py": "d420bb013a5e30a42e7e8a0c1d9df27a353cb07fa4f424973ce69c511f77f658",
-    "rutgers_distinct.py": "d4c1133d02dd177cde87606449d620fd537122a01fac7df236af0a4860918391",
-    "test_distinct.py": "58ef236ff0161f100607f7c2a920b4b8078639830b3e777ae1be029987005349"
+    "rutgers_distinct.py": "34b469ba8d08534c70902d1913b8601326a0fb6397dc98e0a2021f8adb3a9960",
+    "test_distinct.py": "8deb872e671d269ab6c135b4d282e460ea4786310814a2ec4dabf84ef21ce7f9"
   },
   "all_three_train_validate_checkpoint_paths_on_train_partition_only": true,
   "GPU_training_performed": false,

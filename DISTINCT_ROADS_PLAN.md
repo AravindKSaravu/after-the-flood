@@ -2,6 +2,8 @@
 
 Status: **registered, locally verified and packaged; awaiting Rutgers login.** No experiment GPU training or new-event inference has run. Small CPU smoke checks used only Germany's original training partition.
 
+Submission update: the upload was verified on Rutgers, but the launcher failed parsing the first Slurm response before saving its job ID. Use `rutgers_distinct.py --recover-submission`, not a fresh submission. It verifies the uploaded bytes, recovers the uniquely matching data job, and submits only missing dependent stages. Empty or ambiguous accounting responses stop recovery. No GPU/test job has yet been confirmed. The corrected launcher persists raw submission responses for further recovery.
+
 The objective is the precision of a queue containing one checked location from each of twenty different source roads. Sort locations by score and retain only the first location per source way. Count that selected location's label; do not credit flooding elsewhere along its parent road. Source ways can still be portions of the same named street.
 
 ## Data and preservation

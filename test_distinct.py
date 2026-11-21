@@ -15,6 +15,19 @@ from multievent_train import RoadFocused
 
 def main():
     p=protocol();torch.set_num_threads(4)
+    from rutgers_distinct import parse_submission,parse_recovery,REMOTE
+    assert parse_submission('Slurm site notice\n1359000;ilab\n')=='1359000'
+    assert parse_submission('Submitted batch job 1359001\n')=='1359001'
+    for response in ['site notice only','1359000\n1359001']:
+        try:parse_submission(response)
+        except RuntimeError:pass
+        else:raise AssertionError('Ambiguous/missing submission must fail without resubmitting')
+    accounting=f'1359000|flood-distinct-data|{REMOTE}|COMPLETED|0:0\n'
+    assert parse_recovery(accounting)=={'data':'1359000'}
+    for response in ['',accounting+accounting,accounting+f'1359002|flood-distinct-test|{REMOTE}|PENDING|0:0']:
+        try:parse_recovery(response)
+        except AssertionError:pass
+        else:raise AssertionError('Ambiguous/empty/broken dependency recovery must refuse submissions')
     logits=torch.tensor([[4.,-4.,-4.,-4.],[-2.,999.,999.,999.]],requires_grad=True)
     valid=torch.tensor([[1,1,1,1],[1,0,0,0]],dtype=torch.bool)
     assert pool_logits(logits,valid,'mean_bce').tolist()==[-2.,-2.]

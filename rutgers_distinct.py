@@ -2,6 +2,8 @@
 import argparse
 import getpass
 import json
+import re
+import datetime
 from pathlib import Path,PurePosixPath
 import shlex
 import tarfile
@@ -16,6 +18,50 @@ REMOTE='/common/users/aks291/after-the-flood'
 REMOTE_WORK=REMOTE+'/work/distinct_roads'
 CODE=['distinct_common.py','distinct_inventory.py','distinct_data.py','distinct_porto.py','distinct_train.py',
       'distinct_evaluate.py','distinct_runtime.py','distinct_data_ilab.sbatch','distinct_train_ilab.sbatch','distinct_test_ilab.sbatch']
+STAGES=[('data','distinct_data_ilab.sbatch','flood-distinct-data'),
+        ('train','distinct_train_ilab.sbatch','flood-distinct-gpu'),
+        ('test','distinct_test_ilab.sbatch','flood-distinct-test')]
+
+
+def parse_submission(output):
+    ids=[]
+    for line in output.splitlines():
+        match=re.fullmatch(r'(?:Submitted batch job )?(\d+)(?:;[\w.-]+)?',line.strip())
+        if match:ids.append(match[1])
+    if len(ids)!=1:raise RuntimeError('Cannot uniquely parse Slurm submission; do not resubmit. Raw response: '+repr(output))
+    return ids[0]
+
+
+def parse_recovery(output):
+    jobs={}
+    for stage,_,name in STAGES:
+        matches=[]
+        for line in output.splitlines():
+            fields=[v.strip() for v in line.split('|')]
+            if len(fields)>=5 and fields[0].isdigit() and fields[1]==name and fields[2].rstrip('/')==REMOTE:
+                matches.append(fields[0])
+        assert len(matches)<=1,f'Ambiguous {stage} jobs; inspect accounting without resubmitting: {matches}'
+        if matches:jobs[stage]=matches[0]
+    assert 'data' in jobs,'No existing data job visible yet; retry recovery after accounting updates. No jobs submitted.'
+    seen_missing=False
+    for stage,_,_ in STAGES:
+        if stage not in jobs:seen_missing=True
+        else:assert not seen_missing,'Incomplete dependency chain; inspect before submitting'
+    print(json.dumps({'recovered_jobs':jobs}),flush=True)
+    return jobs
+
+
+def recover_jobs(client,sftp):
+    # Never submit a replacement data job based on an empty accounting response.
+    manifest=read(WORK/'upload_manifest.json')
+    with sftp.open(REMOTE_WORK+'/upload_manifest.json','r') as f:assert json.loads(f.read())==manifest
+    code='import hashlib,json,pathlib; m=json.load(open("work/distinct_roads/upload_manifest.json")); assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest()==h for n,h in m.items()); print("EXISTING UPLOAD VERIFIED")'
+    print(command(client,f'cd {shlex.quote(REMOTE)} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
+    created=sftp.stat(REMOTE_WORK+'/submission.lock').st_mtime
+    start=(datetime.datetime.fromtimestamp(created,datetime.timezone.utc)-datetime.timedelta(days=1)).strftime('%Y-%m-%d')
+    output=command(client,f'sacct -u aks291 -X -S {start} -n -P -o JobIDRaw,JobName%100,WorkDir%200,State,ExitCode')
+    print('RECOVERY ACCOUNTING:\n'+output,flush=True)
+    return parse_recovery(output)
 
 
 def command(client,text,timeout=90):
@@ -89,14 +135,16 @@ def download(sftp,train_job):
     return destination
 
 
-def run(resume=None):
+def run(resume=None,recover=False):
     client=None;jobs={};state_path=WORK/'status.json'
     try:
-        archive=None if resume else package()
+        archive=None if resume or recover else package()
         client=connect();sftp=client.open_sftp()
         if resume:
             assert all(str(v).isdigit() for v in resume)
             jobs=dict(zip(['data','train','test'],map(str,resume)))
+        elif recover:
+            jobs=recover_jobs(client,sftp)
         else:
             command(client,f'mkdir -p {shlex.quote(REMOTE_WORK)} {shlex.quote(REMOTE+"/logs")}')
             command(client,f'test ! -e {shlex.quote(REMOTE_WORK+"/selected_checkpoints.json")} && test ! -e {shlex.quote(REMOTE_WORK+"/runs")} && mkdir {shlex.quote(REMOTE_WORK+"/submission.lock")}')
@@ -106,10 +154,15 @@ def run(resume=None):
             command(client,f'cd {shlex.quote(REMOTE)} && tar -xzf {shlex.quote(remote_archive)}');sftp.remove(remote_archive)
             code='import hashlib,json,pathlib; m=json.load(open("work/distinct_roads/upload_manifest.json")); assert all(hashlib.file_digest(pathlib.Path(n).open("rb"),"sha256").hexdigest()==h for n,h in m.items()); print("UPLOAD VERIFIED")'
             print(command(client,f'cd {shlex.quote(REMOTE)} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'),flush=True)
-            for stage,script in [('data','distinct_data_ilab.sbatch'),('train','distinct_train_ilab.sbatch'),('test','distinct_test_ilab.sbatch')]:
+        if not resume:
+            for stage,script,_ in STAGES:
+                if stage in jobs:continue
                 dependency='' if not jobs else '--dependency=afterok:'+list(jobs.values())[-1]+' '
-                job=command(client,f'cd {shlex.quote(REMOTE)} && sbatch --parsable {dependency}{shlex.quote(script)}').split(';')[0]
-                assert job.isdigit();jobs[stage]=job
+                raw_path=REMOTE_WORK+'/submission-'+stage+'.txt'
+                submission=f'cd {shlex.quote(REMOTE)} && sbatch --parsable {dependency}{shlex.quote(script)} | tee {shlex.quote(raw_path)}'
+                output=command(client,'bash -o pipefail -c '+shlex.quote(submission))
+                save(WORK/('submission-'+stage+'.json'),{'response':output})
+                job=parse_submission(output);jobs[stage]=job
                 with sftp.open(REMOTE_WORK+'/submission.json','w') as f:f.write(json.dumps(jobs))
                 save(state_path,{'jobs':jobs,'state':'SUBMITTED'})
                 print(json.dumps({'stage':stage,'job':job,'state':'SUBMITTED'}),flush=True)
@@ -147,6 +200,7 @@ def run(resume=None):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--package-only',action='store_true');parser.add_argument('--resume',nargs=3,metavar=('DATA_JOB','TRAIN_JOB','TEST_JOB'));args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--package-only',action='store_true');parser.add_argument('--resume',nargs=3,metavar=('DATA_JOB','TRAIN_JOB','TEST_JOB'));parser.add_argument('--recover-submission',action='store_true');args=parser.parse_args()
+    assert not (args.resume and args.recover_submission)
     if args.package_only:package()
-    else:run(args.resume)
+    else:run(args.resume,args.recover_submission)
