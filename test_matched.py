@@ -8,6 +8,9 @@ import py_compile
 import shutil
 import io
 import json
+import hashlib
+import urllib.error
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
@@ -18,7 +21,7 @@ from shapely.strtree import STRtree
 import torch
 
 from matched_common import ROOT,SPEC,WORK,read,save,sha,rows,protocol,historical,histogram,metrics,choose_threshold,epoch_key,write_rows,historical_digest_ok,REMOTE_ADMIN_VERSIONS
-from matched_data import palette_target,scene_affine,original_road_target
+from matched_data import palette_target,scene_affine,original_road_target,download_range,download_jiujiang,data_retry_reason
 from matched_model import RoadPixels,road_loss
 from matched_test import road_target,probabilities
 from matched_train import Cache,train_one,state_hash,family_selection
@@ -81,6 +84,31 @@ def run():
     save_submission(sftp,{'data':'126'},'attempts/retry-123')
     assert read_submission(sftp)==({'data':'126'},'attempts/retry-123')
     checks['exact_archived_admin_version_only_and_failed_preflight_retry_guards']=True
+    assert data_retry_reason('download_jiujiang HTTP Error 504: Gateway Time-out')=='jiujiang_gateway_timeout'
+    rejected(lambda:data_retry_reason('model training failed'))
+    with tempfile.TemporaryDirectory(prefix='matched-download-test-') as scratch:
+        raw=Path(scratch);parts=raw/'download_parts';parts.mkdir()
+        blob=b'fixture-data'*800000;size=len(blob);cached=blob[:8*1024**2]
+        (parts/'00000.part').write_bytes(cached);save(parts/'00000.json',{'sha256':sha(parts/'00000.part')})
+        calls=[]
+        class Response(io.BytesIO):
+            status=206
+            def __init__(self,start,end):
+                super().__init__(blob[start:end+1]);self.headers={'Content-Range':f'bytes {start}-{end}/{size}'}
+        def open_range(request,timeout):
+            start,end=map(int,request.get_header('Range').removeprefix('bytes=').split('-'));calls.append((start,end))
+            if len(calls)==1:raise urllib.error.HTTPError(request.full_url,504,'Gateway Time-out',{},None)
+            assert start>=8*1024**2 and end-start+1<=1024**2
+            return Response(start,end)
+        fixture={'jiujiang':{'url':'https://example.invalid/test','archive':{'size':size,'md5':hashlib.md5(blob).hexdigest()}}}
+        with patch('matched_data.RAW',raw),patch('matched_data.protocol',return_value=fixture),patch('matched_data.urllib.request.urlopen',side_effect=open_range),patch('matched_data.time.sleep'):
+            result=download_jiujiang();assert result.read_bytes()==blob and len(calls)==3
+            previous=len(calls);assert download_jiujiang()==result and len(calls)==previous
+        def denied(request,timeout):raise urllib.error.HTTPError(request.full_url,403,'Forbidden',{},None)
+        try:download_range('https://example.invalid/test',0,1,2,opener=denied,sleep=lambda _:None)
+        except urllib.error.HTTPError as error:assert error.code==403
+        else:raise AssertionError('Authorization failure incorrectly accepted')
+    checks['gateway_504_retries_small_ranges_existing_chunk_resume_and_final_archive_checksum']=True
 
     palette=np.array(p['jiujiang']['all_rgb_colors'],np.uint8)[None]
     target=palette_target(palette)

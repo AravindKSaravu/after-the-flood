@@ -8,6 +8,8 @@ import math
 from pathlib import Path
 import time
 import urllib.request
+import urllib.error
+import http.client
 import zipfile
 
 from affine import Affine
@@ -129,6 +131,34 @@ def crasar_development(metadata_only=False):
     return output
 
 
+def download_range(url,start,end,size,opener=None,sleep=None):
+    opener=opener or urllib.request.urlopen;sleep=sleep or time.sleep
+    for attempt in range(8):
+        try:
+            request=urllib.request.Request(url,headers={'Range':f'bytes={start}-{end}'})
+            with opener(request,timeout=120) as response:
+                assert response.status==206 and response.headers['Content-Range']==f'bytes {start}-{end}/{size}'
+                payload=response.read(end-start+2)
+            assert len(payload)==end-start+1,'Incomplete source range'
+            return payload
+        except (urllib.error.URLError,TimeoutError,OSError,http.client.HTTPException) as error:
+            if isinstance(error,urllib.error.HTTPError) and error.code not in [408,429,500,502,503,504]:raise
+            if attempt==7:raise
+            delay=min(60,5*2**attempt)
+            if isinstance(error,urllib.error.HTTPError):
+                value=error.headers.get('Retry-After','') if error.headers else ''
+                if value.isdigit():delay=max(delay,int(value))
+            print({'jiujiang_range_retry':attempt+1,'start':start,'end':end,'reason':str(error),'wait_seconds':delay},flush=True)
+            sleep(delay)
+
+
+def data_retry_reason(log):
+    if 'AssertionError: results/distinct_roads/implementation_verification.json' in log:return 'known_administrative_preflight'
+    if 'download_jiujiang' in log and 'HTTP Error 504: Gateway Time-out' in log:
+        return 'jiujiang_gateway_timeout'
+    raise AssertionError('Unexpected data failure; inspect before retry')
+
+
 def download_jiujiang():
     p=protocol()['jiujiang'];path=RAW/'UAVflood.zip';RAW.mkdir(parents=True,exist_ok=True)
     def valid():
@@ -140,21 +170,27 @@ def download_jiujiang():
     def fetch(index):
         start=index*chunk;end=min(size,start+chunk)-1;target=parts/f'{index:05d}.part';proof=parts/f'{index:05d}.json'
         if target.exists() and proof.exists() and sha(target)==read(proof)['sha256'] and target.stat().st_size==end-start+1:return
-        for attempt in range(3):
-            try:
-                request=urllib.request.Request(p['url'],headers={'Range':f'bytes={start}-{end}'})
-                with urllib.request.urlopen(request,timeout=120) as response:
-                    assert response.status==206 and response.headers['Content-Range']==f'bytes {start}-{end}/{size}'
-                    payload=response.read(end-start+2)
-                assert len(payload)==end-start+1;target.write_bytes(payload);save(proof,{'sha256':sha(target)});return
-            except Exception:
-                if attempt==2:raise
-                time.sleep(5*(attempt+1))
+        # Retain the previous 8MiB layout, but request/resume 1MiB ranges to reduce gateway load.
+        pieces=[]
+        for position in range(start,end+1,1024**2):
+            stop=min(end,position+1024**2-1);piece=parts/f'range-{position}-{stop}.part';receipt=piece.with_suffix('.json')
+            if not (piece.exists() and receipt.exists() and piece.stat().st_size==stop-position+1 and sha(piece)==read(receipt)['sha256']):
+                payload=download_range(p['url'],position,stop,size)
+                temporary=piece.with_suffix('.partial');temporary.write_bytes(payload);temporary.replace(piece)
+                save(receipt,{'sha256':sha(piece)})
+            pieces.append(piece)
+        temporary=target.with_suffix('.partial')
+        with temporary.open('wb') as output:
+            for piece in pieces:output.write(piece.read_bytes())
+        assert temporary.stat().st_size==end-start+1;temporary.replace(target);save(proof,{'sha256':sha(target)})
     count=math.ceil(size/chunk)
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for done,future in enumerate(as_completed([pool.submit(fetch,i) for i in range(count)]),1):
+    pool=ThreadPoolExecutor(max_workers=2);futures=[pool.submit(fetch,i) for i in range(count)]
+    try:
+        for done,future in enumerate(as_completed(futures),1):
             future.result()
             if done%16==0:print({'jiujiang_download_chunks':done,'total':count},flush=True)
+    finally:
+        pool.shutdown(wait=True,cancel_futures=True)
     temp=path.with_suffix('.partial')
     with temp.open('wb') as out:
         for i in range(count):

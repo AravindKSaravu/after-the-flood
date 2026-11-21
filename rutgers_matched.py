@@ -126,12 +126,13 @@ def save_submission(sftp,jobs,directory):
 
 
 def retry_data(client,sftp,archive):
-    old,_=read_submission(sftp)
+    old,old_directory=read_submission(sftp)
     assert set(old)=={'data','train','test'} and all(v.isdigit() for v in old.values())
     states={stage:command(client,f'sacct -j {job} -X -n -o State%40,ExitCode') for stage,job in old.items()}
     validate_data_retry(states)
-    log=command(client,f'tail -n 50 {REMOTE}/logs/matched-data-{old["data"]}.log')
-    assert 'AssertionError: results/distinct_roads/implementation_verification.json' in log,'Unexpected failure; do not blindly retry'
+    log=command(client,f'tail -n 120 {REMOTE}/logs/matched-data-{old["data"]}.log')
+    from matched_data import data_retry_reason
+    reason=data_retry_reason(log)
     command(client,f'test ! -e {REMOTE_WORK}/train.jsonl && test ! -e {REMOTE_WORK}/validation.jsonl && test ! -e {REMOTE_WORK}/test.jsonl && test ! -e {REMOTE_WORK}/runs && test ! -e {REMOTE_WORK}/selected_checkpoints.json')
     # Confirm the diagnosis against the exact old upload; never alter that historical file.
     digest=command(client,f'sha256sum {REMOTE}/results/distinct_roads/implementation_verification.json').split()[0]
@@ -140,10 +141,11 @@ def retry_data(client,sftp,archive):
     history=REMOTE_WORK+'/attempts/'+old['data'];command(client,'mkdir -p '+history)
     save(WORK/('failed-attempt-'+old['data']+'.json'),{'jobs':old,'states':states,'log':log,'known_admin_sha256':digest})
     for name in ['submission.json','submission-data.txt','submission-train.txt','submission-test.txt','upload_manifest.json']:
-        with sftp.open(REMOTE_WORK+'/'+name,'rb') as f:payload=f.read()
+        directory=(old_directory+'/' if old_directory else '') if name.startswith('submission-') else ''
+        with sftp.open(REMOTE_WORK+'/'+directory+name,'rb') as f:payload=f.read()
         with sftp.open(history+'/'+name,'wb') as f:f.write(payload)
     with sftp.open(history+'/diagnosis.json','w') as f:
-        f.write(json.dumps({'jobs':old,'states':states,'known_admin_sha256':digest,'old_evaluations_modified':False}))
+        f.write(json.dumps({'jobs':old,'states':states,'known_admin_sha256':digest,'failure':reason,'old_evaluations_modified':False}))
     for stage in ['train','test']:
         if scheduler_state(states[stage])=='PENDING':command(client,'scancel '+old[stage])
     sftp.put(str(archive),REMOTE_WORK+'/retry-upload.tar.gz')

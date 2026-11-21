@@ -3,6 +3,7 @@
   "checks": {
     "metrics_thresholds_bitpacking_and_submission_recovery": true,
     "exact_archived_admin_version_only_and_failed_preflight_retry_guards": true,
+    "gateway_504_retries_small_ranges_existing_chunk_resume_and_final_archive_checksum": true,
     "explicit_publisher_palette_and_ignore_semantics": true,
     "native_crasar_grid_masks_checked": 32,
     "native_affine_residual_m": 2.01792621040273e-08,
@@ -15,7 +16,7 @@
   "source_sha256": {
     "matched_common.py": "c4b2198a344fd2ddd83534ee71af126d0504b11d9655622c8055013f4cdccd0f",
     "matched_model.py": "dd3a96610cd511894d692b0b47c6dd86bd7aa3bdde827418152bfc0f426c0fb9",
-    "matched_data.py": "e9c03beb66ea014553e24f56aa270c51c23aec73096290afc2c6527a08f7faa5",
+    "matched_data.py": "729367b1ced40ff41c9e0f6ed013f74f5b6ebab95b85deb26d88c4f3ca013387",
     "matched_train.py": "cddcb097fb2bf194aa5c83176b4ef60bc33707e1f30344e66b63a7e1a5fcb329",
     "matched_test.py": "2b3673f41ea9db001fd80ce92494a60b1b86b55a94a93f1aee41d870ed66e13d",
     "matched_runtime.py": "08cfcffaf7ba87b479e8577e7e78f4df47a6ef92e9b6c11f800a4e741373d89c",
@@ -23,8 +24,8 @@
     "matched_train_ilab.sbatch": "264bad44f1445dc4473059c6b98b01c00802f3a7a7f19a3add014bcf443e9d1c",
     "matched_test_ilab.sbatch": "088785b5d4561218665fa69712c3d67b84234c6dc163e211f7ecbda730f24e15",
     "analyze_matched.py": "80332377e818ce16a30f4401c7667a9cfe20e9cd13ae7a3dbe4b20b948391502",
-    "rutgers_matched.py": "903b5a1610db7c982fbcec65fd486c5381ee6caa4140a0833d98083ec596d99f",
-    "test_matched.py": "59d8f8d1c0bdc01c80314edd9770c02106c9ef7d79f96e1eacc7048fd0a02ff7",
+    "rutgers_matched.py": "9d23df5daa9359f77186937bbe4f0010e8b85c6fdad21ed6d7c1c6e2850cc6cd",
+    "test_matched.py": "c6a4707ed36431a8bb0b3af69e8f7777b2d7e7751f1805807d7678d636c1118d",
     "matched_sources.py": "5592feda8c12947703e4e567216ef75d7f6b08d9fc47fadda30043d50ad45efd",
     "matched_register.py": "3439922b8390d9f844befe52131ea984ba32aaf816ef3e3092f447ba712989f2",
     "matched_qa.py": "87a57995908b80ad6f9586eb0ef39e7ee4d78fede5a358ed6d71b1304bc35cc5"
