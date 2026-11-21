@@ -1,9 +1,12 @@
 """One new Francine event test, after validation-selected checkpoints are locked."""
-from concurrent.futures import ThreadPoolExecutor,as_completed
 import hashlib
 import json
 from pathlib import Path
 import urllib.request
+import urllib.error
+import http.client
+import time
+from email.utils import parsedate_to_datetime
 
 import numpy as np
 from PIL import Image,ImageDraw
@@ -25,17 +28,28 @@ def download(record,source):
     if provider_valid(path,record):return path
     assert not path.exists(),f'Existing source changed; inspect: {path}'
     url=f'https://huggingface.co/datasets/{source["dataset"]}/resolve/{source["revision"]}/{record["path"]}'
-    import time
-    for attempt in range(3):
+    for attempt in range(12):
         try:
             temporary=path.with_suffix(path.suffix+'.partial')
             with urllib.request.urlopen(url,timeout=120) as response,temporary.open('wb') as output:
                 import shutil
                 shutil.copyfileobj(response,output,1024**2)
-            assert provider_valid(temporary,record);temporary.replace(path);return path
-        except Exception:
-            if attempt==2:raise
-            time.sleep(5*(attempt+1))
+            assert provider_valid(temporary,record);temporary.replace(path)
+            time.sleep(2) # Pace new requests; verified cached files return without network or delay.
+            return path
+        except (urllib.error.URLError,TimeoutError,OSError,http.client.HTTPException) as error:
+            if isinstance(error,urllib.error.HTTPError) and error.code not in [408,429,500,502,503,504]:raise
+            if attempt==11:raise
+            delay=min(900,10*2**attempt)
+            if isinstance(error,urllib.error.HTTPError):
+                if error.code==429:delay=max(120,delay)
+                value=error.headers.get('Retry-After','') if error.headers else ''
+                if value.isdigit():delay=max(delay,int(value))
+                elif value:
+                    try:delay=max(delay,parsedate_to_datetime(value).timestamp()-time.time())
+                    except (ValueError,TypeError,OverflowError):pass
+            print({'francine_download_retry':attempt+1,'file':record['path'],'wait_seconds':delay,'reason':str(error)},flush=True)
+            time.sleep(delay)
 
 
 def road_target(array):
@@ -51,10 +65,12 @@ def prepare():
     for r in selected.values():assert sha(ROOT/r['path'])==r['sha256']
     assert not (WORK/'test.jsonl').exists()
     source=read(SPEC/'fwisd_files.json');records=[r[k] for r in source['pairs'] for k in ['image','labels']]
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for i,future in enumerate(as_completed([pool.submit(download,r,source) for r in records]),1):
-            future.result()
-            if i%400==0:print({'francine_source_files':i,'total':len(records)},flush=True)
+    cached=sum(provider_valid(RAW/'FWISD'/r['path'],r) for r in records)
+    print({'francine_verified_cached_files':cached,'remaining_to_download':len(records)-cached,'total':len(records)},flush=True)
+    # A single paced downloader shares rate-limit cooldown across the entire job.
+    for i,record in enumerate(records,1):
+        download(record,source)
+        if i%100==0:print({'francine_source_files':i,'total':len(records)},flush=True)
     data=[];duplicates=0;seen={};positive_images=0
     for pair in source['pairs']:
         image=RAW/'FWISD'/pair['image']['path'];labels=RAW/'FWISD'/pair['labels']['path']

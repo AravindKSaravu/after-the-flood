@@ -26,7 +26,7 @@ from matched_model import RoadPixels,road_loss
 from matched_test import road_target,probabilities
 from matched_train import Cache,train_one,state_hash,family_selection
 from analyze_matched import measured,counts,threshold_from_hist
-from rutgers_matched import parse_submission,validate_member,validate_data_retry,read_submission,save_submission,REMOTE_WORK
+from rutgers_matched import parse_submission,validate_member,validate_data_retry,read_submission,save_submission,REMOTE_WORK,validate_test_retry,retry_test
 
 
 def rejected(fn):
@@ -70,6 +70,7 @@ def run():
         def __init__(self):self.files={}
         def open(self,name,mode):
             owner=self
+            if 'r' in mode and name not in self.files:raise FileNotFoundError(name)
             class Handle(io.BytesIO):
                 def write(self,payload):return super().write(payload.encode() if isinstance(payload,str) else payload)
                 def close(self):
@@ -77,6 +78,7 @@ def run():
                     super().close()
             return Handle(self.files.get(name,b''))
         def posix_rename(self,source,destination):self.files[destination]=self.files.pop(source)
+        def put(self,source,destination):self.files[destination]=Path(source).read_bytes()
     sftp=MockSFTP();old={'data':'123','train':'124','test':'125'}
     sftp.files[REMOTE_WORK+'/submission.json']=json.dumps(old).encode()
     assert read_submission(sftp)==(old,'')
@@ -109,6 +111,48 @@ def run():
         except urllib.error.HTTPError as error:assert error.code==403
         else:raise AssertionError('Authorization failure incorrectly accepted')
     checks['gateway_504_retries_small_ranges_existing_chunk_resume_and_final_archive_checksum']=True
+    test_states={'data':'COMPLETED 0:0','train':'COMPLETED 0:0','test':'FAILED 1:0'}
+    test_log='matched_test.py prepare download HTTP Error 429: Too Many Requests'
+    validate_test_retry(test_states,test_log)
+    rejected(lambda:validate_test_retry({**test_states,'train':'RUNNING 0:0'},test_log))
+    rejected(lambda:validate_test_retry({**test_states,'test':'COMPLETED 0:0'},test_log))
+    rejected(lambda:validate_test_retry(test_states,'unrecognized evaluation failure'))
+    save_submission(sftp,{'data':'123','train':'124'},'attempts/test-retry-125')
+    assert read_submission(sftp)==({'data':'123','train':'124'},'attempts/test-retry-125')
+    from matched_test import download as test_download
+    with tempfile.TemporaryDirectory(prefix='matched-test-http-fixture-') as scratch:
+        payload=b'synthetic transport fixture; no event imagery';record={'path':'fixture.png','size':len(payload),'lfs':{'oid':hashlib.sha256(payload).hexdigest()}}
+        attempts=[];delays=[]
+        def limited(url,timeout):
+            attempts.append(url)
+            if len(attempts)==1:raise urllib.error.HTTPError(url,429,'Too Many Requests',{'Retry-After':'181'},None)
+            return io.BytesIO(payload)
+        with patch('matched_test.RAW',Path(scratch)),patch('matched_test.urllib.request.urlopen',side_effect=limited),patch('matched_test.time.sleep',side_effect=delays.append):
+            output=test_download(record,{'dataset':'fixture','revision':'frozen'})
+            assert output.read_bytes()==payload and len(attempts)==2 and delays==[181,2]
+            assert test_download(record,{'dataset':'fixture','revision':'frozen'})==output and len(attempts)==2
+    checks['test_only_recovery_guards_and_http429_retryafter_verified_cache_reuse']=True
+    with tempfile.TemporaryDirectory(prefix='matched-retry-test-') as scratch:
+        sftp=MockSFTP();old={'data':'999001','train':'999002','test':'999003'};directory='attempts/retry-999000'
+        save_submission(sftp,old,directory)
+        sftp.files[REMOTE_WORK+'/'+directory+'/submission-test.txt']=b'999003\n'
+        sftp.files[REMOTE_WORK+'/upload_manifest.json']=b'{}'
+        archive=Path(scratch)/'upload.tar.gz';archive.write_bytes(b'transport fixture')
+        snapshot=json.dumps({'selected':'fixed','family':'fixed','checkpoints':['fixed']});commands=[]
+        def remote(client,code,timeout=120):
+            commands.append(code)
+            if 'sacct -j' in code:return 'FAILED 1:0' if '999003' in code else 'COMPLETED 0:0'
+            if 'tail -n' in code:return test_log
+            if 'from matched_common import WORK,ROOT' in code:return snapshot
+            if code.startswith('sha256sum'):return sha(archive)+' upload.tar.gz'
+            return ''
+        with patch('rutgers_matched.command',side_effect=remote):jobs,directory=retry_test(None,sftp,archive)
+        assert jobs=={'data':'999001','train':'999002'} and directory=='attempts/test-retry-999003'
+        assert read_submission(sftp)==(jobs,directory)
+        assert sftp.files[REMOTE_WORK+'/attempts/failed-test-999003/submission-test.txt']==b'999003\n'
+        assert sum('from matched_common import WORK,ROOT' in c for c in commands)==2
+        assert not any('scancel' in c or 'sbatch' in c for c in commands)
+    checks['test_recovery_preserves_training_ids_archives_correct_attempt_and_checks_snapshot_twice']=True
 
     palette=np.array(p['jiujiang']['all_rgb_colors'],np.uint8)[None]
     target=palette_target(palette)
@@ -211,8 +255,8 @@ def run():
         if name.endswith('.py'):py_compile.compile(str(ROOT/name),doraise=True)
     checks['all_python_compilation_and_three_bash_syntax_checks']=True
     save(SPEC/'implementation_verification.json',{'passed':True,'checks':checks,'source_sha256':{n:sha(ROOT/n) for n in code},
-        'scientific_gpu_training_started':False,'new_test_images_loaded':False,'scientific_validation_used_in_optimizer_smoke':False})
-    print('MATCHED IMPLEMENTATION VERIFIED; NO SCIENTIFIC GPU TRAINING OR NEW TEST INFERENCE')
+        'local_verification_only':True,'heldout_images_loaded_by_verification':False,'scientific_validation_used_in_optimizer_smoke':False})
+    print('MATCHED IMPLEMENTATION VERIFIED; THESE CHECKS DO NOT PERFORM SCIENTIFIC GPU TRAINING OR HELD-OUT INFERENCE')
 
 
 if __name__=='__main__':run()

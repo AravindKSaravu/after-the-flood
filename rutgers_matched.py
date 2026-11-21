@@ -51,7 +51,7 @@ def package():
         for name,path in files.items():tar.add(path,arcname=name,recursive=False)
         tar.add(WORK/'upload_manifest.json',arcname='work/matched_roads/upload_manifest.json')
     save(SPEC/'submission_package.json',{'sha256':sha(archive),'bytes':archive.stat().st_size,'files':manifest,
-                                        'historical_files_and_checkpoints_verified':protected,'scientific_training_started':False})
+                                        'historical_files_and_checkpoints_verified':protected,'purpose':'Code upload only; job state tracked separately in work/matched_roads/status.json'})
     print(json.dumps({'package':str(archive),'bytes':archive.stat().st_size,'runs':6,'historical_verified':protected}),flush=True)
     return archive
 
@@ -115,7 +115,7 @@ def read_submission(sftp):
     with sftp.open(REMOTE_WORK+'/submission.json','r') as f:value=json.loads(f.read())
     if 'jobs' not in value:return value,'' # Original launch format.
     directory=value['raw_directory']
-    assert not directory or re.fullmatch(r'attempts/retry-\d+',directory)
+    assert not directory or re.fullmatch(r'attempts/(?:retry|test-retry)-\d+',directory)
     return value['jobs'],directory
 
 
@@ -158,14 +158,51 @@ def retry_data(client,sftp,archive):
     return directory
 
 
-def run(resume=False,retry=False):
+def validate_test_retry(states,log):
+    assert set(states)=={'data','train','test'}
+    for stage in ['data','train']:
+        assert scheduler_state(states[stage])=='COMPLETED' and states[stage].split()[-1]=='0:0',states
+    assert scheduler_state(states['test'])=='FAILED',states
+    assert 'matched_test.py' in log and 'prepare' in log and 'download' in log and 'HTTP Error 429: Too Many Requests' in log,'Unexpected test failure; inspect before retry'
+
+
+def retry_test(client,sftp,archive):
+    old,old_directory=read_submission(sftp)
+    assert set(old)=={'data','train','test'} and all(v.isdigit() for v in old.values())
+    states={stage:command(client,f'sacct -j {job} -X -n -o State%40,ExitCode') for stage,job in old.items()}
+    log=command(client,f'tail -n 120 {REMOTE}/logs/matched-test-{old["test"]}.log')
+    validate_test_retry(states,log)
+    command(client,f'test ! -e {REMOTE_WORK}/test.jsonl && test ! -e {REMOTE_WORK}/evaluation && test ! -e {REMOTE_WORK}/artifacts.json')
+    code='import json; from matched_common import WORK,ROOT,sha,read,protocol; protocol(); s=read(WORK/"selected_checkpoints.json"); c=read(WORK/"family_selection.json"); assert len(s)==6 and c["selected_sha256"]==sha(WORK/"selected_checkpoints.json"); assert all(sha(ROOT/r["path"])==r["sha256"] for r in s.values()); print(json.dumps({"selected":sha(WORK/"selected_checkpoints.json"),"family":sha(WORK/"family_selection.json"),"protocol":sha(ROOT/"results/matched_roads/protocol.json"),"development":sha(WORK/"development_lock.json"),"checkpoints":{n:r["sha256"] for n,r in s.items()}},sort_keys=True))'
+    check=f'cd {REMOTE} && /common/system/venv/python313/bin/python -c {shlex.quote(code)}'
+    before=command(client,check)
+    history=REMOTE_WORK+'/attempts/failed-test-'+old['test'];command(client,'mkdir -p '+history)
+    for name in ['submission.json','submission-test.txt','upload_manifest.json']:
+        directory=(old_directory+'/' if old_directory else '') if name=='submission-test.txt' else ''
+        with sftp.open(REMOTE_WORK+'/'+directory+name,'rb') as f:payload=f.read()
+        with sftp.open(history+'/'+name,'wb') as f:f.write(payload)
+    with sftp.open(history+'/diagnosis.json','w') as f:f.write(json.dumps({'jobs':old,'states':states,'log':log,'frozen_training_snapshot':json.loads(before)}))
+    save(WORK/('failed-test-'+old['test']+'.json'),{'jobs':old,'states':states,'log':log,'frozen_training_snapshot':json.loads(before)})
+    sftp.put(str(archive),REMOTE_WORK+'/test-retry-upload.tar.gz')
+    assert command(client,f'sha256sum {REMOTE_WORK}/test-retry-upload.tar.gz').split()[0]==sha(archive)
+    command(client,f'cd {REMOTE} && tar -xzf work/matched_roads/test-retry-upload.tar.gz')
+    assert command(client,check)==before,'Frozen checkpoint/selection snapshot changed'
+    jobs={stage:old[stage] for stage in ['data','train']};directory='attempts/test-retry-'+old['test']
+    command(client,'mkdir -p '+REMOTE_WORK+'/'+directory);save_submission(sftp,jobs,directory)
+    print(json.dumps({'retry_test_only':True,'training_job_preserved':old['train'],'six_checkpoints_and_thresholds_unchanged':True}),flush=True)
+    return jobs,directory
+
+
+def run(resume=False,retry=False,test_retry=False):
     archive=None if resume else package();client=paramiko.SSHClient();client.load_host_keys(str(Path.home()/'.ssh/known_hosts'))
     client.set_missing_host_key_policy(paramiko.RejectPolicy());jobs={};raw_directory=''
     try:
         password=getpass.getpass('Rutgers password (input hidden): ')
         client.connect('ilab1.cs.rutgers.edu',username='aks291',password=password,allow_agent=False,look_for_keys=False,timeout=30,auth_timeout=90)
         del password;client.get_transport().set_keepalive(30);sftp=client.open_sftp()
-        if retry:
+        if test_retry:
+            jobs,raw_directory=retry_test(client,sftp,archive)
+        elif retry:
             raw_directory=retry_data(client,sftp,archive)
         elif not resume:
             command(client,f'mkdir -p {REMOTE_WORK} {REMOTE}/logs && test ! -e {REMOTE_WORK}/runs && test ! -e {REMOTE_WORK}/selected_checkpoints.json && mkdir {REMOTE_WORK}/submission.lock')
@@ -227,6 +264,7 @@ def run(resume=False,retry=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--package-only',action='store_true');mode.add_argument('--resume',action='store_true')
-    mode.add_argument('--retry-data',action='store_true',help='Recover the diagnosed administrative preflight failure only');args=parser.parse_args()
+    mode.add_argument('--retry-data',action='store_true',help='Recover a diagnosed data preparation failure')
+    mode.add_argument('--retry-test',action='store_true',help='Retry rate-limited test acquisition while preserving completed training');args=parser.parse_args()
     if args.package_only:package()
-    else:run(args.resume,args.retry_data)
+    else:run(args.resume,args.retry_data,args.retry_test)

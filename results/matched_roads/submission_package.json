@@ -1,12 +1,12 @@
 {
-  "sha256": "470343871615dbd3c37e24a752c4995f753aac69efbc2c883ea4927112b5aedc",
-  "bytes": 10877084,
+  "sha256": "9a73bfb9483ced89b61f40b26111b9ca7a8ffac7c1fc4d9d9610627d3212adc9",
+  "bytes": 10877321,
   "files": {
     "matched_common.py": "c4b2198a344fd2ddd83534ee71af126d0504b11d9655622c8055013f4cdccd0f",
     "matched_model.py": "dd3a96610cd511894d692b0b47c6dd86bd7aa3bdde827418152bfc0f426c0fb9",
     "matched_data.py": "729367b1ced40ff41c9e0f6ed013f74f5b6ebab95b85deb26d88c4f3ca013387",
     "matched_train.py": "cddcb097fb2bf194aa5c83176b4ef60bc33707e1f30344e66b63a7e1a5fcb329",
-    "matched_test.py": "2b3673f41ea9db001fd80ce92494a60b1b86b55a94a93f1aee41d870ed66e13d",
+    "matched_test.py": "6fea71660a04e10b8ff2badf88e55e95cdf8bb0747a4df8bf3b47ac2b5ed1630",
     "matched_runtime.py": "08cfcffaf7ba87b479e8577e7e78f4df47a6ef92e9b6c11f800a4e741373d89c",
     "matched_data_ilab.sbatch": "9676f6b6c15da568667210f252871702638f2da44aca072818640d451ca5ef5a",
     "matched_train_ilab.sbatch": "264bad44f1445dc4473059c6b98b01c00802f3a7a7f19a3add014bcf443e9d1c",
@@ -15,7 +15,7 @@
     "results/matched_roads/crasar_sources.json": "c495d88ba365d416116a79e1e6e23f9715ae63711dc5f08d51754b83c0996636",
     "results/matched_roads/fwisd_files.json": "4fcd934e4918a6b6cd576eacd4c019d97886dfc70c37b969a8c8fc2bfebd438e",
     "results/matched_roads/historical_reference.json": "769c7b49a6d2568c09a761c28282f4b5c3e0b92349531981d9c370d20d722369",
-    "results/matched_roads/implementation_verification.json": "5b7be69a64a256f5b03c4f81c7b985778ae7469a8bccab73fceaa368d508f234",
+    "results/matched_roads/implementation_verification.json": "d4961897549ac2226a9531e4cecf066bbf02ed669b2f14381e40e130edb43df5",
     "results/matched_roads/jiujiang_archive_inventory.json": "64e9727f301961807cbfa4dc279065f7bd285580d6da4e7ea081e3272c5413c1",
     "results/matched_roads/jiujiang_metadata_feasibility.json": "35bd8ae1385af5ff28977623474b8a1049ea1dab9fc56a61d7ec20d3e064984a",
     "results/matched_roads/protocol.json": "a8d368fc73076f3092ec0180a9c4daa79a2b8ad759a7fff96ed561eca41bcbb2",
@@ -87,5 +87,5 @@
     "data/matched_roads/annotations/1002-Sanibel-Causeway-North-alignment.json": "1d4dbda159496b6776078fa7535ed43ca905fd1869f33d69ee242556efac3be3"
   },
   "historical_files_and_checkpoints_verified": 4400,
-  "scientific_training_started": false
+  "purpose": "Code upload only; job state tracked separately in work/matched_roads/status.json"
 }
