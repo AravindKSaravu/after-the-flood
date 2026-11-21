@@ -1,0 +1,63 @@
+{
+  "candidates_decided": 82,
+  "usable": {
+    "train": 21,
+    "validation": 5
+  },
+  "groups": {
+    "train / Trami-Kristine 2024": {
+      "candidates": 17,
+      "usable_images": 2,
+      "positive_images": 1,
+      "clear_images": 1,
+      "positive_pixels": 2000,
+      "clear_pixels": 1475
+    },
+    "validation / Italy floods 2023": {
+      "candidates": 11,
+      "usable_images": 3,
+      "positive_images": 1,
+      "clear_images": 2,
+      "positive_pixels": 560,
+      "clear_pixels": 1312
+    },
+    "validation / Slovenia floods 2023": {
+      "candidates": 6,
+      "usable_images": 2,
+      "positive_images": 1,
+      "clear_images": 1,
+      "positive_pixels": 2040,
+      "clear_pixels": 850
+    },
+    "train / California floods 2023": {
+      "candidates": 38,
+      "usable_images": 18,
+      "positive_images": 17,
+      "clear_images": 4,
+      "positive_pixels": 165520,
+      "clear_pixels": 15104
+    },
+    "train / Maiduguri floods 2024": {
+      "candidates": 10,
+      "usable_images": 1,
+      "positive_images": 1,
+      "clear_images": 0,
+      "positive_pixels": 3855,
+      "clear_pixels": 0
+    }
+  },
+  "label_type": "AI-assisted weak labels",
+  "unknown_id": 255,
+  "test_images_loaded": false,
+  "independent_test_qualified": false,
+  "source_identity_authenticated": false,
+  "earlier_versions_preserved": true,
+  "historical_files_unchanged": 8231,
+  "limitations": [
+    "Sparse interiors, not complete road masks",
+    "Only five AI validation images",
+    "Maiduguri clear candidate conflicts with publisher water mask and is now unknown",
+    "AI road interpretation and publisher water masks can both be wrong",
+    "This is insufficient to claim deployment reliability"
+  ]
+}

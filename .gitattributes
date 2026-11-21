@@ -16,3 +16,8 @@
 /rutgers_matched.py -text whitespace=cr-at-eol
 /analyze_matched.py -text whitespace=cr-at-eol
 /test_matched.py -text whitespace=cr-at-eol
+# Preserve source hashes for the isolated AI-assisted Rutgers package.
+/robust_*.py -text whitespace=cr-at-eol
+/rutgers_robust.py -text whitespace=cr-at-eol
+/road_label_review.py -text whitespace=cr-at-eol
+/check_robust*.py -text whitespace=cr-at-eol

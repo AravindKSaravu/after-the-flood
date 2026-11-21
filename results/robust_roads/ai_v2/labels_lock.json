@@ -1,0 +1,16 @@
+{
+  "partition_sha256": "fbd2becc8f30b310dcc5e0bf8dbdb23145f9933c5add11dbe76a964df6a1461a",
+  "files": {
+    "results/robust_roads/ai_v2/decisions.json": "e97936b5c528fe5f4bf1e899cae6c05aade9aa6ff842c6e0b476de8aeffa78ac",
+    "results/robust_roads/ai_v2/summary.json": "aebe88e6441d04c7956aa9f1dbe0f4812b3c9fd9119dba514be2b605bb9ec2db",
+    "work/robust_roads/ai_v2/train.jsonl": "c2432e2e6198452d727090d9f6cbf7946d72d94bbafa40058c7f812cf440b32c",
+    "work/robust_roads/ai_v2/validation.jsonl": "de6842c574cee8fff2ebdc60146c3faa84b022c2b7d9964a45726bf198c03de4"
+  },
+  "label_version": "AI-v2",
+  "human_verified": false,
+  "permitted_roles": [
+    "train",
+    "validation"
+  ],
+  "heldout_test_included": false
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "archive_sha256": "e35822efe4619ea4e93facdf84784bfa1bcabbf05a0388d52f2e87e4ba0ffe8f",
+  "isolated_import_and_label_checks": "passed",
+  "files_checked": 71,
+  "source_counts": {
+    "train": 21,
+    "validation": 5
+  },
+  "test_RGB_or_targets_included": false,
+  "CUDA_preflight_pending": true
+}

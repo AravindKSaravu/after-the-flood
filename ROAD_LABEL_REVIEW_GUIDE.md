@@ -4,6 +4,8 @@ The published AIFloodSense masks identify water, buildings and sky, not roads. A
 
 The user has since requested AI assistance because they cannot judge the labels. **They are not expected to complete or certify these annotations themselves.** Eight images now contain partial Codex AI drafts; all are saved as drafts with unchecked human attestations. AI drafts may be used in an explicitly declared weakly supervised training study, while an independent qualified reviewer or an existing verified benchmark is needed for credible test-road ground truth. The instructions below are the handoff for such a reviewer, not a request for the user to guess.
 
+Latest: the completed, conservative AI-v3 development review is stored separately from those initial app drafts. It retains21training and5weak validation images; see [current preparation report](ROBUST_GPU_PREPARATION.md). No AI decision was promoted to human-verified status. A blind Greece test-annotation packet is available for a qualified reviewer, with no model output included.
+
 Open <http://127.0.0.1:8766>. If it is unavailable, run this in PowerShell and keep that window open:
 
 ```powershell

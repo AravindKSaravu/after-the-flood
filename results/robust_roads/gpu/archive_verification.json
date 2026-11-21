@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "archive_sha256": "f0c8249fa53b66d33d35fb3d9d7b3a61a459a6e6e14008a156e0566dc64648ac",
+  "isolated_extraction_import_and_label_checks": "passed",
+  "files_checked": 71,
+  "train_images": 21,
+  "weak_validation_images": 5,
+  "heldout_RGB_or_targets_included": false,
+  "Rutgers_GPU_preflight_pending": true,
+  "new_test_qualified": false
+}

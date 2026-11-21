@@ -8,7 +8,9 @@ The [acquisition-matched road-pixel experiment](MATCHED_ROADS_RESULTS.md) is com
 
 The [Francine error audit](FRANCINE_AUDIT.md) adds 14 saved-prediction examples, training-support counts and score/spatial diagnostics. It identifies narrow positive-event diversity, strong score-transfer failure and unresolved label/visibility disagreements. All evaluations remain frozen.
 
-The [next reviewed-aerial study](ROBUST_ROADS_PLAN.md) has 97 candidate images across six event groups, development-label QA and tested MobileNet/ResNet/EfficientNet implementations. It is awaiting genuine human road-label review; no new accuracy result or GPU training is claimed. The [annotation handoff](ROAD_LABEL_REVIEW_GUIDE.md) explains the local tool and immutable label gate. All 8,231 protected historical files still match.
+The [next aerial-study plan](ROBUST_ROADS_PLAN.md) registered 97 candidate images across six event groups and MobileNet/ResNet/EfficientNet comparisons. The [annotation handoff](ROAD_LABEL_REVIEW_GUIDE.md) distinguishes the initial AI drafts from independent human verification. All 8,231 protected historical files still match.
+
+Latest: [AI label review and Rutgers preparation](ROBUST_GPU_PREPARATION.md) are complete for a training-only exploratory study:21usable training images and5weak validation images after conservative QA, with uncertain pixels ignored. The twelve-run GPU package is locally tested and unsubmitted. A [new independently road-labelled aerial test event remains unresolved](NEW_AERIAL_TEST_SEARCH.md); AI validation is not independent accuracy. Existing evaluations remain frozen.
 
 ## Latest independent event: Valencia
 

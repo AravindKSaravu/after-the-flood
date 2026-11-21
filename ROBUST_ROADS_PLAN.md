@@ -1,5 +1,7 @@
 # Reviewed aerial road inundation: next experiment
 
+**Current milestone:** see [completed AI review and GPU preparation](ROBUST_GPU_PREPARATION.md). All82development candidates now have AI decisions, with21usable train/5weak validation images in lockedAI-v3. The training-only12run package is locally verified and unsubmitted. Independent test truth remains unresolved. The initial proposal and human-review route below are retained for context; they must not be read as evidence that human verification or new-event evaluation occurred.
+
 ## Current state
 
 Source research, a registered event partition, development QA, a local annotation tool, and four model implementations are complete. **New road labels have not been human verified; scientific retraining and new-event inference have not started.** A runnable Rutgers training package is not yet claimed. The next dependency is genuine road-label review, followed by the training/evaluation pipeline and its verification.

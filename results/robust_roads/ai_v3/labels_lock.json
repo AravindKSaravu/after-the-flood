@@ -1,0 +1,12 @@
+{
+  "version": "AI-v3",
+  "human_verified": false,
+  "partition_sha256": "fbd2becc8f30b310dcc5e0bf8dbdb23145f9933c5add11dbe76a964df6a1461a",
+  "parent_lock_sha256": "a8bfce26d4c691f13d973db0c574ac1a7b11a3cbfd75b4f047748f4c582bc6a6",
+  "files": {
+    "results/robust_roads/ai_v3/decisions.json": "a1319f73d81e5edf9db351b6ef183e54ac109d88fa2df34d7d7225d202f024dc",
+    "results/robust_roads/ai_v3/summary.json": "7ada59b0b10378ff5981b668e362d9dfa0cb7f8f4e641313d0b054470be64ec8",
+    "work/robust_roads/ai_v3/train.jsonl": "8ef7484eab5f97bef6a5fdd54c2bf8e04d63aa6e2b3e50b70fd3ddd58f207ab2",
+    "work/robust_roads/ai_v3/validation.jsonl": "b5424e51a45b6613a3b6ccf53b3278fe7cf6c01eaa7f42f79313ec336cd5e4b6"
+  }
+}

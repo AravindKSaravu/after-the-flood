@@ -1,0 +1,79 @@
+{
+  "search_date": "2026-11-21",
+  "status": "NO_QUALIFIED_NEW_AERIAL_ROAD_TEST_FOUND",
+  "qualified_event": null,
+  "Greece_RGB_still_unviewed": true,
+  "old_evaluations_reused_as_new": false,
+  "sources": [
+    {
+      "name": "CRASAR road benchmark",
+      "url": "https://huggingface.co/datasets/CRASAR/CRASAR-U-DROIDs/raw/main/README.md",
+      "decision": "not_qualified_new_event",
+      "reason": "Released flood events already used for training, validation or frozen tests; Debby/Helene paper examples do not establish downloadable independent labels.",
+      "current_revision": "5b7d32ca39ec441edcf79390c04ff61a34763417"
+    },
+    {
+      "name": "FWISD",
+      "url": "https://www.mdpi.com/2072-4292/18/2/281",
+      "decision": "already_frozen_event",
+      "reason": "Human road labels, but Hurricane Francine is already evaluated and audited; cannot reuse as untouched."
+    },
+    {
+      "name": "Jiujiang UAV",
+      "url": "https://doi.org/10.11922/11-6035.noda.2025.0188.zh",
+      "decision": "already_training_event",
+      "reason": "Reviewed road masks, but Jiujiang2022 already entered previous training."
+    },
+    {
+      "name": "FloodNet",
+      "url": "https://arxiv.org/abs/2012.02951",
+      "decision": "already_training_event",
+      "reason": "Harvey2017 used in training; official test folder is not a new independent flood event."
+    },
+    {
+      "name": "SpaceNet8",
+      "url": "https://spacenet.ai/sn8-challenge/",
+      "decision": "already_used_events",
+      "reason": "Germany2021 and Louisiana/Ida2021 already used; a different crop is not a new event."
+    },
+    {
+      "name": "AIFloodSense",
+      "url": "https://www.mdpi.com/2072-4292/18/6/938",
+      "decision": "no_independent_road_labels",
+      "reason": "Publisher masks cover water/buildings/sky; our road support is AI-assisted, not independent test truth."
+    },
+    {
+      "name": "FRED",
+      "url": "https://arxiv.org/abs/2605.22018",
+      "decision": "viewpoint_excluded_by_user",
+      "reason": "New Australian road/water labels, but car-mounted cameras conflict with selected aerial evaluation."
+    },
+    {
+      "name": "RescueNet",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10733412/",
+      "decision": "wrong_target_and_used_event",
+      "reason": "Road clear/blocked is not specific flooded-road truth, and Michael2018 already used."
+    },
+    {
+      "name": "China multievent UAV floodwater",
+      "url": "https://www.mdpi.com/2072-4292/16/21/4052",
+      "decision": "unavailable_and_no_road_truth",
+      "reason": "Paper states data unavailable due to ethical restrictions; target is floodwater."
+    },
+    {
+      "name": "DeepFlood",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11830099/",
+      "decision": "water_not_direct_road_truth",
+      "reason": "Reviewed inundation/vegetation extents do not independently label road surfaces; Matthew/Florence already used."
+    },
+    {
+      "name": "DisasterView",
+      "url": "https://huggingface.co/datasets/uav-disaster-dataset/disasterview/blob/main/annotation_guide.md",
+      "decision": "pseudolabels_not_verified_ground_truth",
+      "reason": "Previously inspected automatic CLIP/clustering annotation method is not independent human road adjudication."
+    }
+  ],
+  "next_requirement": "Independent road annotation of a new aerial event, or release of an acquisition-matched direct-road benchmark. Do not replace it with AI labels or unreviewed road-water overlaps.",
+  "external_contacts_sent": false,
+  "test_inference_allowed": false
+}

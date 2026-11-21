@@ -1,0 +1,68 @@
+{
+  "review_complete_for_candidates": 82,
+  "training_candidates": 65,
+  "validation_candidates": 17,
+  "usable": {
+    "train": 25,
+    "validation": 5
+  },
+  "groups": {
+    "train / Trami-Kristine 2024": {
+      "candidates": 17,
+      "usable_images": 2,
+      "positive_images": 1,
+      "clear_images": 1,
+      "positive_pixels": 2000,
+      "clear_pixels": 1475,
+      "both_classes_present": true
+    },
+    "validation / Italy floods 2023": {
+      "candidates": 11,
+      "usable_images": 3,
+      "positive_images": 1,
+      "clear_images": 2,
+      "positive_pixels": 3675,
+      "clear_pixels": 1312,
+      "both_classes_present": true
+    },
+    "validation / Slovenia floods 2023": {
+      "candidates": 6,
+      "usable_images": 2,
+      "positive_images": 1,
+      "clear_images": 1,
+      "positive_pixels": 4200,
+      "clear_pixels": 850,
+      "both_classes_present": true
+    },
+    "train / California floods 2023": {
+      "candidates": 38,
+      "usable_images": 21,
+      "positive_images": 20,
+      "clear_images": 4,
+      "positive_pixels": 187160,
+      "clear_pixels": 15104,
+      "both_classes_present": true
+    },
+    "train / Maiduguri floods 2024": {
+      "candidates": 10,
+      "usable_images": 2,
+      "positive_images": 1,
+      "clear_images": 1,
+      "positive_pixels": 3855,
+      "clear_pixels": 1785,
+      "both_classes_present": true
+    }
+  },
+  "labels_are_AI_only": true,
+  "uncertain_and_unmarked_pixels": 255,
+  "test_RGB_viewed": false,
+  "new_test_qualified": false,
+  "previous_drafts_preserved": true,
+  "historical_files_unchanged": 8231,
+  "limitations": [
+    "Sparse easy interiors are not complete road masks",
+    "AI validation shares annotation bias",
+    "Nearby/overlapping images within an event are correlated",
+    "Some events have very little clear-road support"
+  ]
+}

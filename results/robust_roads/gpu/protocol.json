@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "purpose": "Exploratory weak-label training, no independent test accuracy claim",
+  "families": [
+    "mobilenet_dense",
+    "mobilenet_unet",
+    "resnet34_unet",
+    "efficientnet_b0_unet"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "max_epochs": 30,
+  "patience": 6,
+  "steps_per_epoch": 32,
+  "crop_size": 512,
+  "batch_size": 4,
+  "warmup_epochs": 3,
+  "encoder_lr": 1e-05,
+  "decoder_lr": 0.0001,
+  "weight_decay": 0.0001,
+  "label_lock_sha256": "7c24c0d9ea27b3f1aed4c629f504c758b2b0f3f8367bcf20d8456e7eb4b106a8",
+  "weak_validation_only": true,
+  "train_images": 21,
+  "validation_images": 5,
+  "selection": "Three-seed mean of macro validation-event IoU at threshold0.5; no test selection",
+  "threshold": "Grid0.05:0.05:0.95, maximize mean F1 with mean recall>=0.60 and every seed/event recall>=0.40; otherwise0.5 descriptive only",
+  "unknown_target": 255,
+  "new_test_qualified": false,
+  "test_inference_enabled": false,
+  "source_sha256": {
+    "matched_common.py": "c4b2198a344fd2ddd83534ee71af126d0504b11d9655622c8055013f4cdccd0f",
+    "matched_model.py": "dd3a96610cd511894d692b0b47c6dd86bd7aa3bdde827418152bfc0f426c0fb9",
+    "matched_runtime.py": "08cfcffaf7ba87b479e8577e7e78f4df47a6ef92e9b6c11f800a4e741373d89c",
+    "robust_model.py": "44e5a60fd6d67c79b7f7286e110e5d46b6bf45bcf943977eba9d05223a520a98",
+    "robust_sources.py": "a29982122855640149dbff971bc7326809457ce089b28485c1a4669fc2cd46ef",
+    "road_label_review.py": "787f59fb4eac75c1e2b05bb76af387c761c567d2c523877a46f53bff2d4d3e75",
+    "robust_ai_labels_v3.py": "f5199b70c48106be6e35f4684d806799685badb6879457913e41c95768a10a89",
+    "robust_gpu_train.py": "45b8e8f3eb910e73bec0cee2dda1070f5a4aa87034984a85df35416e233fde62",
+    "robust_gpu_runtime.py": "7a3ab606eb6e14b1fb56e1149a68e08ec11220b36c60e07d1d46e8931198f1e5",
+    "robust_gpu_ilab.sbatch": "1d87a0610ff81fb9513e467e020a3440a4b6185dea070543069fa252f2d9964e"
+  }
+}

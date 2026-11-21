@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "fixture_only_no_scientific_training": true,
+  "families": [
+    {
+      "family": "mobilenet_dense",
+      "train_native_validation_checkpoint_and_no_repeat": "passed"
+    },
+    {
+      "family": "mobilenet_unet",
+      "train_native_validation_checkpoint_and_no_repeat": "passed"
+    },
+    {
+      "family": "resnet34_unet",
+      "train_native_validation_checkpoint_and_no_repeat": "passed"
+    },
+    {
+      "family": "efficientnet_b0_unet",
+      "train_native_validation_checkpoint_and_no_repeat": "passed"
+    }
+  ],
+  "interruption_resume_matches_uninterrupted_CPU_weights": true,
+  "frozen_complete_run_not_retrained": true,
+  "native_tile_coverage_and_confusion_counts": "passed",
+  "training_sources": 21,
+  "weak_validation_sources": 5,
+  "historical_files_unchanged": 8231,
+  "CUDA_verified": false
+}
