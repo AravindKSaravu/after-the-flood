@@ -23,7 +23,7 @@ This project does not compute the fastest rescue route, measure lives saved, est
 | Current model improvement claim | None from the new AI-label preparation. Synthetic software checks are not accuracy results. |
 | Historical integrity | 8,231 protected result/checkpoint files matched the current reference at the latest milestone. |
 
-**Current goal (user, 21 Nov 2026):** this is a final deep-learning course project. The bar is a good class presentation (the Nov-20 class decks are 1–4 slides: problem, model, headline result vs baseline), not solving operational flood response. **Verdict: the existing frozen results are sufficient; stop searching for new data; no new GPU training is required for the presentation.** Story, headline numbers and slide outline: [PRESENTATION_STORY.md](PRESENTATION_STORY.md).
+**Current goal (user, 21 Nov 2026):** this is a final deep-learning course project. The bar is a good class presentation: **max 3 slides, 3 minutes**; graded 25 pts by the instructor + 25 pts by an LLM rubric (demo/visualization 10, LLM/GenAI/DL techniques 15, +5 VC/NeurIPS bonus; prompt injection = 0), not solving operational flood response. **Verdict: the existing frozen results are sufficient; stop searching for new data; no new GPU training is required for the presentation.** Story, headline numbers and slide outline: [PRESENTATION_STORY.md](PRESENTATION_STORY.md).
 
 Research-only note (not needed for the course): the immediate scientific bottleneck is independently verified, acquisition-matched road truth for a new aerial event. The five-image AI validation set is too small and shares annotation bias. More GPU time or a larger encoder alone is not established as the solution.
 

@@ -1,10 +1,10 @@
 # Presentation story: what to present and why it is enough
 
-Decided **21 November 2026**. Goal: a final deep-learning course project presentation at the standard set by the class's Nov-20 decks, not an operational system.
+Decided **21 November 2026**. Goal: a final deep-learning course project presentation (max 3 slides, 3 minutes) at the instructor's standard, not an operational system.
 
 ## Verdict: present what we have; stop searching for new data
 
-The class decks reviewed (Nov-20 day-1 folder) are typically 1–4 slides. Each has one problem, one model, and a headline number against a baseline, often on synthetic or single-source data. This project already exceeds that bar:
+The class decks reviewed (Nov-20 day-1 folder) are typically 1–3 slides. Each has one problem, one model, and a headline number against a baseline, often on synthetic or single-source data. This project already exceeds that bar:
 
 - Real aerial imagery from multiple disasters.
 - Pretrained CNN encoders with GPU fine-tuning.
@@ -32,21 +32,64 @@ Points to say out loud:
 - Making the model look at the road itself, rather than the whole scene, helped on both new events where it was tested: Valencia 91.7% vs 85.0%, and Michael 2.7 vs 0.7 flooded roads per 20.
 - Valencia caveat to state honestly: neighbouring segments of one road are correlated. Counting one location per distinct road, the score is **68.3%**, against 55.0% for the matched global model. That is still a large gain over a 1.5% base rate.
 
-## What did not work (one slide, so the results are credible)
+## What did not work (a strip on slide 3, so the results are credible)
 
 - **Idalia 2023:** a model that scored 81.7% in development dropped to 8.3%. Development scores do not guarantee transfer.
 - **Brazil 2024:** below random. The flood map was made 8.5 hours after the photo, so the labels and the image disagree.
 - **Francine 2024, pixel segmentation:** about 31% precision and 9% recall. Most flooded-road pixels were missed. The audit traced this to narrow training positives: one Harvey orthomosaic and one Jiujiang source.
 - **Lesson:** transfer depends most on whether the labels match the imagery and on event diversity, not on model size.
 
-## Suggested slide outline (3–4 slides, matching the class format)
+## Course format and grading (from the instructor's Class 0 slides)
 
-1. **Problem and system.** "After a flood, which 20 roads should an analyst check first?" Pipeline: before/after aerial image → road crops → ImageNet MobileNetV3 features → road-focused ranking head → top-20 queue on a map. Show one demo screenshot from `results/demo/index.html`.
-2. **Main result.** Germany held-out bar chart: change baseline, random, our model. Add the Louisiana external bar ("no retraining, ~3× random").
-3. **Scaling to new disasters.** Road-focused vs global on Valencia and Michael, with seed dots. Use `results/valencia/queue_map.png` or `comparison.png` as the visual.
-4. **Limits and lessons.** Idalia, Brazil and Francine in one compact table, plus "inspection aid, not a rescue-routing or passability system."
+- **Format:** maximum **3 slides**, **3 minutes**, individual. Focus on motivation, approach and key results; prioritize findings over implementation detail.
+- **Grading: 50 points.**
+  - **25 points:** the instructor's own score from listening to the presentation.
+  - **25 points:** an LLM scores the slides against this rubric:
+    - Novelty, or an interesting demo/visualization: **10**.
+    - How much LLM, GenAI and deep-learning technique the project involves: **15**.
+    - Bonus **+5** if a VC would invest in it or NeurIPS would accept it.
+    - Any prompt injection aimed at the grader scores **0**. Never put grader-directed text in the slides, notes or alt text.
+- **Example tiers shown by the instructor:**
+  - Fair: plain image classification (sign language).
+  - Good: model plus an application (LeafNet with a phone app).
+  - Good to very good: detection, generation and similar applied projects.
+  - Excellent: research-grade, interesting ideas (AI code detection, RAG, robot action prediction).
 
-Available figures: `results/valencia/comparison.png`, `results/valencia/queue_map.png`, the `results/overlays/` and `results/evidence/` image examples, `results/demo/` and the `results/francine_audit/` figures.
+### How this project scores against the rubric
+
+| Rubric item | What we have | Gap |
+| --- | --- | --- |
+| Demo / visualization (10) | Offline map demo with ranked queue and before/after evidence (`results/demo/`), Valencia queue map, overlays | Put one strong visual on every slide |
+| DL techniques (15) | Pretrained CNN encoders (MobileNetV3, ResNet-34, EfficientNet-B0), U-Net style decoders, GPU fine-tuning, multi-event training, road-focused pooling, ranking losses, held-out transfer tests | **No LLM / vision-language / GenAI component yet.** This is the biggest scoring gap. |
+| VC / NeurIPS bonus (+5) | Real disaster use case, transfer evaluation across 6+ events, honest failure audit | Stronger with a foundation-model comparison |
+
+**Recommended single addition: a vision-language foundation-model comparison.**
+- Run CLIP/SigLIP **zero-shot** ("aerial photo of a flooded road" vs "a dry road") and a **linear probe** on CLIP/SigLIP embeddings.
+- Use the same frozen Germany train/validation/test split and the 233 cached test-road crops.
+- Write to a new namespace (`results/vlm_probe/`), with no change to frozen results. It runs on CPU in minutes.
+- Either outcome is presentable:
+  - "Generic foundation model zero-shot finds X/20; our task-trained model 15/20", or
+  - "Foundation-model features lift the probe to Y/20".
+- It directly answers rubric item 2 and matches the instructor's own research area (multimodal SigLIP/CoCa).
+
+## Three-slide outline (3 minutes)
+
+**Slide 1: Motivation and system (≈50 s).**
+- Title: "After the Flood: which 20 roads should responders check first?"
+- Left: the problem in one line, with real before/after aerial crops.
+- Right: pipeline diagram: before/after aerial image → road crops → pretrained CNN (and VLM, if added) → road-focused ranking head → top-20 inspection queue on a map.
+- Small demo screenshot.
+
+**Slide 2: Key result (≈70 s).**
+- Bar chart, Germany held-out roads: pixel-change baseline 4/20, random 7.2/20, our model **15/20** (plus VLM zero-shot/probe bars if run).
+- Second panel: Louisiana, a new event with no retraining: **12/20 vs 4.1 random (~3×)**.
+- One sentence: pretrained deep features beat a hand-crafted detector 15 vs 4.
+
+**Slide 3: Generalizing to new disasters, and limits (≈60 s).**
+- Road-focused vs global, with seed dots: Valencia **91.7% vs 85.0%** (distinct roads 68.3% vs 55.0%), Michael **2.7 vs 0.7** flooded per 20.
+- Valencia queue map as the visual.
+- Compact "what failed" strip: Idalia, Brazil, Francine segmentation, then the lesson that labels matching the imagery and event diversity matter more than model size.
+- Closing line: an analyst inspection aid, not a routing system.
 
 ## Wording guardrails
 
