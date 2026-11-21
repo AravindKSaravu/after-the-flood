@@ -58,8 +58,11 @@ def run():
     assert not historical_digest_ok('results/old/metrics.json',original,canonical,False)
     assert not historical_digest_ok(admin,'unknown',canonical,False)
     validate_data_retry({'data':'FAILED 1:0','train':'CANCELLED 0:0','test':'PENDING 0:0'})
+    validate_data_retry({'data':'FAILED 1:0','train':'CANCELLED+ 0:0','test':'CANCELLED by 1905238501 0:0'})
     rejected(lambda:validate_data_retry({'data':'RUNNING 0:0','train':'PENDING 0:0','test':'PENDING 0:0'}))
     rejected(lambda:validate_data_retry({'data':'FAILED 1:0','train':'COMPLETED 0:0','test':'PENDING 0:0'}))
+    rejected(lambda:validate_data_retry({'data':'FAILED 1:0','train':'RUNNING 0:0','test':'PENDING 0:0'}))
+    rejected(lambda:validate_data_retry({'data':'FAILED 1:0','train':'','test':'PENDING 0:0'}))
     class MockSFTP:
         def __init__(self):self.files={}
         def open(self,name,mode):

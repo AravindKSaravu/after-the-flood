@@ -97,11 +97,18 @@ def download(client,sftp,job):
     return destination
 
 
+def scheduler_state(value):
+    # sacct's default-width State column truncates CANCELLED to CANCELLED+.
+    fields=value.split()
+    assert fields,'Empty Slurm accounting response; retry after accounting updates'
+    return fields[0].rstrip('+').upper()
+
+
 def validate_data_retry(states):
     assert set(states)=={'data','train','test'}
-    assert states['data'].split()[0]=='FAILED','Retry is restricted to the failed data job'
+    assert scheduler_state(states['data'])=='FAILED','Retry is restricted to the failed data job: '+repr(states)
     for stage in ['train','test']:
-        assert states[stage].split()[0] in ['PENDING','CANCELLED'],'Dependent job may have started; inspect before retry'
+        assert scheduler_state(states[stage]) in ['PENDING','CANCELLED'],'Dependent job may have started; inspect before retry: '+repr(states)
 
 
 def read_submission(sftp):
@@ -121,7 +128,7 @@ def save_submission(sftp,jobs,directory):
 def retry_data(client,sftp,archive):
     old,_=read_submission(sftp)
     assert set(old)=={'data','train','test'} and all(v.isdigit() for v in old.values())
-    states={stage:command(client,f'sacct -j {job} -X -n -o State,ExitCode') for stage,job in old.items()}
+    states={stage:command(client,f'sacct -j {job} -X -n -o State%40,ExitCode') for stage,job in old.items()}
     validate_data_retry(states)
     log=command(client,f'tail -n 50 {REMOTE}/logs/matched-data-{old["data"]}.log')
     assert 'AssertionError: results/distinct_roads/implementation_verification.json' in log,'Unexpected failure; do not blindly retry'
@@ -138,7 +145,7 @@ def retry_data(client,sftp,archive):
     with sftp.open(history+'/diagnosis.json','w') as f:
         f.write(json.dumps({'jobs':old,'states':states,'known_admin_sha256':digest,'old_evaluations_modified':False}))
     for stage in ['train','test']:
-        if states[stage].split()[0]=='PENDING':command(client,'scancel '+old[stage])
+        if scheduler_state(states[stage])=='PENDING':command(client,'scancel '+old[stage])
     sftp.put(str(archive),REMOTE_WORK+'/retry-upload.tar.gz')
     assert command(client,f'sha256sum {REMOTE_WORK}/retry-upload.tar.gz').split()[0]==sha(archive)
     command(client,f'cd {REMOTE} && tar -xzf work/matched_roads/retry-upload.tar.gz')
