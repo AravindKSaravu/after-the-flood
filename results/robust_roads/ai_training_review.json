@@ -1,0 +1,1074 @@
+{
+  "reviewer": "Codex AI",
+  "human_verified": false,
+  "training_candidates_triaged": 65,
+  "native_images_inspected": [
+    "AIFS:082",
+    "AIFS:202",
+    "AIFS:203",
+    "AIFS:207",
+    "AIFS:219",
+    "AIFS:234",
+    "AIFS:241",
+    "AIFS:376",
+    "AIFS:378"
+  ],
+  "images_with_partial_draft_polygons": 8,
+  "images_without_targets": 57,
+  "validation_images_loaded": false,
+  "test_images_loaded": false,
+  "test_scores_or_predictions_used": false,
+  "human_label_freeze_created": false,
+  "new_training_started": false,
+  "source_partition_sha256": "fbd2becc8f30b310dcc5e0bf8dbdb23145f9933c5add11dbe76a964df6a1461a",
+  "historical_files_unchanged": 8231,
+  "limitation": "AI drafts may support an explicitly weakly supervised training arm, but cannot substitute for independent test ground truth. Unmarked pixels are unknown, never clear.",
+  "records": [
+    {
+      "id": "AIFS:076",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "22a4459ecac3f023ebae47a7997c27fe1d5029b5075561482064a039e612f2bb",
+      "mask_sha256": "5584d512dfe2a2ea607c8afea16ff989088862c23ab9cc73ba9f20166acf2aa5",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:077",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "13c6f958a1b1b22be80a936c2371304377eed2cc14a9dc979de5f30cf1500306",
+      "mask_sha256": "5c8ff783440cc6b6f5b67098145b5c68d263bb4dc5f8d5f4067566fbb2e42042",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:078",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "0df57a002fb630d4722145a44d963e48785bf8408f26e9b650a3a7ac1183b6ef",
+      "mask_sha256": "ccd9e08e5203d9c14763a0d5686281a239490b05bd5380e022be524e7ad2600d",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:079",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "3cd10157770ce068121ae0a3e23785c0f3fb18c7e7203978d2aa4c85537358a8",
+      "mask_sha256": "4758df13a9579d5a5024d91646d59c38b5f96b47b43ae91f4c5a0102278461bd",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:080",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "398d52f6b6d8fb70a2088f293fe6cbd182829693c259ecbd5a8479b182c85419",
+      "mask_sha256": "8636f7294994d77c80b6772997e09b0da445bae167ce78271b6558b8ad982e87",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:081",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "09b6fae75255b963c8c8dc976c92149c5b2b9943005431c147ad13288f582342",
+      "mask_sha256": "d097a21b3f7e371d24fed61aaed72438491d1e1fcc77fa98a1faa82e8a3f3fe8",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:082",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "fe610ce90f64f784a743f5d281cde386fe8c706c4654adfb3b0afd0c0b353372",
+      "mask_sha256": "f151d770703589647b604bd18ac565bdb139e46df8da1818f10407184772b5d0",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:083",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "641a730736baeff12b7459c3fc83063d63f1a26a81199c000302d3b989d80655",
+      "mask_sha256": "314205c811e4e4f56cb8518909a398e5d3dfb586a23213ed016938e4b0acd982",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:085",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "ccdf2cfb3577c9d1e5e2b56ed092bce0db5b96fbcd66a6522ebeb3b1026b57f2",
+      "mask_sha256": "d25340736b6616ca5095cef179c7c46ddca7b1ad8aeda65b70289225ecf27659",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:086",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "35d37c0acb7fddf1b28045f2095b41027e3de93f0c10e152c1ae1afe83809155",
+      "mask_sha256": "970286fe3a0cc107b386480baf2d4321989a323b7e5f95a65e37317cf96453be",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:088",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "2f66ec4c70fc1b56f804a970c6a6671d203f850d6d158ff14ab316077ece8ce4",
+      "mask_sha256": "09f891aac5e8157143e1844be052ce6affa4ed796d4cc032bfef5af2a6955d76",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:089",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "d3d7f9a52db21bac663051aa3d63918769b548c7eb8512149f8cdbeb2e26fb25",
+      "mask_sha256": "7cd927e90359551077bdf3efbb64a7cd4563c5128efdca4cadea491fdedf8f35",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:091",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "e26bd0243318c0677e56388da1aa0ee8190c1b74176b139e823d6712e882d122",
+      "mask_sha256": "1c682be469e866310e6cba15d343a0f59f8131b9e27f159f7eb9457fd22b8787",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:092",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "1b22c86d756302102515433d7f92b4081471c869e928e65ab8d083e26e1f7b01",
+      "mask_sha256": "19afdd25227d50f28a270654df8162df77e20d6c1c802839ceb262bf201370bb",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:094",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "85701022697e4fce019f88fd8435b6406a92418ab68e1c10df633cb69d8d3770",
+      "mask_sha256": "07895fba880a66c9abc2fa2dc6306adc23c677867e9b8a7c27f584e3c91b59a9",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:096",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "e6426ee42f676133e71a79c6406aa4abd760e9b417fe2ea3e7d79d891865373c",
+      "mask_sha256": "23f96835a0ce02d028f9ae6cc00ccce3cd1dd7d5ec9951c1687cd83cfa7dbcac",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:098",
+      "role": "train",
+      "event_group": "Trami-Kristine 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "1f94f26be14d2fd5fb28c094d652ee89d277c157092c42789b58577b1e2211ac",
+      "mask_sha256": "d20961496f561eed4baaf041a461a33d2c46180bd023337f2e8278f5ef4e78a8",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:201",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "cab0a9169e841b52b7d3d8e377bfbcfd6b26e55afb08bbcda15128f3afe183ff",
+      "mask_sha256": "9866716907ddafc27c6ca26419a8edf705e0a8093e0809f9d4d00ec413debcc6",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:202",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "821d36f22d942d1bda67e1bb395c655166addd0c4e24c189961f7461abe421b6",
+      "mask_sha256": "257b097d46b2029d47a383db93ef206a941f0dd0b07d9c2cc83f7316f3f4d30d",
+      "polygons": [
+        {
+          "label": "clear",
+          "points": [
+            [
+              480,
+              110
+            ],
+            [
+              535,
+              110
+            ],
+            [
+              530,
+              205
+            ],
+            [
+              480,
+              205
+            ]
+          ],
+          "mask_checked": false
+        },
+        {
+          "label": "flooded",
+          "points": [
+            [
+              480,
+              395
+            ],
+            [
+              520,
+              395
+            ],
+            [
+              520,
+              495
+            ],
+            [
+              480,
+              495
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Road markings and continuous pavement establish the road; upper visible pavement versus lower brown submerged section. Vehicle, verge and transition omitted.",
+      "draft_positive_pixels": 4000,
+      "draft_clear_pixels": 4990
+    },
+    {
+      "id": "AIFS:203",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "8a5261fac3ab6c7f49892d5657de2d1a10a566f5c5cae02f5bb0749a990baa01",
+      "mask_sha256": "eae8177709a6b785f7c0de817aae37cbfb9f2b85e9368fd60a174db4f8dd31c5",
+      "polygons": [
+        {
+          "label": "flooded",
+          "points": [
+            [
+              365,
+              425
+            ],
+            [
+              475,
+              425
+            ],
+            [
+              440,
+              525
+            ],
+            [
+              330,
+              525
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Central street corridor, water ripples and roadway continuity establish a flooded interior patch. Truck, pedestrians and emerging marked pavement omitted.",
+      "draft_positive_pixels": 11000,
+      "draft_clear_pixels": 0
+    },
+    {
+      "id": "AIFS:204",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "61fce052bf9550d3178dc20f15903548c89757630c197c793a8bc62b11966f81",
+      "mask_sha256": "2e78ea0007e2c97e854ca369c60184d82189dc13c0f4582350fce4d5034178d2",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:205",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "6fb420d3713d60cb4e19a5a1deb8837b34bcaafe7741afeede24f15327584868",
+      "mask_sha256": "a8f1855a912491650aa4a7d151aeff2fc932a5565e8480b4b0236730b6b7088a",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:206",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "7e6cf92c901362a92acdf9271fad5b5b283ab2d2e72001c89591a727d5ccf00f",
+      "mask_sha256": "67143bc7ce13064301245f17450484d7ef9b9e27eae1196110478010a3488aae",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:207",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "3c0a95c9bc248817f9c26aa561a525eeab989ef4bd47ed4d827496bde17079cb",
+      "mask_sha256": "15ae59993df506c997be0651d114ba429027483bf43266694cbfb8084c06af72",
+      "polygons": [
+        {
+          "label": "flooded",
+          "points": [
+            [
+              150,
+              630
+            ],
+            [
+              245,
+              630
+            ],
+            [
+              310,
+              520
+            ],
+            [
+              240,
+              520
+            ]
+          ],
+          "mask_checked": false
+        },
+        {
+          "label": "clear",
+          "points": [
+            [
+              381,
+              663
+            ],
+            [
+              394,
+              663
+            ],
+            [
+              406,
+              730
+            ],
+            [
+              365,
+              730
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Guardrail and lane geometry establish submerged carriageway; small exposed dark pavement island separately marked. Median vegetation and waterline transition omitted.",
+      "draft_positive_pixels": 9070,
+      "draft_clear_pixels": 1809
+    },
+    {
+      "id": "AIFS:208",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "cd40cefec24535ce2c4e1921f20def223eeb981129d0344c0420cadb94c02eb8",
+      "mask_sha256": "697b9f6f308f7deebcb0aff2e9ae5d6881113f2c12b5ae2eba5cc8092ddc5342",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:209",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "8dd6076c0f5c19137b6821da3550e06acdb48e986c32c7084496288461a12651",
+      "mask_sha256": "415bd8fdc52679f489a6496130f558552f1a6223a874bf082313e923ab36c93f",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:211",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "f79b2b17ef26afb134f1d2d09ee7bf45c3a78fc56ce728b0ea736b1ffeb95ef4",
+      "mask_sha256": "b06b0471f35dfb06918959bedfbd59ce969fcd0a6758a3ac1856e953c6ebb100",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:212",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "3edf7a26c513fcc0526bd264749c59dfd5924065a6d78f415b1c0cd3ea957fce",
+      "mask_sha256": "98e7ee74ee0407cb43f39d5d9c7655a0a752e9a4c6d9ababd909f6be53c96658",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:213",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "09ffd5d77a2763431d559badec3e9f90a34951ba3592700c74cb1fb68b4b17b2",
+      "mask_sha256": "57f6b7c78bdcdfe76f2206637d9c0092ead84c5e9785aaa85e1bb0708a1322ea",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:214",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "48aadf18f20c86ddfbbe5dbcbd622d7c164fcf5f05ed1f72d098b481f94ccb93",
+      "mask_sha256": "3d7851037124f9d9917daa59f3762cb3efc97c95ac3099d7752c130b365ccd64",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:215",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "710fc2a3794766866c5b2c10fe30f84f2ba59c92a78e0d035536459f12972a49",
+      "mask_sha256": "672a19f480a292404ac4f6a09309e6aaf61910976353658343fe397be06cf0d8",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:216",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "561ccc9d6e9ab199f002ada34e32257c4ce644126450e595c4e28806ea6f574b",
+      "mask_sha256": "202c6263f4d540ad7fb05f96814e1be5529b501169e8e8f41a6d8d9f76bc5d31",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:217",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "a12b3e60ab88cc19435f73cfb4c014efa1e431099694b4f98e6edb69c3783f42",
+      "mask_sha256": "c1f540f2a612bd118611481b8cd37c5d2deeb49de31dcbdd7218aee018dcbdbe",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:218",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "2c4acf7753988c13fb7370235ed18c7b184ee0bb6b5e131259eb866f87831f31",
+      "mask_sha256": "d62ff4d7124f67f1340f8e6d10a58f7a9fd0cae7cd90dd2a0af4b13f28828df1",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:219",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "c81c4bdf2538e9c6fa2debab85f1f13c4104720c7ec0250c68c50554d1997363",
+      "mask_sha256": "9ed6b658e6d6736838a8f1b6e364cf573b7f133feca26ad7fe73281301c3b1ab",
+      "polygons": [
+        {
+          "label": "flooded",
+          "points": [
+            [
+              480,
+              350
+            ],
+            [
+              565,
+              350
+            ],
+            [
+              590,
+              510
+            ],
+            [
+              450,
+              510
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Straight industrial street corridor with continuous markings beneath water; central water-covered patch only. Adjacent yards and buildings omitted.",
+      "draft_positive_pixels": 18000,
+      "draft_clear_pixels": 0
+    },
+    {
+      "id": "AIFS:220",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "bb016892fd8a77421f6cf151742bacefc897c8398ef49e5b92917b5ef8dd2be6",
+      "mask_sha256": "3e953f2e4d2ac35e6b58658448c837b5790f83743f651e4bcda204b539566efb",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:221",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "a6509df7925812374c137228be8b6e8698d4b2e98496d6130bc3123191ffa141",
+      "mask_sha256": "83b3f73ae73263d68c440dc4d66cb627ecf6a96bcab06f5daccb419ab9bfe9b5",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:222",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "0a8eb7ae17805ad508e61f5d69562ec2a3882748636c5a50773a684ec49a2c60",
+      "mask_sha256": "e114f7d31ef207ce0a92d9f36cf41c46d2b76ec68502657afb34d702fb8e1faa",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:223",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "70ecc99328d65f68b1d23572eb60afe6cbc63d9ed5fb61183c2c116e3692de5b",
+      "mask_sha256": "f25c938f360866bcdbeb24f1c69849238afe418d8b489310f46e9a021d1cabce",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:224",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "662acb0f7b6ceef859a05ed81d7775401350bd9ba997f1ba7e1a83c2242c0331",
+      "mask_sha256": "ea7e5080559a35da3e35667b215ea8811541543bb42399f7de75d4cd1fddf5b5",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:225",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "2a54ff8e69cf40d88c6e6b282545274734c3c2835886f881d439e7898a31fe8e",
+      "mask_sha256": "3b9437018a2ffa4052a171ddbdb2dac69cff9242f1bae07fca813d4aac415b2c",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:226",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "16bbb9a43d6c4b1c0bb3ed96dfd4ed00370fc85a0e75f328fe499b7bfc4ba98c",
+      "mask_sha256": "7df8ebd28ff825ab836ff2ed453923c8ae0669f925bcd07c0e5ac434ac55b8bb",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:227",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "1fb052f86509f3a601802a686270c355efcda5f4e776c46938f3305c2c17c6d9",
+      "mask_sha256": "ea5b97011396584faf1ef93f0907f5c2f54dde513546d1060dcdcd4301336eef",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:228",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "eb37ce701c98432085f3f6cfb6985d3e11984ff3880c4eec0c976c7659b41d95",
+      "mask_sha256": "705d6cd7dfa478b5de432e656882df75737f5fb8967b2eb4662bb7a93903c6cf",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:230",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "f98edf0404470611dbd47654f704fc3fbed8b4bb593757a3e14cce32b9903a43",
+      "mask_sha256": "b371193f25978ae8ce4f5f1dca33facf6c85c78babe01eaaf1f9f14f097a8c72",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:231",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "596bf59b2a502a046b49b1eeeda5340f97e82ba66c7439a924665400449e67c2",
+      "mask_sha256": "70cca3dd0dfae18130bbb770dbdf77ea08869c7b6b64e7b0d27fbefef37b8df7",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:232",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "ec6696870d92d13a9e3277a3589426da92677bbb35b7f680a644ca086992637a",
+      "mask_sha256": "42a74b20ceeb8315c91419792b4da70b89628d28cd8dcc898fc283dac3bd12fe",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:233",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "551f849c2ab45b0554748a2946569ba4cab6da402021aa266d667ed6b7806646",
+      "mask_sha256": "c6c49b91efc0a31280f4f75484d13cf7123d374c78e85d814b11a2765c3638cb",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:234",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "61d96af125277a611fe0ce9a74a72eee90998561d5c842e5790079a1c8bd85be",
+      "mask_sha256": "3a6712e2d45caba4b8aeaa1f12447eb09c6cd6a722a3827e917651b055f3ad48",
+      "polygons": [
+        {
+          "label": "clear",
+          "points": [
+            [
+              265,
+              450
+            ],
+            [
+              305,
+              450
+            ],
+            [
+              240,
+              610
+            ],
+            [
+              190,
+              610
+            ]
+          ],
+          "mask_checked": false
+        },
+        {
+          "label": "flooded",
+          "points": [
+            [
+              470,
+              365
+            ],
+            [
+              530,
+              365
+            ],
+            [
+              530,
+              435
+            ],
+            [
+              465,
+              435
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Divided highway: visible marked left carriageway and water-covered right carriageway. Vehicle wake, shoulders and uncertain waterline omitted.",
+      "draft_positive_pixels": 4375,
+      "draft_clear_pixels": 7200
+    },
+    {
+      "id": "AIFS:235",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "12bf8ede93f087d9446f352452b6d1af636d178b3fd752679e76a50ba5018f38",
+      "mask_sha256": "3a04dd44378e4cb225b7294469128efdfc10941fd91efd3e26f763477103e77c",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:236",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "c2da6b725428ef6182159ed129fa9aeb734b3c2b81ca43265ed12ce5bf3bee11",
+      "mask_sha256": "a0ec3cca82e2c00043cf74f213242f2ba96a22f33ef8cd24e23e9eaf6b15f0c9",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:238",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "93bc21906d5f5cb22e889b1146fb92efed9afae33fcfbfa44749c58cf79fe3de",
+      "mask_sha256": "74640b79a3d5e752ee7a749f95b76e3b803f719bd815a84a96ac1814ed0bca39",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:239",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "e1e933adc7ad8df1db12e143f10e60e263c924a48ad8f0e2797306822a2a5a7d",
+      "mask_sha256": "69ad1cd84be12e25deacbf8f81cb1ed50e69a68c6b5207d0719b556114e661c1",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:240",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "ee7de15995c247faf31d76ab56dc941c152d6240699da9a142ddf3ff1458a355",
+      "mask_sha256": "54ca9743c919142ebda0a0da7139f9a8df9a1200a59f0262dab68eaae1751d39",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:241",
+      "role": "train",
+      "event_group": "California floods 2023",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "d30c9649a20406c8df868c67fd8483a30edf1afecb372ca056215b58aeaf42a3",
+      "mask_sha256": "75d89f0fe2027c21e02d26431ee8d8712479ab2fe06ad97cbbaf38fd605dc78a",
+      "polygons": [
+        {
+          "label": "flooded",
+          "points": [
+            [
+              415,
+              410
+            ],
+            [
+              510,
+              410
+            ],
+            [
+              535,
+              550
+            ],
+            [
+              355,
+              550
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Marked highway submerged near foreground; small central flooded interior patch avoiding car, railway and exposed crown.",
+      "draft_positive_pixels": 19240,
+      "draft_clear_pixels": 0
+    },
+    {
+      "id": "AIFS:368",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "da1c5ff660a2a2511e3ba29ec68df6dcfdb5792bfd83425076040f36fee59dd0",
+      "mask_sha256": "c920c743b63a021f5fd57c9d8cc19a3729b8d15bd549fdd5897f3c9e030f36a8",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:369",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "c576fa82ff3727d5b56b31664a3dbc874062f1b0dff19a75316ff31c87d343ad",
+      "mask_sha256": "9d2088b75d266c0a8e3e2e203f3c52aab27e8ba261a5084f24d801ff677635a3",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:371",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "faf15346ef593ddcbbaa5b3878a32cd32048c83c72fcf71c6ee089055c48a8fd",
+      "mask_sha256": "eb14781508dae44d528ed49970c5c52ee22a721321c70ffaa198904ff845f0c7",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:372",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "c5764303d71ab4b0d4a773200575b6c0814fa93a1ee48f77fcb89c416d12b147",
+      "mask_sha256": "d55ceb5f3ebd86bc5678b6c7210ea9f4de5a59932e84e9e44ed4f73eda57fbd9",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:374",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "2cc7cb4e363f9e45e5b17f407adc35a36c8b6b19d336b76b05b2e69e4533f6e4",
+      "mask_sha256": "ec24da2d98d469ed0a898c1bdadcea06dc621cc9519797500e99e7dc1750f566",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:375",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "76a56e5b2d8f5e11efd2ab9e8d3d1dbee08bf370e621be427cdcb895de4bbab7",
+      "mask_sha256": "b7e845d27bc4e5fe8fcf9cdf8c43820ec768948ea375a8fe290762e7d56ff2fa",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:376",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "28f28fe6a09ee390e925f9b817b722f582e2e2d3d60927e8df3d16e20cc76050",
+      "mask_sha256": "c129ba7c812e4d1b7309fec3d3c56344b87b676e39ec1283f012a8298de7fcdc",
+      "polygons": [
+        {
+          "label": "clear",
+          "points": [
+            [
+              605,
+              645
+            ],
+            [
+              620,
+              645
+            ],
+            [
+              660,
+              735
+            ],
+            [
+              635,
+              735
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Visible dry dirt street between buildings; interior patch away from walls, roofs and tree occlusion. Nearby flooded courtyards are not labelled roads.",
+      "draft_positive_pixels": 0,
+      "draft_clear_pixels": 1785
+    },
+    {
+      "id": "AIFS:377",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "c46804d20e170f8534094fa5b09acb02109c714fe13c43dbf920ebf3fed3886d",
+      "mask_sha256": "2335b006c3ed7c9032ffd6db4e9c4177a75db0f1cb0be60436058dbc0d0f3ad8",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    },
+    {
+      "id": "AIFS:378",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "native-resolution RGB",
+      "status": "partial_polygon_draft",
+      "image_sha256": "46cd8a0fb74c3a69ca60957000d48a1776c0203f375a6bb7872e3cfd8640b747",
+      "mask_sha256": "8a57cf359d23520d795dfd7165fc36dab9f16cdae32ad3e67f0a7b33933067b3",
+      "polygons": [
+        {
+          "label": "flooded",
+          "points": [
+            [
+              90,
+              330
+            ],
+            [
+              115,
+              310
+            ],
+            [
+              205,
+              380
+            ],
+            [
+              180,
+              405
+            ]
+          ],
+          "mask_checked": false
+        }
+      ],
+      "notes": "Flooded diagonal street established by curb, adjoining intersection and utility alignment; small interior patch avoiding people, trees and buildings.",
+      "draft_positive_pixels": 3855,
+      "draft_clear_pixels": 0
+    },
+    {
+      "id": "AIFS:379",
+      "role": "train",
+      "event_group": "Maiduguri floods 2024",
+      "review_type": "Codex AI visual draft, not human-verified ground truth",
+      "inspection": "512x384 contact-sheet triage only",
+      "status": "needs_further_review_no_target",
+      "image_sha256": "ba2d055f57daafe9bd7df39c823dda8170cffd55c269fcbd692449595812f811",
+      "mask_sha256": "54367419540dd67049dad5e77c6ea1bfa7301e2c9ddabe9826da89155e436bf9",
+      "polygons": [],
+      "notes": "No road target assigned in this pass. Sheet triage is insufficient for reliable native pixel labels; do not infer clear or flooded roads from this omission."
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # Reviewer handoff: aerial flooded-road labels
 
-The published AIFloodSense masks identify water, buildings and sky, not roads. A human must establish road support before we can use this source for flooded-road training or evaluation. This tool does not display any model prediction. It never edits earlier experiment labels.
+The published AIFloodSense masks identify water, buildings and sky, not roads. Additional road annotation is needed. AI drafts can support exploratory training; independent verification is needed before calling them verified evaluation truth. This tool does not display any model prediction. It never edits earlier experiment labels.
+
+The user has since requested AI assistance because they cannot judge the labels. **They are not expected to complete or certify these annotations themselves.** Eight images now contain partial Codex AI drafts; all are saved as drafts with unchecked human attestations. AI drafts may be used in an explicitly declared weakly supervised training study, while an independent qualified reviewer or an existing verified benchmark is needed for credible test-road ground truth. The instructions below are the handoff for such a reviewer, not a request for the user to guess.
 
 Open <http://127.0.0.1:8766>. If it is unavailable, run this in PowerShell and keep that window open:
 

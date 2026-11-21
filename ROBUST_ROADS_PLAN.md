@@ -4,6 +4,8 @@
 
 Source research, a registered event partition, development QA, a local annotation tool, and four model implementations are complete. **New road labels have not been human verified; scientific retraining and new-event inference have not started.** A runnable Rutgers training package is not yet claimed. The next dependency is genuine road-label review, followed by the training/evaluation pipeline and its verification.
 
+**Updated annotation route:** the user cannot judge road labels confidently and requested Codex assistance. Do not require them to sign off on labels they cannot assess. `robust_ai_review.py` now records contact-sheet triage of all 65 training candidates, native inspection of nine, and eight partial AI polygon drafts. They are explicitly AI annotations, not independently verified truth, and do not unlock the human-review freeze. The remaining 57 frames have no assigned target in this pass. These sparse interiors could seed a separately declared weakly supervised training arm; they do not establish complete pavement coverage or full-road recall. Validation and prospective test RGB remain unviewed in this AI development pass. The original human-review route below remains available for a qualified reviewer; independent evaluation truth is still required for a strong accuracy claim.
+
 Perfection is not a scientifically supportable promise. The objective is to reduce both missed flooded-road pixels and false alarms on an unseen event, with honest uncertainty and human assessment. The output does not establish whether a road is safe, passable, or the fastest emergency route.
 
 ## Data and permissions
