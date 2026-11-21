@@ -1,0 +1,11 @@
+{
+  "historical_results_unchanged": 4105,
+  "baseline_checkpoints_unchanged": 22,
+  "new_checkpoints_checked": 9,
+  "new_test_rankings_checked": 31,
+  "candidate_labels_fixed": true,
+  "distinct_queue_counts_and_ap_independently_verified": true,
+  "checkpoint_epochs_and_family_selected_only_on_validation": true,
+  "recommended_family": "top2_bce",
+  "protocol_sha256": "233187c6f4b36ecc65c67856aa66d1f23984b6c9ca98165b5951ae438bf05dfd"
+}

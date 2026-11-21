@@ -1,0 +1,23 @@
+{
+  "protocol_sha256": "233187c6f4b36ecc65c67856aa66d1f23984b6c9ca98165b5951ae438bf05dfd",
+  "test_manifest_sha256": "e0b62dcfc5075250a9ecc9baafd7067ce263c4f4c3df682884fe7e3f0ba6317e",
+  "selected_checkpoints_sha256": "5516410db261a3e87ae49e504daa3292fbb875e5af69556b66ef7e6623430f28",
+  "family_selection_sha256": "900b95fd57afbabf9e3abef42600b2f619716fbdc4e7ebf49ae159ad3d126561",
+  "development_lock": {
+    "train.jsonl": "542b0b1ff8fc1036730a54f4745e7af37fcde943413311d236f17119d5ba4731",
+    "validation.jsonl": "25346ad884198e95784a1f21bcbf34eb337ed6821d3042127045f337472ddb63",
+    "development_summary.json": "f1403a2930b9f311920960e3569a1735ff8e8f352c7c26b966b4279e4e29f712"
+  },
+  "no_test_fitting_or_selection": true,
+  "checkpoints": {
+    "mean_bce_2026": "8611e770a121ad3459428590d86f941b4e3d6aa95ca2c4ce98959a5ab5d958dc",
+    "top2_bce_2026": "cdf73b342b6f47a1e8d392a870b16ccb4dc9ea37a7ee7bf0c690b90ac7ef387b",
+    "top2_rank_2026": "d3b55718943e5fed1c350dd913ae06646beb78b8b01d619f6e77672578061a26",
+    "mean_bce_2027": "a6fdcf8aa6c705d8542c74d6b5b0f27af8c7f8fbe5cdde6eb26132e01c4b9eb7",
+    "top2_bce_2027": "8c67313471ca5398310303eb68e9255ffd5feb28dd29ded8520c84980f768adb",
+    "top2_rank_2027": "9ce22c5f6b7e953ff1b950b757541e451aa99af528b7487f51f881d403784731",
+    "mean_bce_2028": "700c3d730efd81c3828de43ec9ca490c47d206e24240de036bcd004ca66c3ec9",
+    "top2_bce_2028": "2fd579759f4f094b898e61955b4ca5328c39c675d8babecdefe8daeafee786ad",
+    "top2_rank_2028": "e3aba9ce0086e540298dcfe204e3a7b101f55d9e1cdadd258b6dfb303e28e7ac"
+  }
+}

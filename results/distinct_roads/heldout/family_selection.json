@@ -1,0 +1,19 @@
+{
+  "recommended": "top2_bce",
+  "validation_only": true,
+  "families": {
+    "mean_bce": {
+      "mean_event_distinct_precision": 0.5416666666666666,
+      "mean_event_row_ap": 0.6097490277194494
+    },
+    "top2_bce": {
+      "mean_event_distinct_precision": 0.6249999999999999,
+      "mean_event_row_ap": 0.6787615775352319
+    },
+    "top2_rank": {
+      "mean_event_distinct_precision": 0.5916666666666667,
+      "mean_event_row_ap": 0.6734039850538108
+    }
+  },
+  "selected_sha256": "5516410db261a3e87ae49e504daa3292fbb875e5af69556b66ef7e6623430f28"
+}

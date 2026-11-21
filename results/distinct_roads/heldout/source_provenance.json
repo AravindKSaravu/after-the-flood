@@ -1,0 +1,653 @@
+{
+  "files": {
+    "data/distinct_roads/porto/22_213131133031_1040010096551700.json": "dcec2be0ee81a713047eb110150d3fc9c431e96f36cec6b75da9cfa524458d54",
+    "data/distinct_roads/porto/22_213131133120_1040010096551700.json": "98015cc641d930ae9f14d7d582ab37902969b4985ee0cd2e58e2d3ecfed4c94b",
+    "data/distinct_roads/porto/22_213131133121_1040010096551700.json": "2bcff64bbbf81ff920a358b7cdfe58b11a96d29840ac0788301bb0f49d07fe35",
+    "data/distinct_roads/porto/aoi.geojson": "a1041e0dc9cce3a5b0ddca705ab0bbfdab2cd5b490bf64082436e32b83235ad0",
+    "data/distinct_roads/porto/collection.json": "6515d5ca8ff7c6da23ae1623adfc572e8c0148877783187ba77f4d382d07e56c",
+    "data/distinct_roads/porto/extent.geojson": "db5624d540a6ce55ec439d1f40e0897419a2d84d75cd3a2a1255818322a15bce",
+    "data/distinct_roads/porto/osm_preflood.json": "34eca0fa31d8ff9eb4533e6a898876a587eba5bfa48023b01e6e258b5b67f222",
+    "data/distinct_roads/porto/osm_preflood.query.txt": "43ece9a602797df16acb3b300a6226b9970d2ecc5a52b42d1e6f94c2a3393fe2"
+  },
+  "imagery": {
+    "22_213131133031_1040010096551700-visual.tif": {
+      "url": "https://maxar-opendata.s3.amazonaws.com/events/Brazil-Flooding-May24/ard/22/213131133031/2024-05-08/1040010096551700-visual.tif",
+      "bytes": 40072582,
+      "sha256": "fa1be58e3d40903fb1d3c76fcc914011943cc0780f759471b857cd22d8d0b223",
+      "stac": {
+        "type": "Feature",
+        "stac_version": "1.0.0",
+        "stac_extensions": [
+          "https://stac-extensions.github.io/view/v1.0.0/schema.json",
+          "https://stac-extensions.github.io/projection/v1.0.0/schema.json",
+          "https://stac-extensions.github.io/eo/v1.0.0/schema.json",
+          "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+          "https://stac-extensions.github.io/grid/v1.0.0/schema.json"
+        ],
+        "id": "22/213131133031/1040010096551700",
+        "properties": {
+          "datetime": "2024-05-08 13:24:13Z",
+          "platform": "WV03",
+          "gsd": 0.34,
+          "ard_metadata_version": "0.0.1",
+          "catalog_id": "1040010096551700",
+          "utm_zone": 22,
+          "quadkey": "213131133031",
+          "view:off_nadir": 17.5,
+          "view:azimuth": 102.9,
+          "view:incidence_angle": 70.8,
+          "view:sun_azimuth": 34.7,
+          "view:sun_elevation": 35.0,
+          "proj:epsg": 32722,
+          "proj:geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  480156.25,
+                  6665438.757814858
+                ],
+                [
+                  477925.9324264346,
+                  6665486.035288459
+                ],
+                [
+                  477408.9779261509,
+                  6666073.947209268
+                ],
+                [
+                  476931.6008570783,
+                  6666227.537541143
+                ],
+                [
+                  476575.893809958,
+                  6666320.642528097
+                ],
+                [
+                  476314.44703984074,
+                  6666427.790964365
+                ],
+                [
+                  475952.40383712255,
+                  6667166.449071019
+                ],
+                [
+                  475060.00407834706,
+                  6667309.402484607
+                ],
+                [
+                  475047.8169463866,
+                  6668308.00604335
+                ],
+                [
+                  480156.25,
+                  6668367.097605771
+                ],
+                [
+                  480156.25,
+                  6665438.757814858
+                ]
+              ]
+            ]
+          },
+          "grid:code": "MXRA-Z22-213131133031",
+          "proj:bbox": [
+            475047.8169463866,
+            6665438.757814858,
+            480156.25,
+            6668367.097605771
+          ],
+          "tile:data_area": 11.5,
+          "tile:clouds_area": 0.0,
+          "tile:clouds_percent": 0
+        },
+        "bbox": [
+          -51.259014,
+          -30.142199443527677,
+          -51.2059855476093,
+          -30.115761829011973
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -51.2060404186738,
+                -30.142199443527677
+              ],
+              [
+                -51.229197,
+                -30.141743
+              ],
+              [
+                -51.234552,
+                -30.136428
+              ],
+              [
+                -51.239505,
+                -30.135033
+              ],
+              [
+                -51.243196,
+                -30.134186
+              ],
+              [
+                -51.245908,
+                -30.133214
+              ],
+              [
+                -51.24965,
+                -30.126541
+              ],
+              [
+                -51.258911,
+                -30.125233
+              ],
+              [
+                -51.259014,
+                -30.116221
+              ],
+              [
+                -51.2059855476093,
+                -30.115761829011973
+              ],
+              [
+                -51.2060404186738,
+                -30.142199443527677
+              ]
+            ]
+          ]
+        },
+        "links": [
+          {
+            "rel": "collection",
+            "href": "../../../acquisition_collections/1040010096551700_collection.json",
+            "type": "application/json"
+          },
+          {
+            "rel": "parent",
+            "href": "../../../acquisition_collections/1040010096551700_collection.json",
+            "type": "application/json"
+          },
+          {
+            "rel": "root",
+            "href": "../../../order_collections/6450087150176608331_root_collection.json",
+            "type": "application/json"
+          }
+        ],
+        "assets": {
+          "data-mask": {
+            "type": "application/geopackage+sqlite3",
+            "title": "Data Mask",
+            "href": "./1040010096551700-data-mask.gpkg",
+            "roles": [
+              "data-mask"
+            ]
+          },
+          "ms_analytic": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "title": "Multispectral Image",
+            "href": "./1040010096551700-ms.tif",
+            "proj:bbox": [
+              474843.75,
+              6664843.75,
+              480156.25,
+              6670156.25
+            ],
+            "proj:shape": [
+              4052,
+              4052
+            ],
+            "proj:transform": [
+              1.311080947680158,
+              0.0,
+              474843.75,
+              0.0,
+              -1.311080947680158,
+              6670156.25,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "eo:bands": [
+              {
+                "name": "BAND_C",
+                "common_name": "coastal",
+                "description": "Coastal Blue"
+              },
+              {
+                "name": "BAND_B",
+                "common_name": "blue",
+                "description": "Blue"
+              },
+              {
+                "name": "BAND_G",
+                "common_name": "green",
+                "description": "Green"
+              },
+              {
+                "name": "BAND_Y",
+                "common_name": "yellow",
+                "description": "Yellow"
+              },
+              {
+                "name": "BAND_R",
+                "common_name": "red",
+                "description": "Red"
+              },
+              {
+                "name": "BAND_RE",
+                "common_name": "rededge",
+                "description": "Red Edge 1"
+              },
+              {
+                "name": "BAND_N",
+                "common_name": "nir08",
+                "description": "Near Infrared 1"
+              },
+              {
+                "name": "BAND_N2",
+                "common_name": "nir09",
+                "description": "Near Infrared 2"
+              }
+            ],
+            "roles": [
+              "data"
+            ]
+          },
+          "pan_analytic": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "title": "Panchromatic Image",
+            "href": "./1040010096551700-pan.tif",
+            "proj:bbox": [
+              474843.75,
+              6664843.75,
+              480156.25,
+              6670156.25
+            ],
+            "proj:shape": [
+              16208,
+              16208
+            ],
+            "proj:transform": [
+              0.3277702369200395,
+              0.0,
+              474843.75,
+              0.0,
+              -0.3277702369200395,
+              6670156.25,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "eo:bands": [
+              {
+                "name": "BAND_P",
+                "description": "Pan"
+              }
+            ],
+            "roles": [
+              "data"
+            ]
+          },
+          "visual": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "title": "Visual Image",
+            "href": "./1040010096551700-visual.tif",
+            "proj:bbox": [
+              474843.75,
+              6664843.75,
+              480156.25,
+              6670156.25
+            ],
+            "proj:shape": [
+              17408,
+              17408
+            ],
+            "proj:transform": [
+              0.30517578125,
+              0.0,
+              474843.75,
+              0.0,
+              -0.30517578125,
+              6670156.25,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "eo:bands": [
+              {
+                "name": "BAND_R",
+                "common_name": "red",
+                "description": "Red"
+              },
+              {
+                "name": "BAND_G",
+                "common_name": "green",
+                "description": "Green"
+              },
+              {
+                "name": "BAND_B",
+                "common_name": "blue",
+                "description": "Blue"
+              }
+            ],
+            "roles": [
+              "visual"
+            ]
+          }
+        },
+        "collection": "1040010096551700",
+        "_source_url": "https://maxar-opendata.s3.amazonaws.com/events/Brazil-Flooding-May24/ard/22/213131133031/2024-05-08/1040010096551700.json"
+      }
+    },
+    "22_213131133120_1040010096551700-visual.tif": {
+      "url": "https://maxar-opendata.s3.amazonaws.com/events/Brazil-Flooding-May24/ard/22/213131133120/2024-05-08/1040010096551700-visual.tif",
+      "bytes": 49611030,
+      "sha256": "2d8c6f736e1a32ce52c55aaaac085f33f8e7ad44a76f9b32f62641952c0a718d",
+      "stac": {
+        "type": "Feature",
+        "stac_version": "1.0.0",
+        "stac_extensions": [
+          "https://stac-extensions.github.io/view/v1.0.0/schema.json",
+          "https://stac-extensions.github.io/projection/v1.0.0/schema.json",
+          "https://stac-extensions.github.io/eo/v1.0.0/schema.json",
+          "https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+          "https://stac-extensions.github.io/grid/v1.0.0/schema.json"
+        ],
+        "id": "22/213131133120/1040010096551700",
+        "properties": {
+          "datetime": "2024-05-08 13:24:13Z",
+          "platform": "WV03",
+          "gsd": 0.34,
+          "ard_metadata_version": "0.0.1",
+          "catalog_id": "1040010096551700",
+          "utm_zone": 22,
+          "quadkey": "213131133120",
+          "view:off_nadir": 17.1,
+          "view:azimuth": 103.2,
+          "view:incidence_angle": 71.2,
+          "view:sun_azimuth": 34.7,
+          "view:sun_elevation": 35.0,
+          "proj:epsg": 32722,
+          "proj:geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  479843.75,
+                  6668363.482776515
+                ],
+                [
+                  485156.25,
+                  6668424.934873874
+                ],
+                [
+                  485156.25,
+                  6665332.769604567
+                ],
+                [
+                  479843.75,
+                  6665445.382078001
+                ],
+                [
+                  479843.75,
+                  6668363.482776515
+                ]
+              ]
+            ]
+          },
+          "grid:code": "MXRA-Z22-213131133120",
+          "proj:bbox": [
+            479843.75,
+            6665332.769604567,
+            485156.25,
+            6668424.934873874
+          ],
+          "tile:data_area": 15.9,
+          "tile:clouds_area": 0.0,
+          "tile:clouds_percent": 0
+        },
+        "bbox": [
+          -51.209285007536494,
+          -30.14322273033398,
+          -51.154083053286335,
+          -30.115312407644293
+        ],
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -51.20922946650609,
+                -30.115789917960033
+              ],
+              [
+                -51.154083053286335,
+                -30.115312407644293
+              ],
+              [
+                -51.154126386129995,
+                -30.14322273033398
+              ],
+              [
+                -51.209285007536494,
+                -30.142135488854684
+              ],
+              [
+                -51.20922946650609,
+                -30.115789917960033
+              ]
+            ]
+          ]
+        },
+        "links": [
+          {
+            "rel": "collection",
+            "href": "../../../acquisition_collections/1040010096551700_collection.json",
+            "type": "application/json"
+          },
+          {
+            "rel": "parent",
+            "href": "../../../acquisition_collections/1040010096551700_collection.json",
+            "type": "application/json"
+          },
+          {
+            "rel": "root",
+            "href": "../../../order_collections/6450087150176608331_root_collection.json",
+            "type": "application/json"
+          }
+        ],
+        "assets": {
+          "data-mask": {
+            "type": "application/geopackage+sqlite3",
+            "title": "Data Mask",
+            "href": "./1040010096551700-data-mask.gpkg",
+            "roles": [
+              "data-mask"
+            ]
+          },
+          "ms_analytic": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "title": "Multispectral Image",
+            "href": "./1040010096551700-ms.tif",
+            "proj:bbox": [
+              479843.75,
+              6664843.75,
+              485156.25,
+              6670156.25
+            ],
+            "proj:shape": [
+              4052,
+              4052
+            ],
+            "proj:transform": [
+              1.311080947680158,
+              0.0,
+              479843.75,
+              0.0,
+              -1.311080947680158,
+              6670156.25,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "eo:bands": [
+              {
+                "name": "BAND_C",
+                "common_name": "coastal",
+                "description": "Coastal Blue"
+              },
+              {
+                "name": "BAND_B",
+                "common_name": "blue",
+                "description": "Blue"
+              },
+              {
+                "name": "BAND_G",
+                "common_name": "green",
+                "description": "Green"
+              },
+              {
+                "name": "BAND_Y",
+                "common_name": "yellow",
+                "description": "Yellow"
+              },
+              {
+                "name": "BAND_R",
+                "common_name": "red",
+                "description": "Red"
+              },
+              {
+                "name": "BAND_RE",
+                "common_name": "rededge",
+                "description": "Red Edge 1"
+              },
+              {
+                "name": "BAND_N",
+                "common_name": "nir08",
+                "description": "Near Infrared 1"
+              },
+              {
+                "name": "BAND_N2",
+                "common_name": "nir09",
+                "description": "Near Infrared 2"
+              }
+            ],
+            "roles": [
+              "data"
+            ]
+          },
+          "pan_analytic": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "title": "Panchromatic Image",
+            "href": "./1040010096551700-pan.tif",
+            "proj:bbox": [
+              479843.75,
+              6664843.75,
+              485156.25,
+              6670156.25
+            ],
+            "proj:shape": [
+              16208,
+              16208
+            ],
+            "proj:transform": [
+              0.3277702369200395,
+              0.0,
+              479843.75,
+              0.0,
+              -0.3277702369200395,
+              6670156.25,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "eo:bands": [
+              {
+                "name": "BAND_P",
+                "description": "Pan"
+              }
+            ],
+            "roles": [
+              "data"
+            ]
+          },
+          "visual": {
+            "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+            "title": "Visual Image",
+            "href": "./1040010096551700-visual.tif",
+            "proj:bbox": [
+              479843.75,
+              6664843.75,
+              485156.25,
+              6670156.25
+            ],
+            "proj:shape": [
+              17408,
+              17408
+            ],
+            "proj:transform": [
+              0.30517578125,
+              0.0,
+              479843.75,
+              0.0,
+              -0.30517578125,
+              6670156.25,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "eo:bands": [
+              {
+                "name": "BAND_R",
+                "common_name": "red",
+                "description": "Red"
+              },
+              {
+                "name": "BAND_G",
+                "common_name": "green",
+                "description": "Green"
+              },
+              {
+                "name": "BAND_B",
+                "common_name": "blue",
+                "description": "Blue"
+              }
+            ],
+            "roles": [
+              "visual"
+            ]
+          }
+        },
+        "collection": "1040010096551700",
+        "_source_url": "https://maxar-opendata.s3.amazonaws.com/events/Brazil-Flooding-May24/ard/22/213131133120/2024-05-08/1040010096551700.json"
+      }
+    }
+  },
+  "metadata_feasibility": {
+    "rows": 2747,
+    "positive_rows": 296,
+    "source_roads": 1471,
+    "positive_source_roads": 210,
+    "all_clear_source_roads": 1261,
+    "excluded": {
+      "boundary_or_ambiguous": 151,
+      "short": 223,
+      "unobserved_or_outside": 940,
+      "non_motor_road": 227,
+      "bridge_or_tunnel": 17,
+      "duplicate": 1
+    },
+    "model_inference_performed": false,
+    "date_offset_hours": 8.6,
+    "reason": "Complete available cloud-free May8 image footprint inside official CEMS AOI; no label balancing or model-score choice."
+  },
+  "extent_count": 4086,
+  "extent_url": "https://arcgis-maps.jrc.ec.europa.eu/hosted_server/rest/services/Hosted/EMSN194_Vector_Layers_Extent_Temporal_Evolution_08_05_2024/FeatureServer/0",
+  "aoi_url": "https://arcgis-maps.jrc.ec.europa.eu/hosted_server/rest/services/Hosted/EMSN194_Vector_Layers_Area_of_Interest/FeatureServer/0",
+  "source_label_time": "2024-05-08T22:00:00Z",
+  "rgb_time": "2024-05-08T13:24:13Z",
+  "offset_hours": 8.5964,
+  "qualification": "CEMS P06 model-assisted extent, not independently observed road flooding; timing and boundary uncertainty remain."
+}

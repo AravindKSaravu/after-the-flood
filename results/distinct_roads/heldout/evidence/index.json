@@ -1,0 +1,162 @@
+[
+  {
+    "segment_id": "Porto2024:OSM938804307:0",
+    "parent_id": "OSM:938804307",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 8.365222930908203
+  },
+  {
+    "segment_id": "Porto2024:OSM919022135:0",
+    "parent_id": "OSM:919022135",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 7.914551734924316
+  },
+  {
+    "segment_id": "Porto2024:OSM927948768:0",
+    "parent_id": "OSM:927948768",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 7.00976824760437
+  },
+  {
+    "segment_id": "Porto2024:OSM973024682:0",
+    "parent_id": "OSM:973024682",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 1,
+    "score": 6.999464988708496
+  },
+  {
+    "segment_id": "Porto2024:OSM943135358:0",
+    "parent_id": "OSM:943135358",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 6.382460117340088
+  },
+  {
+    "segment_id": "Porto2024:OSM312466794:1",
+    "parent_id": "OSM:312466794",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 6.184981346130371
+  },
+  {
+    "segment_id": "Porto2024:OSM244335056:1",
+    "parent_id": "OSM:244335056",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 5.769199728965759
+  },
+  {
+    "segment_id": "Porto2024:OSM657673097:0",
+    "parent_id": "OSM:657673097",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 5.627695202827454
+  },
+  {
+    "segment_id": "Porto2024:OSM69584702:5",
+    "parent_id": "OSM:69584702",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 5.459402084350586
+  },
+  {
+    "segment_id": "Porto2024:OSM917257819:0",
+    "parent_id": "OSM:917257819",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 5.242756128311157
+  },
+  {
+    "segment_id": "Porto2024:OSM356397601:0",
+    "parent_id": "OSM:356397601",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 5.238260626792908
+  },
+  {
+    "segment_id": "Porto2024:OSM975866808:0",
+    "parent_id": "OSM:975866808",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 5.220924139022827
+  },
+  {
+    "segment_id": "Porto2024:OSM564110267:1",
+    "parent_id": "OSM:564110267",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 5.0583261251449585
+  },
+  {
+    "segment_id": "Porto2024:OSM166118432:3",
+    "parent_id": "OSM:166118432",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 4.6089935302734375
+  },
+  {
+    "segment_id": "Porto2024:OSM941410569:0",
+    "parent_id": "OSM:941410569",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 4.554965615272522
+  },
+  {
+    "segment_id": "Porto2024:OSM699666557:0",
+    "parent_id": "OSM:699666557",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 4.502300977706909
+  },
+  {
+    "segment_id": "Porto2024:OSM917257811:0",
+    "parent_id": "OSM:917257811",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 4.37751317024231
+  },
+  {
+    "segment_id": "Porto2024:OSM38856857:0",
+    "parent_id": "OSM:38856857",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 4.320059299468994
+  },
+  {
+    "segment_id": "Porto2024:OSM941430905:0",
+    "parent_id": "OSM:941430905",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 4.314374566078186
+  },
+  {
+    "segment_id": "Porto2024:OSM940253353:0",
+    "parent_id": "OSM:940253353",
+    "event": "Rio Grande do Sul flood May 2024",
+    "scene": "Porto-Alegre-south-20240508",
+    "label": 0,
+    "score": 4.241525650024414
+  }
+]

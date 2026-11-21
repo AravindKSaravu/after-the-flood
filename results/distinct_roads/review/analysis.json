@@ -1,0 +1,294 @@
+{
+  "posthoc_diagnostic_only": true,
+  "no_new_inference_or_fitting": true,
+  "validation_selected_family": "top2_bce",
+  "validation": {
+    "mean_bce": {
+      "mean_event_distinct_precision": 0.5416666666666666,
+      "mean_event_row_ap": 0.6097490277194494
+    },
+    "top2_bce": {
+      "mean_event_distinct_precision": 0.6249999999999999,
+      "mean_event_row_ap": 0.6787615775352319
+    },
+    "top2_rank": {
+      "mean_event_distinct_precision": 0.5916666666666667,
+      "mean_event_row_ap": 0.6734039850538108
+    }
+  },
+  "test": {
+    "mean_bce": {
+      "found": [
+        1,
+        1,
+        1
+      ],
+      "mean_precision": 0.05000000000000001,
+      "mean_row_ap": 0.1054894641098487
+    },
+    "top2_bce": {
+      "found": [
+        1,
+        1,
+        2
+      ],
+      "mean_precision": 0.06666666666666667,
+      "mean_row_ap": 0.1085571253421388
+    },
+    "top2_rank": {
+      "found": [
+        2,
+        1,
+        2
+      ],
+      "mean_precision": 0.08333333333333333,
+      "mean_row_ap": 0.10764517762568365
+    }
+  },
+  "random_queue": {
+    "repetitions": 20000,
+    "seed": 20261120,
+    "mean_found": 2.16225,
+    "mean_precision": 0.10811249999999999,
+    "hits_95percent_range": [
+      0.0,
+      5.0
+    ]
+  },
+  "training_runs": [
+    {
+      "name": "mean_bce_2026",
+      "selected_epoch": 3,
+      "epochs_completed": 7,
+      "epoch_seconds_total": 21.97586334007792,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 12,
+          "precision_distinct_at_20": 0.6,
+          "recall_positive_source_roads_at_20": 0.12903225806451613,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.3656233392475748
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 10,
+          "precision_distinct_at_20": 0.5,
+          "recall_positive_source_roads_at_20": 0.8333333333333334,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.8736047320001198
+        }
+      }
+    },
+    {
+      "name": "top2_bce_2026",
+      "selected_epoch": 8,
+      "epochs_completed": 12,
+      "epoch_seconds_total": 23.34858949377667,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 14,
+          "precision_distinct_at_20": 0.7,
+          "recall_positive_source_roads_at_20": 0.15053763440860216,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.45415862372725263
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 12,
+          "precision_distinct_at_20": 0.6,
+          "recall_positive_source_roads_at_20": 1.0,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.9264162523989546
+        }
+      }
+    },
+    {
+      "name": "top2_rank_2026",
+      "selected_epoch": 2,
+      "epochs_completed": 6,
+      "epoch_seconds_total": 12.320058877230622,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 12,
+          "precision_distinct_at_20": 0.6,
+          "recall_positive_source_roads_at_20": 0.12903225806451613,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.4278743501411269
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 11,
+          "precision_distinct_at_20": 0.55,
+          "recall_positive_source_roads_at_20": 0.9166666666666666,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.9044565178240828
+        }
+      }
+    },
+    {
+      "name": "mean_bce_2027",
+      "selected_epoch": 1,
+      "epochs_completed": 5,
+      "epoch_seconds_total": 9.273639053921215,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 12,
+          "precision_distinct_at_20": 0.6,
+          "recall_positive_source_roads_at_20": 0.12903225806451613,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.33278473780681805
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 10,
+          "precision_distinct_at_20": 0.5,
+          "recall_positive_source_roads_at_20": 0.8333333333333334,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.8607788208503063
+        }
+      }
+    },
+    {
+      "name": "top2_bce_2027",
+      "selected_epoch": 7,
+      "epochs_completed": 11,
+      "epoch_seconds_total": 21.094182015862316,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 16,
+          "precision_distinct_at_20": 0.8,
+          "recall_positive_source_roads_at_20": 0.17204301075268819,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.46837917218488784
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 10,
+          "precision_distinct_at_20": 0.5,
+          "recall_positive_source_roads_at_20": 0.8333333333333334,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.9009660601895182
+        }
+      }
+    },
+    {
+      "name": "top2_rank_2027",
+      "selected_epoch": 7,
+      "epochs_completed": 11,
+      "epoch_seconds_total": 22.893179508158937,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 16,
+          "precision_distinct_at_20": 0.8,
+          "recall_positive_source_roads_at_20": 0.17204301075268819,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.4656525280649511
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 10,
+          "precision_distinct_at_20": 0.5,
+          "recall_positive_source_roads_at_20": 0.8333333333333334,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.9027726312408968
+        }
+      }
+    },
+    {
+      "name": "mean_bce_2028",
+      "selected_epoch": 10,
+      "epochs_completed": 12,
+      "epoch_seconds_total": 23.054940299829468,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 11,
+          "precision_distinct_at_20": 0.55,
+          "recall_positive_source_roads_at_20": 0.11827956989247312,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.3418190784838387
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 10,
+          "precision_distinct_at_20": 0.5,
+          "recall_positive_source_roads_at_20": 0.8333333333333334,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.8838834579280391
+        }
+      }
+    },
+    {
+      "name": "top2_bce_2028",
+      "selected_epoch": 12,
+      "epochs_completed": 12,
+      "epoch_seconds_total": 23.01038461085409,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 12,
+          "precision_distinct_at_20": 0.6,
+          "recall_positive_source_roads_at_20": 0.12903225806451613,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.40324129939908543
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 11,
+          "precision_distinct_at_20": 0.55,
+          "recall_positive_source_roads_at_20": 0.9166666666666666,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.919408057311693
+        }
+      }
+    },
+    {
+      "name": "top2_rank_2028",
+      "selected_epoch": 10,
+      "epochs_completed": 12,
+      "epoch_seconds_total": 24.01349235814996,
+      "validation_events": {
+        "Hurricane Ian 2022": {
+          "found_distinct": 12,
+          "precision_distinct_at_20": 0.6,
+          "recall_positive_source_roads_at_20": 0.12903225806451613,
+          "source_roads": 2441,
+          "positive_source_roads": 93,
+          "precision_ceiling": 1.0,
+          "row_ap": 0.43461974761516337
+        },
+        "Hurricane Laura 2020": {
+          "found_distinct": 10,
+          "precision_distinct_at_20": 0.5,
+          "recall_positive_source_roads_at_20": 0.8333333333333334,
+          "source_roads": 48,
+          "positive_source_roads": 12,
+          "precision_ceiling": 0.6,
+          "row_ap": 0.905048135436644
+        }
+      }
+    }
+  ]
+}
