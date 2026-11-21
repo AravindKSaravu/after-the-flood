@@ -32,8 +32,13 @@ def package_files():
     rows = [json.loads(x) for x in (ROOT / 'work/manifest.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]
     crops = sorted({n for r in rows if r['status'] == 'eligible' for c in r['crops'] for n in c['images']})
     assert len(crops) == 12166, len(crops)
-    files = SCRIPTS + ['work/manifest.jsonl', 'results/manifest.jsonl'] + [f'work/crops/{n}' for n in crops]
-    return {f: sha(ROOT / f) for f in files}
+    data = ['work/manifest.jsonl', 'results/manifest.jsonl'] + [f'work/crops/{n}' for n in crops]
+    return {f: sha(ROOT / f) for f in data}, {f: sha(ROOT / f) for f in SCRIPTS}
+
+
+def checksum_file(sftp, path, hashes):
+    with sftp.open(path, 'w') as f:
+        f.write(''.join(f'{h}  {n}\n' for n, h in hashes.items()))
 
 
 def save_status(value):
@@ -68,19 +73,19 @@ def upload(client, sftp, exp, hashes):
                 if i % 2000 == 0:
                     print(f'  {i}/{len(hashes)}', flush=True)
             listing = ''.join(f'{h}  {n}\n' for n, h in hashes.items()).encode()
-            info = tarfile.TarInfo('package.sha256'); info.size = len(listing)
+            info = tarfile.TarInfo('data.sha256'); info.size = len(listing)
             tar.addfile(info, io.BytesIO(listing))
     q = shlex.quote(exp)
-    run_cmd(client, f'cd {q} && tar -xf package.tar && rm package.tar && sha256sum -c --quiet package.sha256', timeout=600)
+    run_cmd(client, f'cd {q} && tar -xf package.tar && rm package.tar && sha256sum -c --quiet data.sha256', timeout=600)
     print('Upload extracted and every file hash verified on iLab.', flush=True)
 
 
 def main():
     LOCAL.mkdir(parents=True, exist_ok=True)
     assert not (ROOT / 'results/vlm_probe/metrics.json').exists(), 'local results already present'
-    hashes = package_files()
+    hashes, scripts = package_files()
     package_hash = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
-    exp = f'{BASE}/vlm-probe-{package_hash[:12]}'
+    exp = f'{BASE}/vlm-probe-data-{package_hash[:12]}'
     state = json.loads(STATUS.read_text()) if STATUS.exists() else {}
     if state.get('package_sha256') != package_hash:
         state = {'package_sha256': package_hash, 'remote': exp}
@@ -95,14 +100,27 @@ def main():
         del password
         client.get_transport().set_keepalive(30)
         sftp = client.open_sftp()
+        print(run_cmd(client, 'quota -s 2>/dev/null || true; df -h /common/users/aks291 | tail -1'), flush=True)
+        legacy = f'{BASE}/vlm-probe-722e7ab7dc24'  # first upload; job 1367472 failed in pip before any scoring
+        if not exists(sftp, exp) and exists(sftp, legacy):
+            run_cmd(client, f'mv {legacy} {exp} && cd {exp} && rm -rf env-* constraints-* hf-cache')
+            print(f'Reusing uploaded data from {legacy} (renamed to {exp}).', flush=True)
         done = exists(sftp, exp + '/results/vlm_probe/metrics.json')
         job = state.get('job')
         if not done and not job:
-            if exists(sftp, exp + '/vlm_probe.py'):
-                print('Package already on iLab; re-verifying hashes.', flush=True)
-                run_cmd(client, f'cd {shlex.quote(exp)} && sha256sum -c --quiet package.sha256', timeout=600)
+            q = shlex.quote(exp)
+            if exists(sftp, exp + '/work/manifest.jsonl'):
+                print('Data already on iLab; re-verifying every file hash.', flush=True)
+                checksum_file(sftp, exp + '/data.sha256', hashes)
+                run_cmd(client, f'cd {q} && sha256sum -c --quiet data.sha256', timeout=600)
             else:
                 upload(client, sftp, exp, hashes)
+            for name in scripts:
+                sftp.put(str(ROOT / name), f'{exp}/{name}')
+            checksum_file(sftp, exp + '/scripts.sha256', scripts)
+            run_cmd(client, f'cd {q} && sha256sum -c --quiet scripts.sha256')
+            print('Current scripts uploaded and verified.', flush=True)
+            state['scripts'] = scripts
             reply = run_cmd(client, f'sbatch --parsable --chdir={shlex.quote(exp)} {shlex.quote(exp)}/vlm_ilab.sbatch')
             job = reply.strip().splitlines()[-1].split(';')[0]
             if not job.isdigit():

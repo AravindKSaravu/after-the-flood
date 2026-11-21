@@ -216,6 +216,7 @@ git status --short
 - `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` cover different software paths. Rerun checks relevant to a change, not every expensive historical experiment. Synthetic checks must remain visibly distinct from scientific training.
 - **Do not run `run.py all` or `run.py evaluate` against the existing results folder.** They are original reproduction commands and can overwrite frozen outputs. A genuinely new run requires isolated work/output locations and an explicit protocol.
 - Existing demo: open `results/demo/index.html` if the ignored export exists, or serve that directory locally. It is an offline saved-ranking/map/evidence demo, not the new pixel model or a live Rutgers monitor. Regenerating the original export also writes evidence; do not do it casually inside frozen namespaces.
+- VLM foundation-model comparison (`vlm_probe.py`, launcher `rutgers_vlm.py`): Slurm job **1367472** submitted 21 Nov 2026 in `/common/users/aks291/after-the-flood/experiments/vlm-probe-722e7ab7dc24`. Recover with the same launcher (it resumes from `work/vlm_probe/ilab-status.json`); never resubmit blindly.
 - Do not assume an old job is still active. Completed known jobs include1357150(multi-event),1358081/1358082(expansion),1362431/1362432/1362433(distinct),1364922/1364923/1365975(matched Francine). Verify relevant live status through the proper launcher/Slurm when needed; never resume one to launch a different experiment.
 
 ## 12. Next actions and user constraints
