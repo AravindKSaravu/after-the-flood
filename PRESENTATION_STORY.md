@@ -27,12 +27,15 @@ The task: given a budget of **20 road inspections** after a flood, rank known ro
 
 | Germany test, **vision-language foundation models** (iLab GPU job 1367532) | **CLIP/SigLIP zero-shot, no labels: 10 and 11/20**; CLIP/SigLIP linear probe: **15 and 16/20** (AP 0.65/0.71) | MobileNet original 15/20 (AP 0.67); change baseline 4/20 | 7.2/20 | [VLM_RESULTS.md](VLM_RESULTS.md) |
 
+| Germany test, **extended foundation comparison** (iLab job 1367603, 67 variants) | Validation-selected RemoteCLIP B/32 probe **17/20, AP 0.759**; selection-free ensemble of 8 encoders **17/20, AP 0.786** (significant gain); CLIP L/14 zero-shot **16/20 with no labels** | MobileNet 15/20, AP 0.674 | 7.2/20 | [FOUNDATION_RESULTS.md](FOUNDATION_RESULTS.md) |
+
 Points to say out loud:
 
 - Pretrained CNN features beat a hand-crafted change detector **15 vs 4** on the same held-out roads.
 - With no retraining, the Germany-trained model is still **about 3× better than random** on a different continent.
 - Making the model look at the road itself, rather than the whole scene, helped on both new events where it was tested: Valencia 91.7% vs 85.0%, and Michael 2.7 vs 0.7 flooded roads per 20.
 - **Foundation models:** with no flood labels at all, CLIP/SigLIP zero-shot finds 10–11/20, 2.5× the change detector. With a small trained head, VLM features match our CNN (15–16/20). The bootstrap shows a tie, not a significant gain. The gains come from supervision, not from a bigger backbone.
+- **Extended comparison:** foundation features raise held-out AP from 0.67 to about 0.78, finding 17–19 flooded roads per 20 instead of 15. The selection-free 8-encoder ensemble's gain has a 95% CI that excludes zero. They need about 6× fewer labels (`label_efficiency.png`). The likely professor questions (bigger model, remote-sensing model, DINOv2, prompts, MLP/SVM, fusion, fine-tuning, before-image) are answered with numbers in FOUNDATION_RESULTS.md.
 - Valencia caveat to state honestly: neighbouring segments of one road are correlated. Counting one location per distinct road, the score is **68.3%**, against 55.0% for the matched global model. That is still a large gain over a 1.5% base rate.
 
 ## What did not work (a strip on slide 3, so the results are credible)
@@ -84,7 +87,7 @@ Points to say out loud:
 - Small demo screenshot.
 
 **Slide 2: Key result (≈70 s).**
-- Bar chart, Germany held-out roads: change baseline 4/20, random 7.2/20, **CLIP/SigLIP zero-shot (no labels) 10/11**, our CNN **15/20**, SigLIP probe **16/20**.
+- Visual: `results/foundation_ext/encoder_comparison.png` (zero-shot vs probe for 8 encoders, with random and change-detector lines). Say: CNN 15/20, foundation probes 16–19/20, ensemble 17/20 at AP 0.786 (significant), and CLIP L/14 finds 16/20 with no labels.
 - Second panel: Louisiana, a new event with no retraining: **12/20 vs 4.1 random (~3×)**.
 - One sentence: pretrained deep features beat a hand-crafted detector 15 vs 4.
 

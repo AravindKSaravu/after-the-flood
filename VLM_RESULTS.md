@@ -59,6 +59,7 @@ Both are compared with the original ImageNet MobileNetV3-Small pipeline on the f
 
 ## Caveats
 
+- **Update (job 1367603, [FOUNDATION_RESULTS.md](FOUNDATION_RESULTS.md)):** this caveat was confirmed. With the correct QuickGELU configuration, the same CLIP B/32 weights reach 18/20 and AP 0.790, and CLIP L/14 reaches 19/20 (16/20 zero-shot with extended prompts). The GELU numbers below are kept as the record of job 1367532.
 - The OpenAI CLIP weights were trained with QuickGELU activations, but the `ViT-B-32` config uses standard GELU (open_clip prints a warning). The CLIP numbers may slightly understate CLIP. It was not re-run after seeing test results, to avoid test-driven changes.
 - The prompts were written once and never tuned. Prompt engineering on validation could raise zero-shot scores.
 - One region and one event: this is the Germany split only. Transfer to new events was not re-tested with VLM features.

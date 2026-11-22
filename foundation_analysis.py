@@ -300,7 +300,8 @@ def figures(results, curve, final, random_found, change_found, prevalence):
     ax.axvline(random_found, color='grey', ls='--', lw=1, label=f'Random 20 roads ({random_found:.1f})')
     ax.axvline(change_found, color='#c1121f', ls=':', lw=1.5, label=f'Pixel-change detector ({change_found})')
     ax.set_yticks(ypos, [pretty[e] for e in encs]); ax.set_xlabel('Flooded roads found in the first 20 checks (held-out Germany test)')
-    ax.set_xlim(0, 20); ax.legend(loc='lower right', fontsize=8); ax.set_title('Encoders: zero-shot vs trained probe')
+    ax.set_xlim(0, 20); ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=2, fontsize=8, frameon=False)
+    ax.set_title('Encoders: zero-shot vs trained probe')
     fig.tight_layout(); fig.savefig(OUT / 'encoder_comparison.png', dpi=160); plt.close(fig)
     # Figure 2: label-efficiency curve.
     fig, ax = plt.subplots(figsize=(7.5, 4.5))
@@ -313,5 +314,15 @@ def figures(results, curve, final, random_found, change_found, prevalence):
     fig.tight_layout(); fig.savefig(OUT / 'label_efficiency.png', dpi=160); plt.close(fig)
 
 
+def redraw():
+    """Regenerate figures from the frozen metrics.json (no fitting or scoring)."""
+    m = json.loads((OUT / 'metrics.json').read_text())
+    ref = m['reference']
+    curve = {e: {int(n): v for n, v in c.items()} for e, c in m['label_curve_test'].items()}  # JSON keys are strings
+    figures(m['variants'], curve, m['final_variant_selected_on_validation'],
+            ref['random_expected_found'], ref['image_change_test_found'], ref['random_ap'])
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    redraw() if '--redraw' in sys.argv else main()

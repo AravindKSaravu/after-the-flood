@@ -1,0 +1,100 @@
+{
+  "question": "Extended foundation-model comparison, frozen Germany split",
+  "manifest_sha256": "92b7c52b644cf1ae8d07db684bb784ea5a1fa653efff06ff9b8d623b1cb6b461",
+  "encoders_available": {
+    "mobilenet_v3_small": {
+      "file": "work/embeddings.npz",
+      "sha256": "d9f151429e447e0362f04050d01eeb21a9477d19ac520d939d0c8115f8f5796c"
+    },
+    "clip_vitb32": {
+      "file": "work/vlm_probe/ilab/clip_vitb32.npz",
+      "sha256": "e6810099feb6370b1f57e816b0654eda9b100522857424e9129fb42fd3be87a6"
+    },
+    "siglip_vitb16": {
+      "file": "work/vlm_probe/ilab/siglip_vitb16.npz",
+      "sha256": "a819d2f31284e9e28ed7b7bf36ab3743d69138ef8e0f3412f57ad0a932ccfade"
+    },
+    "clip_vitb32_quickgelu": {
+      "file": "work/foundation/clip_vitb32_quickgelu.npz",
+      "sha256": "f8afa5cd4a7423d091e25f9ba4a12569edf25911ba5b0ee5061086acd267f181"
+    },
+    "clip_vitl14": {
+      "file": "work/foundation/clip_vitl14.npz",
+      "sha256": "34a752f834bb157d740341b622aecd32e4ccaa89524afe1f3d9359bf0c161bf5"
+    },
+    "remoteclip_vitb32": {
+      "file": "work/foundation/remoteclip_vitb32.npz",
+      "sha256": "f17a8e8085a7a98df9281e40ace0908ccc9cbb6bbb7cc73ff470176cc22ad756"
+    },
+    "remoteclip_vitl14": {
+      "file": "work/foundation/remoteclip_vitl14.npz",
+      "sha256": "0eb4f991850f9353c2736a07d6619a84bfb881811e5e9fa9c0d66979b54502e4"
+    },
+    "dinov2_vitb14": {
+      "file": "work/foundation/dinov2_vitb14.npz",
+      "sha256": "a97efeec9d75110d9ce8ec56305e1c241926edc103b1e15ec86b8416f42cd8a6"
+    },
+    "clip_vitb32_text": {
+      "file": "work/foundation/clip_vitb32.npz",
+      "sha256": "f55eab4a7ac47477fc2f676c57657a225b01f856c940cf30e79c37891bf432ea"
+    },
+    "siglip_vitb16_text": {
+      "file": "work/foundation/siglip_vitb16.npz",
+      "sha256": "c9cb20606f758297c9b9696bfff153fd68a1ee7aaf44d7ffce28ab1715e50449"
+    },
+    "clip_vitb32_quickgelu_text": {
+      "file": "work/foundation/clip_vitb32_quickgelu.npz",
+      "sha256": "f8afa5cd4a7423d091e25f9ba4a12569edf25911ba5b0ee5061086acd267f181"
+    },
+    "clip_vitl14_text": {
+      "file": "work/foundation/clip_vitl14.npz",
+      "sha256": "34a752f834bb157d740341b622aecd32e4ccaa89524afe1f3d9359bf0c161bf5"
+    },
+    "remoteclip_vitb32_text": {
+      "file": "work/foundation/remoteclip_vitb32.npz",
+      "sha256": "f17a8e8085a7a98df9281e40ace0908ccc9cbb6bbb7cc73ff470176cc22ad756"
+    },
+    "remoteclip_vitl14_text": {
+      "file": "work/foundation/remoteclip_vitl14.npz",
+      "sha256": "0eb4f991850f9353c2736a07d6619a84bfb881811e5e9fa9c0d66979b54502e4"
+    }
+  },
+  "unavailable": {},
+  "heads": [
+    "pca64_logistic",
+    "logistic_full",
+    "pca64_logistic_balanced",
+    "pca64_mlp",
+    "pca64_svm_rbf"
+  ],
+  "fusion": {
+    "fusion_cnn_clip_siglip": [
+      "mobilenet_v3_small",
+      "clip_vitb32",
+      "siglip_vitb16"
+    ],
+    "fusion_all": "every available image encoder"
+  },
+  "ensembles": [
+    "rank mean of the 3 pca64_logistic probes with highest validation AP",
+    "rank mean of all pca64_logistic probes",
+    "rank mean of best probe and best zero-shot (validation AP)"
+  ],
+  "paired_variant": "pca64_logistic on [before, after, after-before] for every encoder",
+  "label_curve": {
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      385
+    ],
+    "reps": 20,
+    "head": "StandardScaler + LogisticRegression(C=0.1), stratified subsample, no tuning"
+  },
+  "selection": "Final variant = highest validation AP over every variant (zero-shot, encoder x head probes, fusion, rank ensembles). Head hyper-parameters chosen on validation AP. Test scored once and reported for every variant. Label-efficiency curve is descriptive (fixed head, no tuning).",
+  "budget": 20,
+  "seed": 2026
+}
