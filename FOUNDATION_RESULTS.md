@@ -116,7 +116,7 @@ Only partly. Validation AP (central Germany) correlated weakly with test AP (eas
 
 ## Caveats
 
-- Germany only: a single event and region. New-event transfer (Idalia, Brazil, Francine) was not re-tested with these features.
+- Germany only for the numbers above. **Transfer was then tested** on Idalia and Valencia ([TRANSFER_RESULTS.md](TRANSFER_RESULTS.md)): Germany-trained heads transfer inconsistently, while zero-shot finds 12–20/20 on Idalia but fails on Valencia.
 - 67 variants were scored on one test set. The best single test value (20/20, CLIP L/14 + SVM) is selection-biased and not claimed.
 - The label curve uses a fixed, untuned head and is descriptive.
 - Bootstrap intervals resample test roads only. They don't capture region-to-region variation.

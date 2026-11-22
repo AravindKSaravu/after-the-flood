@@ -29,6 +29,8 @@ The task: given a budget of **20 road inspections** after a flood, rank known ro
 
 | Germany test, **extended foundation comparison** (iLab job 1367603, 67 variants) | Validation-selected RemoteCLIP B/32 probe **17/20, AP 0.759**; selection-free ensemble of 8 encoders **17/20, AP 0.786** (significant gain); CLIP L/14 zero-shot **16/20 with no labels** | MobileNet 15/20, AP 0.674 | 7.2/20 | [FOUNDATION_RESULTS.md](FOUNDATION_RESULTS.md) |
 
+| **Transfer to new disasters**, Germany-trained, unchanged (iLab job 1368460) | Idalia: CLIP zero-shot **15/20** with no labels (12–20 across all variants), RemoteCLIP probe **11/20**; Valencia: ensemble **6/20** | Original CNN: Idalia 3/20, Valencia 2/20 | 2.3 / 0.3 | [TRANSFER_RESULTS.md](TRANSFER_RESULTS.md) |
+
 Points to say out loud:
 
 - Pretrained CNN features beat a hand-crafted change detector **15 vs 4** on the same held-out roads.
@@ -36,6 +38,7 @@ Points to say out loud:
 - Making the model look at the road itself, rather than the whole scene, helped on both new events where it was tested: Valencia 91.7% vs 85.0%, and Michael 2.7 vs 0.7 flooded roads per 20.
 - **Foundation models:** with no flood labels at all, CLIP/SigLIP zero-shot finds 10–11/20, 2.5× the change detector. With a small trained head, VLM features match our CNN (15–16/20). The bootstrap shows a tie, not a significant gain. The gains come from supervision, not from a bigger backbone.
 - **Extended comparison:** foundation features raise held-out AP from 0.67 to about 0.78, finding 17–19 flooded roads per 20 instead of 15. The selection-free 8-encoder ensemble's gain has a 95% CI that excludes zero. They need about 6× fewer labels (`label_efficiency.png`). The likely professor questions (bigger model, remote-sensing model, DINOv2, prompts, MLP/SVM, fusion, fine-tuning, before-image) are answered with numbers in FOUNDATION_RESULTS.md.
+- **Generalization (slide 3):** on a Florida hurricane, CLIP with **no labels** finds 15/20 flooded roads vs 3/20 for the trained CNN. But Germany-trained heads transfer inconsistently, and zero-shot fails on Valencia, whose labels are flood-extent proxies, not visible water. Lesson: transfer depends on whether labels describe what the image shows. Visual: `results/transfer_ext/transfer_comparison.png`.
 - Valencia caveat to state honestly: neighbouring segments of one road are correlated. Counting one location per distinct road, the score is **68.3%**, against 55.0% for the matched global model. That is still a large gain over a 1.5% base rate.
 
 ## What did not work (a strip on slide 3, so the results are credible)

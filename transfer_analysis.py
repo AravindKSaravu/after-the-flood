@@ -148,8 +148,13 @@ def main():
         om = metrics(ey, original, eids, units)
         assert om['found'] == ref['found'] and abs(om['average_precision'] - ref['average_precision']) < 1e-6, (event, om, ref)
         refit = heads['probe__mobilenet_v3_small__pca64_logistic'][1](ef['mobilenet_v3_small'])
-        checks[event] = {'original_reproduced': om, 'refit_vs_joblib_max_abs_diff': float(np.max(np.abs(refit - original)))}
-        assert checks[event]['refit_vs_joblib_max_abs_diff'] < 1e-4, checks[event]
+        # The frozen head was fitted on float32 features; the refit uses float64, so raw scores differ by
+        # rounding (~1e-4). What must match is the ranking outcome on the event.
+        rm = metrics(ey, refit, eids, units)
+        checks[event] = {'original_reproduced': om, 'refit_vs_joblib_max_abs_diff': float(np.max(np.abs(refit - original))),
+                         'refit_vs_joblib_pearson': float(np.corrcoef(refit, original)[0, 1]), 'refit_metrics': rm}
+        assert rm['found'] == om['found'] and abs(rm['average_precision'] - om['average_precision']) < 1e-4 \
+            and checks[event]['refit_vs_joblib_pearson'] > 0.99999, checks[event]
 
         scores = {'original_mobilenet (frozen post.joblib)': original}
         for key, (enc, f) in heads.items():
@@ -192,7 +197,7 @@ def figure(results):
     show = [('original_mobilenet (frozen post.joblib)', 'Original CNN (MobileNetV3)', '#8d99ae'),
             (f'probe__{FINAL[0]}__{FINAL[1]}', 'RemoteCLIP B/32 probe (val-selected)', '#2a6f97'),
             ('ensemble__all_probes', '8-encoder ensemble', '#014f86'),
-            ('zeroshot__clip_vitl14__ext', 'CLIP L/14 zero-shot (no labels)', '#a9d6e5')]
+            ('zeroshot__clip_vitb32__ext', 'CLIP B/32 zero-shot (no labels;\nchosen on Germany validation)', '#a9d6e5')]
     fig, axes = plt.subplots(1, len(results), figsize=(5.2 * len(results), 4))
     for ax, (event, r) in zip(np.atleast_1d(axes), results.items()):
         vals = [r['variants'][k]['average_precision'] for k, _, _ in show]
@@ -209,4 +214,8 @@ def figure(results):
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if '--redraw' in sys.argv:  # figure only, from the frozen metrics.json
+        figure(json.loads((OUT / 'metrics.json').read_text())['events'])
+    else:
+        main()

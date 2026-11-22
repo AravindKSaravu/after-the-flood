@@ -1,0 +1,37 @@
+{
+  "question": "Germany-trained foundation probes applied unchanged to frozen Idalia and Valencia",
+  "events": {
+    "idalia": "results/independent_idalia/metrics.json",
+    "valencia": "results/valencia/metrics.json"
+  },
+  "encoders": [
+    "mobilenet_v3_small",
+    "clip_vitb32",
+    "siglip_vitb16",
+    "clip_vitb32_quickgelu",
+    "clip_vitl14",
+    "remoteclip_vitb32",
+    "remoteclip_vitl14",
+    "dinov2_vitb14"
+  ],
+  "embedding_job": "NVIDIA RTX A4500",
+  "embedding_models_ok": {
+    "clip_vitb32": true,
+    "siglip_vitb16": true,
+    "clip_vitb32_quickgelu": true,
+    "clip_vitl14": true,
+    "remoteclip_vitb32": true,
+    "remoteclip_vitl14": true,
+    "dinov2_vitb14": true
+  },
+  "primary": [
+    "probe__remoteclip_vitb32__logistic_full (Germany-validation-selected final)",
+    "ensemble__all_probes (rank mean of 8 Germany pca64_logistic probes, within event)"
+  ],
+  "secondary": [
+    "every encoder pca64_logistic probe",
+    "zero-shot base/ext prompts per text model"
+  ],
+  "metrics": "found@20, AP, recall@20, distinct source roads in first 20; bootstrap vs original (2000, seed 2026)",
+  "no_event_based_selection": true
+}
