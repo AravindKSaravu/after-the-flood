@@ -17,4 +17,4 @@ Before presenting, replace `[Your name]` in slide 1's eyebrow line.
 
 `demo/demo.html` (offline, double-click) shows each model's first 20 road picks for the Germany test and Hurricane Idalia, with true answers as borders and a toggle to hide them. Rebuild with `.venv/Scripts/python.exe presentation/build_demo.py` from frozen predictions; it checks the counts against the result files.
 
-The deck follows the course rubric (technical depth, evaluation and reproducibility, novelty and demo, presentation) and discloses AI assistance on slide 1.
+The deck follows the course rubric (technical depth, evaluation and reproducibility, novelty and demo, presentation).
