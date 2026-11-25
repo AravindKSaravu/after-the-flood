@@ -2,37 +2,55 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
 <style>
-/* Layout: one working column: how-to-read strip, controls, score strip, 5x4 grid of the model's first 20 picks, detail panel. */
+/* Layout: one working column: controls -> Analyze -> four pipeline steps that light up in turn -> score strip -> 5x4 grid of the model's first 20 picks -> detail panel. */
 :root {
   --bg: #F5F3EE; --panel: #FFFFFF; --fg: #12233B; --muted: #4A5568; --line: #D9DEE4;
   --accent: #C8641E; --blue: #2F6FA8; --flood: #1F6FB2; --dry: #8A939D; --chip-fg: #FFFFFF;
-  --sel: #12233B; --sel-fg: #F5F3EE; --track: #E3E7EC;
+  --sel: #12233B; --sel-fg: #F5F3EE; --track: #E3E7EC; --ok: #2E7D4F;
   --display: 'Space Grotesk', 'Segoe UI', Arial, sans-serif; --text: 'Inter', 'Segoe UI', Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0F1C2F; --panel: #172A44; --fg: #EEF1F4; --muted: #B9C6D6; --line: #2C4769;
   --accent: #F0A35E; --blue: #8DB8DD; --flood: #5AA4E6; --dry: #7D8894; --chip-fg: #0F1C2F;
-  --sel: #EEF1F4; --sel-fg: #0F1C2F; --track: #22385A; color-scheme: dark } }
+  --sel: #EEF1F4; --sel-fg: #0F1C2F; --track: #22385A; --ok: #6FCF97; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0F1C2F; --panel: #172A44; --fg: #EEF1F4; --muted: #B9C6D6; --line: #2C4769;
   --accent: #F0A35E; --blue: #8DB8DD; --flood: #5AA4E6; --dry: #7D8894; --chip-fg: #0F1C2F;
-  --sel: #EEF1F4; --sel-fg: #0F1C2F; --track: #22385A; color-scheme: dark }
+  --sel: #EEF1F4; --sel-fg: #0F1C2F; --track: #22385A; --ok: #6FCF97; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 16px; line-height: 1.45; }
-.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(28px, 4vw, 40px); }
-.lede { color: var(--muted); margin: 6px 0 0; max-width: 70ch; }
-.howto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.howto div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.howto b { display: block; font-family: var(--display); font-size: 17px; margin-bottom: 2px; }
-.howto p { margin: 0; color: var(--muted); font-size: 15px; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 72ch; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); width: 100%; }
-button.seg { font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+button { font: inherit; }
+button.seg { font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
 button.seg[aria-pressed="true"] { background: var(--sel); color: var(--sel-fg); border-color: var(--sel); }
-button.seg:focus-visible, .tile:focus-visible, .toggle input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, .tile:focus-visible, .toggle input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .badge { font-variant-numeric: tabular-nums; font-size: 13px; padding: 1px 8px; border-radius: 999px; background: var(--track); color: var(--fg); }
-button.seg[aria-pressed="true"] .badge { background: var(--accent); color: var(--chip-fg); }
+.go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button.analyze { background: var(--accent); color: var(--chip-fg); border: 0; border-radius: 10px; padding: 12px 26px; font-size: 18px; font-weight: 700; cursor: pointer; }
+button.analyze[disabled] { opacity: .55; cursor: default; }
+button.skip { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+.note { font-size: 13px; color: var(--muted); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.step { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; transition: border-color .25s ease, opacity .25s ease; opacity: .55; }
+.step.on { border-color: var(--accent); opacity: 1; }
+.step.done { border-color: var(--ok); opacity: 1; }
+.step h3 { font-size: 17px; }
+.step .what { font-size: 14px; color: var(--muted); }
+.step .num { font-family: var(--display); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.step .st { font-size: 13px; font-weight: 600; color: var(--muted); }
+.step.on .st { color: var(--accent); } .step.done .st { color: var(--ok); }
+.ticker { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.tick-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; animation: fadein .25s ease both; }
+.tick-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+.tick-row .s { font-variant-numeric: tabular-nums; font-size: 15px; }
+.tick-row .s b { font-family: var(--display); font-size: 17px; }
+.tick-row .meter { width: 140px; height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.tick-row .meter i { display: block; height: 100%; background: var(--accent); }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; align-items: center; }
 .big { font-family: var(--display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .big span { color: var(--accent); }
@@ -41,14 +59,13 @@ button.seg[aria-pressed="true"] .badge { background: var(--accent); color: var(-
 .bar { display: grid; grid-template-columns: 140px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 14px; }
 .bar .t { height: 14px; background: var(--track); border-radius: 4px; position: relative; overflow: hidden; }
 .bar .f { position: absolute; inset: 0 auto 0 0; background: var(--blue); border-radius: 4px; transition: width .35s ease; }
-.bar.on .f { background: var(--accent); }
-.bar.on { font-weight: 700; }
+.bar.on .f { background: var(--accent); } .bar.on { font-weight: 700; }
 .bar .rnd { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); opacity: .55; }
 .bar .n { font-variant-numeric: tabular-nums; text-align: right; }
 .legend { font-size: 13px; color: var(--muted); }
 .toggle { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
 .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.tile { position: relative; border-radius: 10px; overflow: hidden; border: 4px solid var(--line); background: var(--panel); cursor: pointer; padding: 0; font: inherit; color: inherit; text-align: left; }
+.tile { position: relative; border-radius: 10px; overflow: hidden; border: 4px solid var(--line); background: var(--panel); cursor: pointer; padding: 0; color: inherit; text-align: left; animation: fadein .3s ease both; }
 .tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .tile .rk { position: absolute; top: 6px; left: 6px; background: rgba(15,28,47,.85); color: #F5F3EE; font-weight: 700; font-size: 13px; padding: 2px 8px; border-radius: 999px; }
 .tile .ch { display: block; padding: 6px 8px; font-size: 14px; font-weight: 700; }
@@ -61,60 +78,131 @@ button.seg[aria-pressed="true"] .badge { background: var(--accent); color: var(-
 .strip img { width: 176px; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
 table.rk { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 table.rk td, table.rk th { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; }
-.note { font-size: 13px; color: var(--muted); }
-@media (max-width: 760px) { .howto, .score { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar { grid-template-columns: 110px minmax(0, 1fr) 40px; } }
-@media (prefers-reduced-motion: reduce) { .bar .f { transition: none; } }
+.empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 28px 20px; text-align: center; color: var(--muted); }
+@media (max-width: 760px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .score { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar { grid-template-columns: 110px minmax(0, 1fr) 40px; } .tick-row .meter { width: 80px; } }
+@media (prefers-reduced-motion: reduce) { .bar .f, .step { transition: none; } .tile, .tick-row { animation: none; } }
 </style>
 <script id="inline-data"></script>
 <div class="wrap">
   <header>
     <h1>Flood Road Triage</h1>
-    <p class="lede">After a flood, an analyst can check only a few roads. Each model ranks every known road by how likely it is flooded; below are its first 20 picks, best first. These are saved predictions from the project’s frozen test runs.</p>
+    <p class="lede">After a flood, an analyst can check only a few roads. Pick a disaster and a model, press Analyze, and see how the model scores every road and which 20 it sends the analyst to first. Blue border = really flooded, grey = dry.</p>
   </header>
-  <div class="howto" aria-label="How to read this demo">
-    <div><b>One picture = one road</b><p>A crop of the after-flood image along that road.</p></div>
-    <div><b>Order = the model’s ranking</b><p>#1 is the road the model thinks is most likely flooded.</p></div>
-    <div><b>Border = the true answer</b><p>Blue “Flooded” or grey “Dry”, from the dataset’s labels. The model never saw these labels.</p></div>
-  </div>
   <div class="row" id="events"><span class="label">Disaster</span></div>
   <div class="row" id="methods"><span class="label">Model</span></div>
-  <p class="note" id="mdetail"></p>
-  <section class="score" aria-live="polite">
-    <div><div class="big" id="big"></div><div class="sub" id="bigsub"></div></div>
-    <div class="bars" id="bars"></div>
-  </section>
-  <div class="row"><label class="toggle"><input type="checkbox" id="answers" checked> Show the true answers</label><span class="legend">Turn off to let the audience guess first.</span></div>
-  <div class="grid" id="grid"></div>
-  <section class="detail" id="detail"><p class="note">Select a road to see its crops and where every model ranked it.</p></section>
+  <div class="go">
+    <button class="analyze" id="analyze">Analyze roads</button>
+    <button class="skip" id="skip" hidden>Skip to results</button>
+    <span class="note">Replays the saved model run: every score shown is the model’s real output on this disaster.</span>
+  </div>
+  <section class="steps" id="steps" aria-live="polite"></section>
+  <section class="ticker" id="ticker" hidden></section>
+  <div id="results" hidden>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <section class="score">
+        <div><div class="big" id="big"></div><div class="sub" id="bigsub"></div></div>
+        <div class="bars" id="bars"></div>
+      </section>
+      <div class="row"><label class="toggle"><input type="checkbox" id="answers" checked> Show the true answers</label><span class="legend">Turn off to let the audience guess first.</span></div>
+      <div class="grid" id="grid"></div>
+      <section class="detail" id="detail"></section>
+    </div>
+  </div>
+  <div class="empty" id="empty">Press <b>Analyze roads</b> to run the selected model on this disaster.</div>
 </div>
 <script>
 (async function () {
   const DATA = window.__DEMO_DATA__ || await fetch('data.json').then(r => r.json());
   const M = DATA.methods;
-  let ev = DATA.events[0], mk = 'cnn', sel = null;
+  const ENC = { cnn: 'MobileNetV3 CNN', probe: 'Vision Transformer (RemoteCLIP)', ensemble: '8 encoders (CNN + Vision Transformers)', zeroshot: 'Vision Transformer (CLIP)' };
+  const SCORE = { cnn: 'A classifier trained on 385 Germany roads gives each road a flood score',
+                  probe: 'A classifier trained on 385 Germany roads gives each road a flood score',
+                  ensemble: 'Each encoder’s classifier scores every road; the rankings are averaged',
+                  zeroshot: 'Each road is compared with the text “a flooded road” and “a dry road”' };
+  const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ev = DATA.events[0], mk = 'cnn', sel = null, run = 0, analyzed = false;
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  function buttons() {
+  const sleep = ms => new Promise(r => setTimeout(r, REDUCED ? 0 : ms));
+  const fmt = n => n.toLocaleString('en-US');
+
+  function controls() {
     const evRow = $('events'); evRow.querySelectorAll('button').forEach(b => b.remove());
-    DATA.events.forEach(e => { const b = el('button', 'seg', e.title); b.setAttribute('aria-pressed', e === ev); b.onclick = () => { ev = e; sel = null; render(); }; evRow.append(b); });
+    DATA.events.forEach(e => { const b = el('button', 'seg', e.title); b.setAttribute('aria-pressed', e === ev); b.onclick = () => { ev = e; reset(); }; evRow.append(b); });
     const mRow = $('methods'); mRow.querySelectorAll('button').forEach(b => b.remove());
-    M.forEach(m => { const b = el('button', 'seg', m.name); b.append(el('span', 'badge', ev.methods[m.key].found + '/20')); b.setAttribute('aria-pressed', m.key === mk); b.onclick = () => { mk = m.key; render(); }; mRow.append(b); });
+    M.forEach(m => { const b = el('button', 'seg', m.name); if (analyzed) b.append(el('span', 'badge', ev.methods[m.key].found + '/20')); b.setAttribute('aria-pressed', m.key === mk); b.onclick = () => { mk = m.key; reset(); }; mRow.append(b); });
+  }
+  function stepsInit() {
+    const s = $('steps'); s.innerHTML = '';
+    const defs = [
+      ['1 · Road crops', 'Cut 128×128 px crops of the ' + ev.image_kind + ' along every road', 'crops'],
+      ['2 · Encode', ENC[mk] + ' turns each crop into a vector; crops are averaged per road', 'roads encoded'],
+      ['3 · Score', SCORE[mk], 'roads scored'],
+      ['4 · Rank', 'Sort all ' + ev.roads + ' roads by score and send the analyst to the top 20', 'top 20 ready'] ];
+    defs.forEach((d, i) => { const c = el('div', 'step'); c.id = 'step' + i; c.append(el('h3', '', d[0]), el('div', 'what', d[1]), el('div', 'num', '–'), el('div', 'st', 'Waiting')); c.dataset.unit = d[2]; s.append(c); });
+  }
+  function setStep(i, state, num) {
+    const c = $('step' + i); c.classList.toggle('on', state === 'on'); c.classList.toggle('done', state === 'done');
+    if (num != null) c.querySelector('.num').textContent = num;
+    c.querySelector('.st').textContent = state === 'on' ? 'Working…' : state === 'done' ? 'Done · ' + c.dataset.unit : 'Waiting';
+  }
+  async function count(i, total, ms, id) {
+    const n = 12; for (let k = 1; k <= n; k++) { if (id !== run) return false; setStep(i, 'on', fmt(Math.round(total * k / n))); await sleep(ms / n); }
+    return id === run;
+  }
+  function samples() {
+    const top = ev.methods[mk].top20, roads = Object.keys(ev.road);
+    const notTop = roads.filter(r => !top.includes(r)).sort((a, b) => ev.road[b].ranks[mk] - ev.road[a].ranks[mk]);
+    const pick = [top[0], notTop[0], top[6], notTop[1], top[13], notTop[2]].filter(Boolean);
+    return pick;
+  }
+  function tickRow(sid) {
+    const r = ev.road[sid], row = el('div', 'tick-row'), img = el('img'); img.src = r.after[Math.floor(r.after.length / 2)]; img.alt = 'Road being scored';
+    const s = el('div', 's');
+    if (mk === 'zeroshot' && r.sims) s.innerHTML = 'Similarity to “a flooded road” <b>' + r.sims[0].toFixed(3) + '</b> · “a dry road” <b>' + r.sims[1].toFixed(3) + '</b> → score <b>' + (r.score.zeroshot >= 0 ? '+' : '') + r.score.zeroshot.toFixed(3) + '</b>';
+    else if (mk === 'ensemble') s.innerHTML = 'Average rank position across 8 encoders → score <b>' + r.score.ensemble.toFixed(3) + '</b>';
+    else s.innerHTML = 'Classifier flood score <b>' + r.score[mk].toFixed(2) + '</b>';
+    const rank = r.ranks[mk], meter = el('div', 'meter'), bar = el('i'); bar.style.width = Math.max(4, 100 * (1 - (rank - 1) / ev.roads)) + '%'; meter.append(bar);
+    const right = el('div', 's'); right.append(meter, el('div', 'note', 'rank #' + rank + ' of ' + ev.roads));
+    row.append(img, s, right); return row;
+  }
+  async function analyze() {
+    const id = ++run; analyzed = false; controls(); stepsInit();
+    $('results').hidden = true; $('empty').hidden = true; $('analyze').disabled = true; $('skip').hidden = false;
+    const t = $('ticker'); t.innerHTML = ''; t.hidden = true;
+    if (!await count(0, ev.crops, 1100, id)) return; setStep(0, 'done');
+    if (!await count(1, ev.roads, 1400, id)) return; setStep(1, 'done');
+    setStep(2, 'on', '0'); t.hidden = false; t.append(el('div', 'note', 'Scoring roads (examples from this run):'));
+    const ss = samples();
+    for (let k = 0; k < ss.length; k++) { if (id !== run) return; t.append(tickRow(ss[k])); setStep(2, 'on', fmt(Math.round(ev.roads * (k + 1) / ss.length))); await sleep(420); }
+    if (id !== run) return; setStep(2, 'done', fmt(ev.roads));
+    setStep(3, 'on', '…'); await sleep(600); if (id !== run) return; setStep(3, 'done', '20');
+    finish(id);
+  }
+  function finish(id) {
+    if (id !== run) return;
+    for (let i = 0; i < 4; i++) if (!$('step' + i).classList.contains('done')) setStep(i, 'done', i === 0 ? fmt(ev.crops) : i === 3 ? '20' : fmt(ev.roads));
+    analyzed = true; controls(); $('analyze').disabled = false; $('analyze').textContent = 'Analyze again'; $('skip').hidden = true;
+    $('results').hidden = false; render();
+  }
+  function reset() {
+    run++; analyzed = false; sel = null; controls(); stepsInit();
+    $('ticker').hidden = true; $('results').hidden = true; $('empty').hidden = false;
+    $('analyze').disabled = false; $('analyze').textContent = 'Analyze roads'; $('skip').hidden = true;
   }
   function render() {
-    buttons();
-    const m = M.find(x => x.key === mk), res = ev.methods[mk];
-    $('mdetail').textContent = m.name + ': ' + m.detail + ' · ' + ev.subtitle;
+    const res = ev.methods[mk];
     $('big').innerHTML = '<span>' + res.found + '</span> of 20 flooded';
     $('bigsub').textContent = 'Checking 20 random roads would find ' + ev.random + ' on average (' + ev.flooded + ' of ' + ev.roads + ' roads are flooded).';
     const bars = $('bars'); bars.innerHTML = '';
     M.forEach(x => { const r = el('div', 'bar' + (x.key === mk ? ' on' : '')); r.append(el('span', '', x.name));
-      const t = el('div', 't'), f = el('div', 'f'), rnd = el('div', 'rnd'); f.style.width = (ev.methods[x.key].found / 20 * 100) + '%'; rnd.style.left = (ev.random / 20 * 100) + '%'; rnd.title = 'random';
+      const t = el('div', 't'), f = el('div', 'f'), rnd = el('div', 'rnd'); f.style.width = (ev.methods[x.key].found / 20 * 100) + '%'; rnd.style.left = (ev.random / 20 * 100) + '%';
       t.append(f, rnd); r.append(t, el('span', 'n', ev.methods[x.key].found)); bars.append(r); });
     bars.append(el('span', 'legend', 'Flooded roads in each model’s first 20. Dark tick = random checking.'));
-    const g = $('grid'); g.innerHTML = '';
-    g.classList.toggle('hide', !$('answers').checked);
-    res.top20.forEach((sid, i) => { const road = ev.road[sid], show = $('answers').checked;
-      const b = el('button', 'tile ' + (road.label ? 'flood' : 'dry')); b.setAttribute('aria-label', 'Rank ' + (i + 1) + (show ? ', ' + (road.label ? 'flooded' : 'dry') : ''));
+    const g = $('grid'); g.innerHTML = ''; const show = $('answers').checked; g.classList.toggle('hide', !show);
+    res.top20.forEach((sid, i) => { const road = ev.road[sid];
+      const b = el('button', 'tile ' + (road.label ? 'flood' : 'dry')); b.style.animationDelay = (REDUCED ? 0 : i * 60) + 'ms';
+      b.setAttribute('aria-label', 'Rank ' + (i + 1) + (show ? ', ' + (road.label ? 'flooded' : 'dry') : ''));
       const img = el('img'); img.src = road.after[Math.floor(road.after.length / 2)]; img.alt = 'After-flood crop of road ranked ' + (i + 1);
       b.append(img, el('span', 'rk', '#' + (i + 1)), el('span', 'ch', show ? (road.label ? 'Flooded' : 'Dry') : 'Answer hidden'));
       b.onclick = () => { sel = sid; detail(); }; g.append(b); });
@@ -122,18 +210,21 @@ table.rk td, table.rk th { border-bottom: 1px solid var(--line); padding: 6px 12
   }
   function detail() {
     const d = $('detail'); d.innerHTML = '';
-    if (!sel || !ev.road[sel]) { d.append(el('p', 'note', 'Select a road to see its crops and where every model ranked it.')); return; }
+    if (!sel || !ev.road[sel]) { d.append(el('p', 'note', 'Select a road to see its crops, its score and where every model ranked it.')); return; }
     const road = ev.road[sel], show = $('answers').checked;
     d.append(el('h3', '', show ? (road.label ? 'Flooded road' : 'Dry road') : 'Road (answer hidden)'));
     const s = el('div', 'strip');
     road.after.forEach((u, i) => { const f = el('figure'); const im = el('img'); im.src = u; im.alt = 'After-flood crop ' + (i + 1); f.append(im, el('figcaption', '', 'After flood')); s.append(f); });
     (road.before || []).forEach((u, i) => { const f = el('figure'); const im = el('img'); im.src = u; im.alt = 'Before-flood crop ' + (i + 1); f.append(im, el('figcaption', '', 'Before flood')); s.append(f); });
     d.append(s);
+    if (road.sims) d.append(el('p', 'note', 'CLIP similarity: “a flooded road” ' + road.sims[0].toFixed(3) + ' · “a dry road” ' + road.sims[1].toFixed(3)));
     const t = el('table', 'rk'); const h = el('tr'); h.append(el('th', '', 'Model'), el('th', '', 'Rank of this road')); t.append(h);
     M.forEach(x => { const r = el('tr'); r.append(el('td', '', x.name), el('td', '', '#' + road.ranks[x.key] + ' of ' + ev.roads + (road.ranks[x.key] <= 20 ? ' (in first 20)' : ''))); t.append(r); });
     d.append(t);
   }
+  $('analyze').onclick = analyze;
+  $('skip').onclick = () => finish(run);
   $('answers').onchange = render;
-  render();
+  reset();
 })();
 </script>

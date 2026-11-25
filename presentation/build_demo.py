@@ -43,9 +43,18 @@ def pick(crops, k=3):
     return [crops[i] for i in idx]
 
 
-def event(name, title, subtitle, ids, labels, scores, crops_for, before_for=None, size=176):
+def text_sims(after_by_id):
+    """Per-road similarity to the two extended text prompts (CLIP B/32): the zero-shot score is their difference."""
+    with np.load(ROOT / 'work/foundation/clip_vitb32.npz') as z:
+        tf, td = z['text_ext_flooded'].astype(np.float64), z['text_ext_dry'].astype(np.float64)
+    return {s: [round(float(a @ tf), 4), round(float(a @ td), 4)] for s, a in after_by_id.items()}
+
+
+def event(name, title, subtitle, ids, labels, scores, crops_for, before_for=None, size=176, crops=0, sims=None, image_kind=''):
     data = {'name': name, 'title': title, 'subtitle': subtitle, 'roads': len(ids), 'flooded': int(sum(labels)),
-            'random': round(sum(labels) / len(ids) * 20, 1), 'methods': {}, 'road': {}}
+            'random': round(sum(labels) / len(ids) * 20, 1), 'crops': crops, 'image_kind': image_kind,
+            'methods': {}, 'road': {}}
+    pos = {s: i for i, s in enumerate(ids)}
     lab = dict(zip(ids, labels)); allranks = {}
     for key, _, _ in METHODS:
         order, rk = ranks(ids, scores[key]); allranks[key] = rk
@@ -55,7 +64,10 @@ def event(name, title, subtitle, ids, labels, scores, crops_for, before_for=None
     for sid in union:
         cs = pick(crops_for(sid))
         rec = {'label': int(lab[sid]), 'ranks': {k: allranks[k][sid] for k, _, _ in METHODS},
+               'score': {k: round(float(scores[k][pos[sid]]), 4) for k, _, _ in METHODS},
                'after': [jpeg(c, size) for c in cs]}
+        if sims:
+            rec['sims'] = sims[sid]
         if before_for:
             rec['before'] = [jpeg(c, size) for c in pick(before_for(sid))]
         data['road'][sid] = rec
@@ -79,9 +91,11 @@ def germany():
               'ensemble': [float(r['ensemble__all_probes']) for r in fx],
               'zeroshot': [float(after[index[i]] @ d) for i in ids]}
     img = lambda n: Image.open(ROOT / 'work/crops' / n)
+    sims = text_sims({i: after[index[i]] for i in ids})
     return event('germany', 'Germany 2021 floods', 'Held-out test region · satellite images · SpaceNet 8 labels', ids, labels, scores,
                  lambda s: [img(c['images'][1]) for c in rows[s]['crops']],
-                 lambda s: [img(c['images'][0]) for c in rows[s]['crops']], size=160)
+                 lambda s: [img(c['images'][0]) for c in rows[s]['crops']], size=160,
+                 crops=sum(len(rows[i]['crops']) for i in ids), sims=sims, image_kind='satellite image')
 
 
 def idalia():
@@ -92,8 +106,14 @@ def idalia():
               'probe': [float(r['probe__remoteclip_vitb32__logistic_full']) for r in p],
               'ensemble': [float(r['ensemble__all_probes']) for r in p],
               'zeroshot': [float(r['zeroshot__clip_vitb32__ext']) for r in p]}
+    with np.load(ROOT / 'work/transfer/idalia__clip_vitb32.npz') as z:
+        after = dict(zip([str(s) for s in z['segment_id']], z['after'].astype(np.float64)))
+    sims = text_sims({i: after[i] for i in ids})
+    # The saved zero-shot score must equal the difference of the two similarities.
+    assert all(abs((sims[i][0] - sims[i][1]) - s) < 1e-3 for i, s in zip(ids, scores['zeroshot']))
     return event('idalia', 'Hurricane Idalia 2023', 'New disaster, never trained on · drone images · human labels', ids, labels, scores,
-                 lambda s: [Image.open(ROOT / 'work/idalia/crops' / c['image']) for c in rows[s]['crops']])
+                 lambda s: [Image.open(ROOT / 'work/idalia/crops' / c['image']) for c in rows[s]['crops']],
+                 crops=sum(len(rows[i]['crops']) for i in ids), sims=sims, image_kind='drone image')
 
 
 def main():

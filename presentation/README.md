@@ -15,6 +15,6 @@ Presenter name is on slide 1.
 
 ## Live demo
 
-Live (private Claude artifact; linked from slide 3's footer): https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au. Offline backup: `demo/demo.html` (double-click). It opens on Hurricane Idalia and shows each model's first 20 road picks for the Germany test and Hurricane Idalia, with true answers as borders and a toggle to hide them. Rebuild with `.venv/Scripts/python.exe presentation/build_demo.py` from frozen predictions; it checks the counts against the result files.
+Live (private Claude artifact; linked from slide 3's footer): https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au. Offline backup: `demo/demo.html` (double-click). It opens on Hurricane Idalia. Pick a model and press **Analyze roads**: four pipeline steps (crops, encode, score, rank) replay the saved run with each sample road's real score (for zero-shot, its similarity to “a flooded road” vs “a dry road”), then each model's first 20 road picks appear for the Germany test and Hurricane Idalia, with true answers as borders and a toggle to hide them. Rebuild with `.venv/Scripts/python.exe presentation/build_demo.py` from frozen predictions; it checks the counts against the result files.
 
 The deck follows the course rubric (technical depth, evaluation and reproducibility, novelty and demo, presentation).
