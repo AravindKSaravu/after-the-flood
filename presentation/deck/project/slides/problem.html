@@ -29,15 +29,15 @@
 <p class="foot">PyTorch · GPU: Rutgers iLab NVIDIA RTX A4500 · Code and results on GitHub</p>
 <aside>About 60 seconds.
 
-[Problem] After a flood, an analyst can only check a few roads, say 20, but aerial images arrive within hours. My model ranks every known road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible. It helps a human decide where to look. It does not plan rescue routes.
+After a flood, emergency teams get aerial images within hours, but an analyst can only send people to check a handful of roads. So my question was: can deep learning rank every road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible? It helps a person decide where to look. It doesn't plan rescue routes.
 
-[Data] I used SpaceNet 8, the 2021 Germany floods: every road has a flooded or dry label. I split by region: train in the west, validation in the centre, test in the east, 233 roads with 84 flooded. So the test measures generalization to a place the model never saw.
+Data: SpaceNet 8, the 2021 Germany floods. Every road is labelled flooded or dry. I split by region: train in the west, validation in the centre, and a test set in the east that the model never sees. That makes the test honest, because neighbouring roads look alike.
 
-[Pipeline]
-Step 1: I cut small 128-pixel crops of the after-flood image along each road.
-Step 2: A pretrained encoder turns each crop into a vector. This is transfer learning: I reuse a network trained on millions of images and keep it frozen. I compared a CNN, MobileNetV3 trained on ImageNet, with Vision Transformers like CLIP, which split the image into patches and use self-attention.
-Step 3: A small classifier trained on 385 labelled roads gives a flood score. Or, with zero labels, CLIP’s text transformer compares the image with the sentence “a flooded road”.
-Step 4: I rank every road and count how many of the first 20 are really flooded.
+The model has four steps.
+One: cut small 128-pixel crops of the after-flood image along each road.
+Two: a pretrained encoder, a CNN or a Vision Transformer, turns each crop into a vector of numbers that describes it. I keep it frozen; this is transfer learning.
+Three: a small classifier trained on 385 roads turns that vector into a flood score. Or, with zero labels, CLIP compares the image with the sentence "a flooded road".
+Four: rank all the roads and count how many of the top 20 are really flooded.
 
-If asked: crops are 128 by 128 pixels, about 7 per road, averaged per road. The classifier is logistic regression after PCA to 64 dimensions. The embedding is 576 numbers for the CNN and 512 to 768 for the ViTs.</aside>
+If asked: about 7 crops per road, averaged per road. The classifier is logistic regression after PCA to 64 numbers. Vectors have 576 numbers for the CNN and 512 to 768 for the transformers.</aside>
 </section>

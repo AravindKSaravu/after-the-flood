@@ -37,20 +37,17 @@
 </div>
 </div>
 <p class="foot">Same three methods on both disasters · Live demo: <a href="https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au">Flood Road Triage</a></p>
-<aside>About 50 seconds, then the demo.
+<aside>About 45 seconds, then the demo.
 
-A disaster tool has to work on a disaster it has never seen, so I ran the Germany-trained models, unchanged, on Hurricane Idalia in Florida. These are drone photos where people labelled visible water. Random checking finds about 2 flooded roads in 20. The CNN finds 3, barely better than random. The ViT with a classifier finds 11. And the ViT with no labels at all, just comparing each road with the text “a flooded road”, finds 15. That is 5 times the CNN, and 6.5 times random.
+A disaster tool has to work on a disaster it has never seen, so I ran the same Germany-trained models, with no retraining, on Hurricane Idalia in Florida. Random finds about 2. The CNN finds 3, barely better. The transformer with a classifier finds 11. And the transformer with no labels finds 15, five times the CNN.
 
-Where it breaks is Valencia in Spain. Its labels come from a flood map, not from water you can see on the road. Even there the CNN beats random by 6 times, but zero-shot finds nothing. A vision model can’t see a flood that isn’t visible in the photo.
+Where it breaks is Valencia: the labels come from a flood map, not from water you can see, so a vision model can't find what isn't visible.
 
-What I learned: with few labels, a pretrained encoder plus a small classifier beats fine-tuning. A classifier learns the look of its training disaster, so it may not carry over. And zero-shot works when the labels describe what the image shows. The labels mattered more than the network.
+What I learned: with few labels, a pretrained encoder plus a small classifier beats fine-tuning; a classifier learns the look of its training disaster; and whether labels match what the image shows mattered more than the network. Next: label about 20 roads per new disaster, train on many disasters, and use a diffusion model to create extra flooded-road images.
 
-Next: label about 20 roads from each new disaster to adapt, train on many disasters with consistent labels, and use a diffusion model to make extra flooded-road images.
-
-Now let me show the demo.
+Let me show you the demo. Click the link below, keep CNN + classifier, press Analyze: 3 of 20. Switch to ViT, no labels, Analyze again: 15 of 20.
 
 If asked:
-- “ViT + classifier” is the model chosen on Germany validation (RemoteCLIP). The zero-shot setting was also chosen on Germany validation, not on these events. All 12 zero-shot variants found 12 to 20 on Idalia.
-- An ensemble of all 8 models found 0 on Idalia and 6 on Valencia, which confirms the transfer is uneven.
-- On Valencia, the hits cover only 2 to 3 distinct roads, because neighbouring segments of one road are correlated.</aside>
+- Why does zero-shot win here? The classifier learned German satellite images. Idalia is Florida drone footage. "A flooded road" is a general idea CLIP learned from millions of captions.
+- Is zero-shot cherry-picked? No. Its setting was chosen on Germany validation, and all 12 zero-shot variants found 12 to 20 on Idalia.</aside>
 </section>

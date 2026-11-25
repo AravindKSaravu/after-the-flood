@@ -20,17 +20,15 @@
 </div>
 </div>
 <p class="foot">Same roads, crops and 20-check budget for every method · model chosen on validation, test scored once</p>
-<aside>About 60 seconds.
+<aside>About 55 seconds.
 
-This is the held-out test: 233 roads in a region the model never saw, 84 flooded. The score is simple: of the first 20 roads each method says to check, how many were really flooded?
+This is the held-out test: 233 roads in a region the model never saw, 84 flooded. The score is simple: of the 20 roads each method says to check, how many were really flooded?
 
-Random checking finds about 7. A classic pixel-change rule, with no learning, finds only 4. The CNN baseline with a trained classifier finds 15. A Vision Transformer with the same small classifier finds 17. That is the model chosen on validation, and all six ViTs I tried scored between 16 and 19. Even with no labels at all, CLIP zero-shot finds 11, just by comparing each road with the text “a flooded road”.
+Random checking finds about 7. A classic pixel-change rule finds only 4. The CNN with a trained classifier finds 15. A Vision Transformer with the same classifier finds 17, and all six transformers I tried scored 16 to 19. Even with no labels, CLIP finds 11, just from the text "a flooded road".
 
-What else I tested: fine-tuning the CNN gave no gain over keeping it frozen, because 385 labels is too few. A bigger MLP classifier overfit. Adding the before-flood photo hurt every model, because lighting and season change more than water does. And a ViT needs only about 64 labels to match the CNN.
+Design choices I tested: fine-tuning the CNN didn't help, because 385 labels is too few. A bigger MLP classifier overfit. Adding the before-flood photo hurt, because light and season change more than water. And the transformer needed only 64 labels to match the CNN.
 
-Extra detail, only if asked:
-- Average precision rose from 0.67 for the CNN to 0.79 when averaging all ViTs, and that gain passed a bootstrap significance test.
-- Best single ViT: CLIP ViT-L/14, 19 of 20 with labels and 16 of 20 zero-shot.
-- Models tried: MobileNetV3 CNN; CLIP ViT-B/32 and L/14; SigLIP; RemoteCLIP, which is CLIP adapted to satellite captions; DINOv2, which is self-supervised.
-- Every variant and the selection rule were fixed before the test was scored.</aside>
+If asked:
+- Why 17 and not 19? 17 is the model chosen on validation before looking at the test. Picking by test score would be cheating.
+- Is it luck? Average precision rose from 0.67 to 0.79 averaging the transformers, and a bootstrap test on the test roads says that gain is real.</aside>
 </section>
