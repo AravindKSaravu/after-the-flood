@@ -1,37 +1,36 @@
 <section id="results" class="light">
-<p class="eyebrow">EXPERIMENTS · HELD-OUT GERMANY TEST · 233 ROADS, 84 FLOODED</p>
-<h2 class="heading">Vision Transformers beat the ImageNet CNN</h2>
+<p class="eyebrow">RESULTS · HELD-OUT TEST · 233 ROADS IN AN UNSEEN REGION, 84 FLOODED</p>
+<h2 class="heading">Vision Transformers find more flooded roads</h2>
 <div class="result-row">
-<div class="left2">
-<table class="enc-table">
-<tr><th style="width:30%">Encoder</th><th style="width:34%">Type and pretraining</th><th style="width:14%">No labels</th><th style="width:12%">Trained</th><th style="width:10%">AP</th></tr>
-<tr><td>MobileNetV3 (baseline)</td><td>CNN · ImageNet labels</td><td>–</td><td>15</td><td>0.67</td></tr>
-<tr><td>CLIP ViT-B/32</td><td>ViT · image–text pairs</td><td>12</td><td>18</td><td>0.79</td></tr>
-<tr><td>CLIP ViT-L/14</td><td>ViT · image–text, 3× bigger</td><td>16</td><td>19</td><td>0.80</td></tr>
-<tr><td>RemoteCLIP B/32</td><td>ViT · + satellite captions</td><td>6</td><td>18</td><td>0.72</td></tr>
-<tr><td>DINOv2 ViT-B/14</td><td>ViT · self-supervised</td><td>–</td><td>19</td><td>0.74</td></tr>
-<tr class="base"><td>Baselines</td><td>pixel-change rule · random</td><td></td><td>4 · 7.2</td><td></td></tr>
-</table>
-<p class="small">Numbers = flooded roads found in the first 20 checks. “No labels” = zero-shot with text prompts; “Trained” = small head on 385 labelled roads.</p>
-<div class="callout rise" style="--i:0"><p><b>Model chosen on validation (RemoteCLIP):</b> 17 of 20, vs 15 for the CNN. <b>Averaging all encoders:</b> AP 0.67 → 0.79.</p></div>
+<div class="chart">
+<p class="chart-caption">Flooded roads found in the first 20 checks (higher is better)</p>
+<div class="bar-row rise" style="--i:0"><p class="bar-label">Pixel-change rule (no learning)</p><div class="track"><div class="fill f-grey" style="width:96px"></div></div><p class="bar-val">4</p></div>
+<div class="bar-row rise" style="--i:1"><p class="bar-label">Random checking</p><div class="track"><div class="fill f-grey" style="width:173px"></div></div><p class="bar-val">7.2</p></div>
+<div class="bar-row rise" style="--i:2"><p class="bar-label">Vision Transformer, <b>no labels</b> (CLIP zero-shot)</p><div class="track"><div class="fill f-light" style="width:264px"></div></div><p class="bar-val">11</p></div>
+<div class="bar-row rise" style="--i:3"><p class="bar-label">CNN + trained classifier (baseline)</p><div class="track"><div class="fill f-blue" style="width:360px"></div></div><p class="bar-val">15</p></div>
+<div class="bar-row rise" style="--i:4"><p class="bar-label"><b>Vision Transformer + trained classifier</b></p><div class="track"><div class="fill f-orange" style="width:408px"></div></div><p class="bar-val">17</p></div>
+<p class="small">The Vision Transformer row is the one chosen on validation (RemoteCLIP). All six ViTs I tried scored 16–19.</p>
 </div>
-<div class="abl">
-<div class="abl-card rise" style="--i:1"><h3>MLP head overfits (wk 3)</h3><p>With only 385 roads, a small MLP did worse than a linear head.</p></div>
-<div class="abl-card rise" style="--i:2"><h3>Fine-tune vs frozen (wk 5)</h3><p>Fine-tuning the CNN’s last blocks on the GPU: 14.67 vs 14.67 of 20. No gain.</p></div>
-<div class="abl-card rise" style="--i:3"><h3>Before + after images</h3><p>Hurt every encoder: lighting and season change more than water does.</p></div>
-<div class="abl-card rise" style="--i:4"><h3>Labels needed</h3><p>ViT features with 64 labelled roads match the CNN with all 385.</p></div>
+<div class="findings">
+<p class="col-title">What else I tested</p>
+<div class="find rise" style="--i:5"><p class="tag">Transfer learning (wk 5)</p><p>Fine-tuning the CNN gave no gain over keeping it frozen (14.67 vs 14.67).</p></div>
+<div class="find rise" style="--i:6"><p class="tag">Overfitting (wk 3)</p><p>A bigger MLP classifier did worse than a simple linear one with 385 roads.</p></div>
+<div class="find rise" style="--i:7"><p class="tag">Input choice</p><p>Adding the before-flood photo hurt every model: light and season changed more than water.</p></div>
+<div class="find rise" style="--i:8"><p class="tag">Labels needed</p><p>A ViT with 64 labelled roads matched the CNN with all 385.</p></div>
 </div>
 </div>
-<p class="foot">Same split, crops and budget for every method · winner chosen on validation, test scored once · code and results on GitHub</p>
-<aside>About 70 seconds.
+<p class="foot">Same roads, crops and 20-check budget for every method · model chosen on validation, test scored once</p>
+<aside>About 60 seconds.
 
-Same held-out test: 233 roads in eastern Germany, 84 flooded. Random checking finds about 7 in 20, and a pixel-change rule finds 4.
+This is the held-out test: 233 roads in a region the model never saw, 84 flooded. The score is simple: of the first 20 roads each method says to check, how many were really flooded?
 
-The ImageNet CNN, MobileNetV3, with a small trained head finds 15. Vision Transformers with the same head find 18 to 19. CLIP was trained on image–text pairs, and DINOv2 with self-supervision. Even with no labels, CLIP ViT-L/14 finds 16, just by comparing each road with the text “a flooded road” versus “a dry road”. The bigger model helps most when there are no labels. RemoteCLIP, CLIP adapted to satellite captions, is strong with labels but weak at zero-shot, because its captions rarely mention floods.
+Random checking finds about 7. A classic pixel-change rule, with no learning, finds only 4. The CNN baseline with a trained classifier finds 15. A Vision Transformer with the same small classifier finds 17. That is the model chosen on validation, and all six ViTs I tried scored between 16 and 19. Even with no labels at all, CLIP zero-shot finds 11, just by comparing each road with the text “a flooded road”.
 
-To avoid picking the winner on the test set, I chose the model on validation: RemoteCLIP, 17 of 20 versus 15 for the CNN. Averaging all encoders raises average precision from 0.67 to 0.79.
+What else I tested, linked to class: fine-tuning the CNN, from week 5, gave no gain over keeping it frozen, because 385 labels is too few. A bigger MLP classifier overfit, the week 3 idea. Adding the before-flood photo hurt every model, because lighting and season change more than water does. And a ViT needs only about 64 labels to match the CNN.
 
-Ablations, linked to class: a small MLP head overfits 385 examples. Fine-tuning versus frozen transfer learning gave no gain. Adding the before-flood image hurt every encoder. And ViT features need only about 64 labels to match the CNN.
-
-If asked: the ensemble’s gain passed a bootstrap significance test. CLIP B/32 uses its correct QuickGELU activation. With the wrong one, it scored 15. I scored 67 variants in total, all fixed before testing, and all are in the repo.</aside>
+Extra detail, only if asked:
+- Average precision rose from 0.67 for the CNN to 0.79 when averaging all ViTs, and that gain passed a bootstrap significance test.
+- Best single ViT: CLIP ViT-L/14, 19 of 20 with labels and 16 of 20 zero-shot.
+- Models tried: MobileNetV3 CNN; CLIP ViT-B/32 and L/14; SigLIP; RemoteCLIP, which is CLIP adapted to satellite captions; DINOv2, which is self-supervised.
+- Every variant and the selection rule were fixed before the test was scored.</aside>
 </section>

@@ -1,49 +1,43 @@
 <section id="problem" class="dark">
 <p class="eyebrow">AFTER THE FLOOD · RUTGERS DEEP LEARNING FINAL PROJECT · [Your name]</p>
 <h2 class="heading">Which 20 roads should responders check first?</h2>
-<div class="cols">
-<div class="col-data">
-<p class="col-title">Data and split</p>
-<p class="small">SpaceNet 8 · 2021 Germany floods · Maxar RGB images before and after. Every known road gets a flooded / dry label.</p>
-<table class="split-table">
-<tr><th style="width:44%">Split (region)</th><th style="width:18%">Roads</th><th style="width:20%">Flooded</th><th style="width:18%">Crops</th></tr>
-<tr><td>Train (west)</td><td>385</td><td>95</td><td>2,710</td></tr>
-<tr><td>Validation (centre)</td><td>207</td><td>43</td><td>1,523</td></tr>
-<tr><td>Test (east, held out)</td><td>233</td><td>84</td><td>1,850</td></tr>
-</table>
-<p class="small">Split by longitude, so no road or image tile is shared; 118 roads on borders removed. New-disaster tests: Idalia 2023 (drone), Valencia 2024 (satellite).</p>
+<div class="top">
+<div class="problem">
+<p class="col-title">The problem</p>
+<p class="lead">After a flood, an analyst can only check a few roads. My model ranks every road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible.</p>
 </div>
-<div class="col-arch">
-<p class="col-title" style="margin-bottom:12px">Model</p>
-<div class="box box-input rise" style="--i:0"><img src="/_blob/d40c5b90c9f0bf0c061d8e4aedae646b" alt="Drone image of a flooded road"><img src="/_blob/f47e9cc3e18269e88c5701ee591cf123" alt="Drone image of a dry road"><p>128×128 px crops along each road, about 7 per road</p></div>
-<x-shape kind="arrow-down" class="down"></x-shape>
-<div class="box key rise" style="--i:1"><p><b>Frozen pretrained encoder</b></p><p class="sub">CNN (MobileNetV3) or Vision Transformer (CLIP, DINOv2) → a 512–768-number embedding</p></div>
-<x-shape kind="arrow-down" class="down"></x-shape>
-<div class="box rise" style="--i:2"><p>Average the road’s crop embeddings</p></div>
-<x-shape kind="arrow-down" class="down"></x-shape>
-<div class="branch">
-<div class="box key rise" style="--i:3"><p><b>Trained head</b></p><p class="sub">Logistic regression on 385 labelled roads</p></div>
-<div class="box key rise" style="--i:4"><p><b>Zero-shot</b></p><p class="sub">“a flooded road” vs “a dry road”, no labels</p></div>
+<div class="data">
+<p class="col-title">The data: 2021 Germany floods (SpaceNet 8)</p>
+<div class="split">
+<div class="blk blk-train"><p class="n">385 roads</p><p>Train · west</p></div>
+<div class="blk blk-val"><p class="n">207</p><p>Validation · centre</p></div>
+<div class="blk blk-test"><p class="n">233</p><p>Test · east · 84 flooded</p></div>
 </div>
-<x-shape kind="arrow-down" class="down"></x-shape>
-<div class="box rise" style="--i:5"><p>Flood score → rank all roads → inspect top 20</p></div>
-</div>
-<div class="col-why">
-<p class="col-title">Course ideas used</p>
-<p class="why"><b>Splits and generalization (wk 1):</b> test roads are in a different region, never seen in training.</p>
-<p class="why"><b>Transfer learning (wk 5):</b> reuse a pretrained network and train only a small head. Fine-tuning gave no gain with 385 labels.</p>
-<p class="why"><b>Vision Transformer (wk 7):</b> CLIP cuts each image into 32-px patches and runs self-attention over them.</p>
-<p class="why"><b>Text transformer (wk 8):</b> CLIP turns “a flooded road” into a vector, so it can score roads with no labels.</p>
+<p class="small">Split by region, so test roads come from a place the model never saw.</p>
+<p class="tag">Train / validation / test and generalization (wk 1)</p>
 </div>
 </div>
-<p class="foot">Score: flooded roads in the first 20 checks · GPU: Rutgers iLab RTX A4500 · Built with Claude Code (AI-assisted), all results verified</p>
+<div class="pipe">
+<div class="step rise" style="--i:0"><h3>1 · Road photos</h3><div class="thumbs"><img src="/_blob/d40c5b90c9f0bf0c061d8e4aedae646b" alt="Drone image of a flooded road"><img src="/_blob/f47e9cc3e18269e88c5701ee591cf123" alt="Drone image of a dry road"></div><p>Small crops of the after-flood image along each road</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step key rise" style="--i:1"><h3>2 · Pretrained encoder</h3><p>A CNN or a Vision Transformer turns each crop into a vector</p><p class="tag">Transfer learning (wk 5) · ViT self-attention (wk 7)</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step key rise" style="--i:2"><h3>3 · Flood score</h3><p>A small trained classifier, or zero-shot: compare with the text “a flooded road”</p><p class="tag">Text transformer (wk 8)</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:3"><h3>4 · Top 20 list</h3><p>Rank all roads, inspect the first 20, count how many are really flooded</p></div>
+</div>
+<p class="foot">GPU: Rutgers iLab RTX A4500 · Code and results on GitHub · Built with Claude Code (AI-assisted), all results verified</p>
 <aside>About 60 seconds.
 
-After a flood, an analyst has a limited budget of road inspections, say 20, but aerial images arrive within hours. The question: can deep learning rank every known road so the first 20 checks find as many flooded roads as possible? It is an inspection aid, not a routing system.
+[Problem] After a flood, an analyst can only check a few roads, say 20, but aerial images arrive within hours. My model ranks every known road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible. It helps a human decide where to look. It does not plan rescue routes.
 
-Data: SpaceNet 8, the 2021 Germany floods, Maxar images before and after, with a flooded or dry label for every road. I split by longitude, so train, validation and test are different areas with no shared roads or tiles: 385 training roads, 207 for validation and 233 held out for testing, 84 of them flooded.
+[Data] I used SpaceNet 8, the 2021 Germany floods: every road has a flooded or dry label. I split by region: train in the west, validation in the centre, test in the east, 233 roads with 84 flooded. So the test measures generalization to a place the model never saw. That is the week 1 idea of train, validation and test.
 
-Model: I cut 128-pixel crops along each road and pass them through a frozen pretrained encoder, either an ImageNet CNN, MobileNetV3, or a foundation model: CLIP, SigLIP, RemoteCLIP or DINOv2. Each crop becomes a 512 to 768-number embedding, and I average them per road. Then either a small trained head, PCA to 64 dimensions plus logistic regression trained on the 385 labelled roads, or zero-shot, where CLIP's text encoder compares the image with "a flooded road" versus "a dry road", with no labels at all. The score ranks every road, and the analyst checks the top 20.
+[Pipeline]
+Step 1: I cut small 128-pixel crops of the after-flood image along each road.
+Step 2: A pretrained encoder turns each crop into a vector. This is transfer learning from week 5: I reuse a network trained on millions of images and keep it frozen. I compared a CNN, MobileNetV3 trained on ImageNet, with Vision Transformers like CLIP, which split the image into patches and use self-attention, from week 7.
+Step 3: A small classifier trained on 385 labelled roads gives a flood score. Or, with zero labels, CLIP’s text transformer compares the image with the sentence “a flooded road”.
+Step 4: I rank every road and count how many of the first 20 are really flooded.
 
-Why frozen: with only 385 labels, fine-tuning the CNN's last blocks on the GPU gave exactly the same result as keeping it frozen. All settings were chosen on validation, and the test set was scored once. Embeddings and fine-tuning ran on Rutgers iLab GPUs.</aside>
+If asked: crops are 128 by 128 pixels, about 7 per road, averaged per road. The classifier is logistic regression after PCA to 64 dimensions. The embedding is 576 numbers for the CNN and 512 to 768 for the ViTs.</aside>
 </section>
