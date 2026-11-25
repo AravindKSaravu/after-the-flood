@@ -39,15 +39,11 @@
 <p class="foot">Same three methods on both disasters · Live demo: <a href="https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au">Flood Road Triage</a></p>
 <aside>About 45 seconds, then the demo.
 
-A disaster tool has to work on a disaster it has never seen, so I ran the same Germany-trained models, with no retraining, on Hurricane Idalia in Florida. Random finds about 2. The CNN finds 3, barely better. The transformer with a classifier finds 11. And the transformer with no labels finds 15, five times the CNN.
+Then the real test: a disaster it never saw. I ran the same Germany models, with no retraining, on Hurricane Idalia in Florida. Random finds 2. The CNN finds 3. The transformer with a classifier finds 11, and with no labels, 15: five times the CNN.
 
-Where it breaks is Valencia: the labels come from a flood map, not from water you can see, so a vision model can't find what isn't visible.
+It breaks on Valencia, where the labels come from a flood map, not visible water.
 
-What I learned: with few labels, a pretrained encoder plus a small classifier beats fine-tuning; a classifier learns the look of its training disaster; and whether labels match what the image shows mattered more than the network. Next: label about 20 roads per new disaster, train on many disasters, and use a diffusion model to create extra flooded-road images.
+What I learned: a better pretrained encoder helps more than fine-tuning; a classifier learns its training disaster; and labels must match what the photo shows. Next: label about 20 roads per new disaster, train on many disasters, and make extra flooded images with a diffusion model.
 
-Let me show you the demo. Click the link below, keep CNN + classifier, press Analyze: 3 of 20. Switch to ViT, no labels, Analyze again: 15 of 20.
-
-If asked:
-- Why does zero-shot win here? The classifier learned German satellite images. Idalia is Florida drone footage. "A flooded road" is a general idea CLIP learned from millions of captions.
-- Is zero-shot cherry-picked? No. Its setting was chosen on Germany validation, and all 12 zero-shot variants found 12 to 20 on Idalia.</aside>
+Demo: CNN, Analyze, 3 of 20. ViT no labels, Analyze, 15 of 20. Same hurricane, same 20 checks.</aside>
 </section>

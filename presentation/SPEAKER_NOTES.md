@@ -1,54 +1,45 @@
 # After the Flood: what to say, and how to answer questions
 
-Total target: **about 3½ minutes** (slide 1 ≈ 60 s, slide 2 ≈ 55 s, slide 3 ≈ 45 s, demo ≈ 40 s).
+Total: **about 2½ minutes of talking plus a 30-second demo** (slide 1 ≈ 55 s, slide 2 ≈ 45 s, slide 3 ≈ 45 s, demo ≈ 30 s).
 Deck: https://claude.ai/artifact/WfNv7rSsKtibeBLGgLVadk · Demo: https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au (backup: `presentation/demo/demo.html`)
+The same script is in each slide's speaker notes. For a plain explanation of slide 3, see `SLIDE3_EXPLAINED.md`.
 
 ---
 
 ## The script
 
-### Slide 1: the problem and the model (≈ 60 s)
+### Slide 1 (≈ 55 s)
 
-> After a flood, emergency teams get aerial images within hours, but an analyst can only send people to check a handful of roads. So my question was: **can deep learning rank every road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible?** It helps a person decide where to look. It doesn't plan rescue routes.
+> After a flood, responders get aerial photos within hours, but they can only check a few roads. So I asked: **can deep learning rank every road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible?**
 >
-> **Data:** I used SpaceNet 8, the 2021 Germany floods. Every road is labelled flooded or dry. I split it **by region**: train in the west, validation in the centre, and a test set in the east that the model never sees. That makes the test honest, because neighbouring roads look alike.
+> I used SpaceNet 8, the 2021 Germany floods, where every road is labelled flooded or dry. I split it **by region**: train in the west, validation in the centre, test in the east. So the test is a place the model has never seen.
 >
-> **The model has four steps.** One: cut small 128-pixel crops of the after-flood image along each road. Two: a **pretrained encoder**, either a CNN or a Vision Transformer, turns each crop into a vector of numbers that describes what's in it. I keep it frozen; this is transfer learning. Three: a small classifier trained on 385 roads turns that vector into a flood score. Or, with **zero labels**, CLIP compares the image with the sentence "a flooded road." Four: rank all the roads and count how many of the top 20 are really flooded.
+> The model has four steps. Cut small crops along each road. A **frozen, pretrained encoder**, a CNN or a Vision Transformer, turns each crop into a vector. A small classifier turns that into a flood score. Or, with **no labels at all**, CLIP compares the image with the text "a flooded road." Then rank the roads and check the top 20.
 
-### Slide 2: results (≈ 55 s)
+### Slide 2 (≈ 45 s)
 
-> This is the held-out test: 233 roads in a region the model never saw, 84 of them flooded. The score is simple: **of the 20 roads each method says to check, how many were really flooded?**
+> On the held-out test, 233 roads with 84 flooded, the score is: **of the 20 roads each method picks, how many are really flooded?**
 >
-> Random checking finds about 7. A classic pixel-change rule finds only 4. The CNN with a trained classifier finds 15. A **Vision Transformer with the same classifier finds 17**, and all six transformers I tried scored between 16 and 19. Even with **no labels**, CLIP finds 11, just from the text "a flooded road."
+> Random checking finds about 7. The CNN finds 15. A **Vision Transformer with the same classifier finds 17**, and all six I tried scored 16 to 19. Even with no labels, CLIP finds 11.
 >
-> I also tested a few design choices. Fine-tuning the CNN didn't help, because 385 labels is too few. A bigger MLP classifier overfit. Adding the before-flood photo actually hurt, because light and season change more than water does. And the transformer needed only 64 labels to match the CNN.
+> I also tested design choices. Fine-tuning the CNN didn't help with so few labels. A bigger classifier overfit. The before-flood photo hurt. And the transformer needed only 64 labels to match the CNN.
 
-### Slide 3: new disasters (≈ 45 s)
+### Slide 3 (≈ 45 s)
 
-> A disaster tool has to work on a disaster it has never seen, so I ran the **same Germany-trained models, with no retraining, on Hurricane Idalia in Florida.** Random finds about 2. The CNN finds 3, barely better. The transformer with a classifier finds 11. And the transformer with **no labels finds 15**, five times the CNN.
+> Then the real test: a disaster it never saw. I ran the **same Germany models, with no retraining, on Hurricane Idalia** in Florida. Random finds 2. The CNN finds 3. The transformer with a classifier finds 11, and with **no labels, 15**: five times the CNN.
 >
-> Where it breaks is Valencia. There the labels come from a flood map, not from water you can see, so a vision model can't find what isn't visible.
+> It breaks on Valencia, where the labels come from a flood map, not visible water.
 >
-> **What I learned:** with few labels, a pretrained encoder plus a small classifier beats fine-tuning; a classifier learns the look of its training disaster; and whether the labels match what the image shows mattered more than the network. **Next**, I'd label about 20 roads per new disaster, train on many disasters, and use a diffusion model to create extra flooded-road images.
->
-> Let me show you the demo.
+> **What I learned:** a better pretrained encoder helps more than fine-tuning; a classifier learns its training disaster; and labels must match what the photo shows. **Next:** label about 20 roads per new disaster, train on many disasters, and make extra flooded images with a diffusion model.
 
-### Demo (≈ 40 s)
+### Demo (≈ 30 s)
 
-1. Open the demo (link in slide 3's footer). It starts on **Hurricane Idalia**, model **CNN + classifier**.
-2. Press **Analyze roads**. Narrate while the steps light up:
-   > It cuts the drone image into 1,005 road crops, the CNN turns each into a vector, the classifier scores all 321 roads, and it ranks them.
+1. Open the link in slide 3's footer. It starts on Hurricane Idalia with **CNN + classifier**.
+2. Press **Analyze roads**: "It crops the roads, encodes them, scores them and ranks them." Result: **3 of 20**.
+3. Click **ViT, no labels**, then **Analyze roads**: "No labels, just the text 'a flooded road'." Result: **15 of 20**.
+4. Close with: "Same hurricane, same 20 checks: 3 versus 15."
 
-   Result: **3 of 20.**
-   > Here are the 20 roads it says to check. Grey means dry: mostly the wrong roads.
-3. Click **ViT, no labels**, then **Analyze roads** again. During step 3, point at a sample:
-   > No labels at all. CLIP compares each road with "a flooded road" versus "a dry road." This one is more similar to flooded, so it ranks number 1.
-
-   Result: **15 of 20**, and the grid fills with flooded roads.
-4. Close with:
-   > Same hurricane, same budget of 20 checks: 3 flooded roads versus 15.
-
-*Short on time? Use "Skip to results." Optional: untick "Show the true answers" and let the class guess first.*
+*Short on time? Press "Skip to results."*
 
 ---
 
@@ -80,7 +71,7 @@ A list of 512 to 768 numbers the network produces for an image. Similar-looking 
 I reuse a network already trained on millions of images and only train a small classifier on top. With only 385 labelled roads, training a big network from scratch would overfit.
 
 **Why freeze the encoder instead of fine-tuning?**
-I tested it. Fine-tuning the CNN's last blocks on the GPU scored the same as frozen (14.67 vs 14.67 of 20 on validation). With so few labels, fine-tuning only adds risk.
+I tested it. Fine-tuning the CNN's last blocks on the GPU scored the same as frozen (14.67 vs 14.67 of 20 on validation). With so few labels, fine-tuning only adds risk. Swapping in a better frozen encoder (a ViT) gained more: 15 → 17 on test.
 
 **What's the difference between a CNN and a Vision Transformer?**
 A CNN looks at small local patterns with convolution filters and builds up from there. A Vision Transformer cuts the image into patches, treats them like words, and uses **self-attention** so every patch can look at every other patch. CLIP and DINOv2 are transformers trained on far more, and more varied, data, which is why they did better here.

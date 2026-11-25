@@ -27,17 +27,11 @@
 <div class="step rise" style="--i:3"><h3>4 · Top 20 list</h3><p>Rank all roads, inspect the first 20, count how many are really flooded</p></div>
 </div>
 <p class="foot">PyTorch · GPU: Rutgers iLab NVIDIA RTX A4500 · Code and results on GitHub</p>
-<aside>About 60 seconds.
+<aside>About 55 seconds.
 
-After a flood, emergency teams get aerial images within hours, but an analyst can only send people to check a handful of roads. So my question was: can deep learning rank every road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible? It helps a person decide where to look. It doesn't plan rescue routes.
+After a flood, responders get aerial photos within hours, but they can only check a few roads. So I asked: can deep learning rank every road by how likely it is flooded, so the first 20 checks find as many flooded roads as possible?
 
-Data: SpaceNet 8, the 2021 Germany floods. Every road is labelled flooded or dry. I split by region: train in the west, validation in the centre, and a test set in the east that the model never sees. That makes the test honest, because neighbouring roads look alike.
+I used SpaceNet 8, the 2021 Germany floods, where every road is labelled flooded or dry. I split it by region: train in the west, validation in the centre, test in the east. So the test is a place the model has never seen.
 
-The model has four steps.
-One: cut small 128-pixel crops of the after-flood image along each road.
-Two: a pretrained encoder, a CNN or a Vision Transformer, turns each crop into a vector of numbers that describes it. I keep it frozen; this is transfer learning.
-Three: a small classifier trained on 385 roads turns that vector into a flood score. Or, with zero labels, CLIP compares the image with the sentence "a flooded road".
-Four: rank all the roads and count how many of the top 20 are really flooded.
-
-If asked: about 7 crops per road, averaged per road. The classifier is logistic regression after PCA to 64 numbers. Vectors have 576 numbers for the CNN and 512 to 768 for the transformers.</aside>
+The model has four steps. Cut small crops along each road. A frozen, pretrained encoder, a CNN or a Vision Transformer, turns each crop into a vector. A small classifier turns that into a flood score. Or, with no labels at all, CLIP compares the image with the text "a flooded road". Then rank the roads and check the top 20.</aside>
 </section>
