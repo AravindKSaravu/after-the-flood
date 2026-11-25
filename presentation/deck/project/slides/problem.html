@@ -1,0 +1,49 @@
+<section id="problem" class="dark">
+<p class="eyebrow">AFTER THE FLOOD · RUTGERS DEEP LEARNING FINAL PROJECT · [Your name]</p>
+<h2 class="heading">Which 20 roads should responders check first?</h2>
+<div class="cols">
+<div class="col-data">
+<p class="col-title">Data and split</p>
+<p class="small">SpaceNet 8 · 2021 Germany floods · Maxar RGB images before and after. Every known road gets a flooded / dry label.</p>
+<table class="split-table">
+<tr><th style="width:44%">Split (region)</th><th style="width:18%">Roads</th><th style="width:20%">Flooded</th><th style="width:18%">Crops</th></tr>
+<tr><td>Train (west)</td><td>385</td><td>95</td><td>2,710</td></tr>
+<tr><td>Validation (centre)</td><td>207</td><td>43</td><td>1,523</td></tr>
+<tr><td>Test (east, held out)</td><td>233</td><td>84</td><td>1,850</td></tr>
+</table>
+<p class="small">Split by longitude, so no road or image tile is shared; 118 roads on borders removed. New-disaster tests: Idalia 2023 (drone), Valencia 2024 (satellite).</p>
+</div>
+<div class="col-arch">
+<p class="col-title" style="margin-bottom:12px">Model</p>
+<div class="box box-input rise" style="--i:0"><img src="/_blob/d40c5b90c9f0bf0c061d8e4aedae646b" alt="Drone image of a flooded road"><img src="/_blob/f47e9cc3e18269e88c5701ee591cf123" alt="Drone image of a dry road"><p>128×128 px crops along each road, about 7 per road</p></div>
+<x-shape kind="arrow-down" class="down"></x-shape>
+<div class="box key rise" style="--i:1"><p><b>Frozen pretrained encoder</b></p><p class="sub">CNN (MobileNetV3) or Vision Transformer (CLIP, DINOv2) → a 512–768-number embedding</p></div>
+<x-shape kind="arrow-down" class="down"></x-shape>
+<div class="box rise" style="--i:2"><p>Average the road’s crop embeddings</p></div>
+<x-shape kind="arrow-down" class="down"></x-shape>
+<div class="branch">
+<div class="box key rise" style="--i:3"><p><b>Trained head</b></p><p class="sub">Logistic regression on 385 labelled roads</p></div>
+<div class="box key rise" style="--i:4"><p><b>Zero-shot</b></p><p class="sub">“a flooded road” vs “a dry road”, no labels</p></div>
+</div>
+<x-shape kind="arrow-down" class="down"></x-shape>
+<div class="box rise" style="--i:5"><p>Flood score → rank all roads → inspect top 20</p></div>
+</div>
+<div class="col-why">
+<p class="col-title">Course ideas used</p>
+<p class="why"><b>Splits and generalization (wk 1):</b> test roads are in a different region, never seen in training.</p>
+<p class="why"><b>Transfer learning (wk 5):</b> reuse a pretrained network and train only a small head. Fine-tuning gave no gain with 385 labels.</p>
+<p class="why"><b>Vision Transformer (wk 7):</b> CLIP cuts each image into 32-px patches and runs self-attention over them.</p>
+<p class="why"><b>Text transformer (wk 8):</b> CLIP turns “a flooded road” into a vector, so it can score roads with no labels.</p>
+</div>
+</div>
+<p class="foot">Score: flooded roads in the first 20 checks · GPU: Rutgers iLab RTX A4500 · Built with Claude Code (AI-assisted), all results verified</p>
+<aside>About 60 seconds.
+
+After a flood, an analyst has a limited budget of road inspections, say 20, but aerial images arrive within hours. The question: can deep learning rank every known road so the first 20 checks find as many flooded roads as possible? It is an inspection aid, not a routing system.
+
+Data: SpaceNet 8, the 2021 Germany floods, Maxar images before and after, with a flooded or dry label for every road. I split by longitude, so train, validation and test are different areas with no shared roads or tiles: 385 training roads, 207 for validation and 233 held out for testing, 84 of them flooded.
+
+Model: I cut 128-pixel crops along each road and pass them through a frozen pretrained encoder, either an ImageNet CNN, MobileNetV3, or a foundation model: CLIP, SigLIP, RemoteCLIP or DINOv2. Each crop becomes a 512 to 768-number embedding, and I average them per road. Then either a small trained head, PCA to 64 dimensions plus logistic regression trained on the 385 labelled roads, or zero-shot, where CLIP's text encoder compares the image with "a flooded road" versus "a dry road", with no labels at all. The score ranks every road, and the analyst checks the top 20.
+
+Why frozen: with only 385 labels, fine-tuning the CNN's last blocks on the GPU gave exactly the same result as keeping it frozen. All settings were chosen on validation, and the test set was scored once. Embeddings and fine-tuning ran on Rutgers iLab GPUs.</aside>
+</section>

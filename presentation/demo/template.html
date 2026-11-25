@@ -1,0 +1,139 @@
+<title>Flood Road Triage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: one working column: how-to-read strip, controls, score strip, 5x4 grid of the model's first 20 picks, detail panel. */
+:root {
+  --bg: #F5F3EE; --panel: #FFFFFF; --fg: #12233B; --muted: #4A5568; --line: #D9DEE4;
+  --accent: #C8641E; --blue: #2F6FA8; --flood: #1F6FB2; --dry: #8A939D; --chip-fg: #FFFFFF;
+  --sel: #12233B; --sel-fg: #F5F3EE; --track: #E3E7EC;
+  --display: 'Space Grotesk', 'Segoe UI', Arial, sans-serif; --text: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1C2F; --panel: #172A44; --fg: #EEF1F4; --muted: #B9C6D6; --line: #2C4769;
+  --accent: #F0A35E; --blue: #8DB8DD; --flood: #5AA4E6; --dry: #7D8894; --chip-fg: #0F1C2F;
+  --sel: #EEF1F4; --sel-fg: #0F1C2F; --track: #22385A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F1C2F; --panel: #172A44; --fg: #EEF1F4; --muted: #B9C6D6; --line: #2C4769;
+  --accent: #F0A35E; --blue: #8DB8DD; --flood: #5AA4E6; --dry: #7D8894; --chip-fg: #0F1C2F;
+  --sel: #EEF1F4; --sel-fg: #0F1C2F; --track: #22385A; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4vw, 40px); }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 70ch; }
+.howto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.howto div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.howto b { display: block; font-family: var(--display); font-size: 17px; margin-bottom: 2px; }
+.howto p { margin: 0; color: var(--muted); font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); width: 100%; }
+button.seg { font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 8px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+button.seg[aria-pressed="true"] { background: var(--sel); color: var(--sel-fg); border-color: var(--sel); }
+button.seg:focus-visible, .tile:focus-visible, .toggle input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.badge { font-variant-numeric: tabular-nums; font-size: 13px; padding: 1px 8px; border-radius: 999px; background: var(--track); color: var(--fg); }
+button.seg[aria-pressed="true"] .badge { background: var(--accent); color: var(--chip-fg); }
+.score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; align-items: center; }
+.big { font-family: var(--display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.big span { color: var(--accent); }
+.sub { color: var(--muted); margin-top: 6px; font-size: 15px; }
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.bar { display: grid; grid-template-columns: 140px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 14px; }
+.bar .t { height: 14px; background: var(--track); border-radius: 4px; position: relative; overflow: hidden; }
+.bar .f { position: absolute; inset: 0 auto 0 0; background: var(--blue); border-radius: 4px; transition: width .35s ease; }
+.bar.on .f { background: var(--accent); }
+.bar.on { font-weight: 700; }
+.bar .rnd { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); opacity: .55; }
+.bar .n { font-variant-numeric: tabular-nums; text-align: right; }
+.legend { font-size: 13px; color: var(--muted); }
+.toggle { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tile { position: relative; border-radius: 10px; overflow: hidden; border: 4px solid var(--line); background: var(--panel); cursor: pointer; padding: 0; font: inherit; color: inherit; text-align: left; }
+.tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.tile .rk { position: absolute; top: 6px; left: 6px; background: rgba(15,28,47,.85); color: #F5F3EE; font-weight: 700; font-size: 13px; padding: 2px 8px; border-radius: 999px; }
+.tile .ch { display: block; padding: 6px 8px; font-size: 14px; font-weight: 700; }
+.tile.flood { border-color: var(--flood); } .tile.flood .ch { color: var(--flood); }
+.tile.dry { border-color: var(--dry); } .tile.dry .ch { color: var(--muted); }
+.hide .tile { border-color: var(--line); } .hide .tile .ch { color: var(--muted); }
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.strip { display: flex; flex-wrap: wrap; gap: 10px; }
+.strip figure { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.strip img { width: 176px; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+table.rk { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+table.rk td, table.rk th { border-bottom: 1px solid var(--line); padding: 6px 12px 6px 0; text-align: left; }
+.note { font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) { .howto, .score { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bar { grid-template-columns: 110px minmax(0, 1fr) 40px; } }
+@media (prefers-reduced-motion: reduce) { .bar .f { transition: none; } }
+</style>
+<script id="inline-data"></script>
+<div class="wrap">
+  <header>
+    <h1>Flood Road Triage</h1>
+    <p class="lede">After a flood, an analyst can check only a few roads. Each model ranks every known road by how likely it is flooded; below are its first 20 picks, best first. These are saved predictions from the project’s frozen test runs.</p>
+  </header>
+  <div class="howto" aria-label="How to read this demo">
+    <div><b>One picture = one road</b><p>A crop of the after-flood image along that road.</p></div>
+    <div><b>Order = the model’s ranking</b><p>#1 is the road the model thinks is most likely flooded.</p></div>
+    <div><b>Border = the true answer</b><p>Blue “Flooded” or grey “Dry”, from the dataset’s labels. The model never saw these labels.</p></div>
+  </div>
+  <div class="row" id="events"><span class="label">Disaster</span></div>
+  <div class="row" id="methods"><span class="label">Model</span></div>
+  <p class="note" id="mdetail"></p>
+  <section class="score" aria-live="polite">
+    <div><div class="big" id="big"></div><div class="sub" id="bigsub"></div></div>
+    <div class="bars" id="bars"></div>
+  </section>
+  <div class="row"><label class="toggle"><input type="checkbox" id="answers" checked> Show the true answers</label><span class="legend">Turn off to let the audience guess first.</span></div>
+  <div class="grid" id="grid"></div>
+  <section class="detail" id="detail"><p class="note">Select a road to see its crops and where every model ranked it.</p></section>
+</div>
+<script>
+(async function () {
+  const DATA = window.__DEMO_DATA__ || await fetch('data.json').then(r => r.json());
+  const M = DATA.methods;
+  let ev = DATA.events[0], mk = 'cnn', sel = null;
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function buttons() {
+    const evRow = $('events'); evRow.querySelectorAll('button').forEach(b => b.remove());
+    DATA.events.forEach(e => { const b = el('button', 'seg', e.title); b.setAttribute('aria-pressed', e === ev); b.onclick = () => { ev = e; sel = null; render(); }; evRow.append(b); });
+    const mRow = $('methods'); mRow.querySelectorAll('button').forEach(b => b.remove());
+    M.forEach(m => { const b = el('button', 'seg', m.name); b.append(el('span', 'badge', ev.methods[m.key].found + '/20')); b.setAttribute('aria-pressed', m.key === mk); b.onclick = () => { mk = m.key; render(); }; mRow.append(b); });
+  }
+  function render() {
+    buttons();
+    const m = M.find(x => x.key === mk), res = ev.methods[mk];
+    $('mdetail').textContent = m.name + ': ' + m.detail + ' · ' + ev.subtitle;
+    $('big').innerHTML = '<span>' + res.found + '</span> of 20 flooded';
+    $('bigsub').textContent = 'Checking 20 random roads would find ' + ev.random + ' on average (' + ev.flooded + ' of ' + ev.roads + ' roads are flooded).';
+    const bars = $('bars'); bars.innerHTML = '';
+    M.forEach(x => { const r = el('div', 'bar' + (x.key === mk ? ' on' : '')); r.append(el('span', '', x.name));
+      const t = el('div', 't'), f = el('div', 'f'), rnd = el('div', 'rnd'); f.style.width = (ev.methods[x.key].found / 20 * 100) + '%'; rnd.style.left = (ev.random / 20 * 100) + '%'; rnd.title = 'random';
+      t.append(f, rnd); r.append(t, el('span', 'n', ev.methods[x.key].found)); bars.append(r); });
+    bars.append(el('span', 'legend', 'Flooded roads in each model’s first 20. Dark tick = random checking.'));
+    const g = $('grid'); g.innerHTML = '';
+    g.classList.toggle('hide', !$('answers').checked);
+    res.top20.forEach((sid, i) => { const road = ev.road[sid], show = $('answers').checked;
+      const b = el('button', 'tile ' + (road.label ? 'flood' : 'dry')); b.setAttribute('aria-label', 'Rank ' + (i + 1) + (show ? ', ' + (road.label ? 'flooded' : 'dry') : ''));
+      const img = el('img'); img.src = road.after[Math.floor(road.after.length / 2)]; img.alt = 'After-flood crop of road ranked ' + (i + 1);
+      b.append(img, el('span', 'rk', '#' + (i + 1)), el('span', 'ch', show ? (road.label ? 'Flooded' : 'Dry') : 'Answer hidden'));
+      b.onclick = () => { sel = sid; detail(); }; g.append(b); });
+    detail();
+  }
+  function detail() {
+    const d = $('detail'); d.innerHTML = '';
+    if (!sel || !ev.road[sel]) { d.append(el('p', 'note', 'Select a road to see its crops and where every model ranked it.')); return; }
+    const road = ev.road[sel], show = $('answers').checked;
+    d.append(el('h3', '', show ? (road.label ? 'Flooded road' : 'Dry road') : 'Road (answer hidden)'));
+    const s = el('div', 'strip');
+    road.after.forEach((u, i) => { const f = el('figure'); const im = el('img'); im.src = u; im.alt = 'After-flood crop ' + (i + 1); f.append(im, el('figcaption', '', 'After flood')); s.append(f); });
+    (road.before || []).forEach((u, i) => { const f = el('figure'); const im = el('img'); im.src = u; im.alt = 'Before-flood crop ' + (i + 1); f.append(im, el('figcaption', '', 'Before flood')); s.append(f); });
+    d.append(s);
+    const t = el('table', 'rk'); const h = el('tr'); h.append(el('th', '', 'Model'), el('th', '', 'Rank of this road')); t.append(h);
+    M.forEach(x => { const r = el('tr'); r.append(el('td', '', x.name), el('td', '', '#' + road.ranks[x.key] + ' of ' + ev.roads + (road.ranks[x.key] <= 20 ? ' (in first 20)' : ''))); t.append(r); });
+    d.append(t);
+  }
+  $('answers').onchange = render;
+  render();
+})();
+</script>

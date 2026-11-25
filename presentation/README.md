@@ -2,7 +2,7 @@
 
 - Live deck (private Claude artifact; download as PowerPoint or PDF from its Share/Export menu): https://claude.ai/artifact/WfNv7rSsKtibeBLGgLVadk
 - Preview of all three slides: [deck-preview.png](deck-preview.png)
-- Sources: `deck/deck.json`, `deck/deck.css`, `deck/slides/*.html`. Each slide's `<aside>` holds its speaker script (about 50 / 70 / 60 seconds) and likely Q&A answers.
+- Sources: `deck/project/deck.json`, `deck/project/deck.css`, `deck/project/slides/*.html` (publish with `root` = `presentation/deck`). Each slide's `<aside>` holds its speaker script (about 50 / 70 / 60 seconds) and likely Q&A answers.
 - Slide-1 photos: `images/`, real 128-px Hurricane Idalia 2023 road crops (`work/idalia/crops`). The two flooded crops were CLIP zero-shot's #1 and #4 picks.
 
 | Slide | Message | Numbers (all checked against result files) |
@@ -12,3 +12,9 @@
 | 3. Generalization and lessons | On new disasters, the labels decide what transfers | Idalia: CNN 3, probe 11, ensemble 0, zero-shot 15; Valencia: 2, 1, 6, 0. Source: `results/transfer_ext/metrics.json` |
 
 Before presenting, replace `[Your name]` in slide 1's eyebrow line.
+
+## Live demo
+
+`demo/demo.html` (offline, double-click) shows each model's first 20 road picks for the Germany test and Hurricane Idalia, with true answers as borders and a toggle to hide them. Rebuild with `.venv/Scripts/python.exe presentation/build_demo.py` from frozen predictions; it checks the counts against the result files.
+
+The deck follows the course rubric (technical depth, evaluation and reproducibility, novelty and demo, presentation) and discloses AI assistance on slide 1.

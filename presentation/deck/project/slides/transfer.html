@@ -1,0 +1,54 @@
+<section id="transfer" class="light2">
+<p class="eyebrow">GENERALIZATION · GERMANY-TRAINED MODELS ON NEW DISASTERS, NO RETRAINING</p>
+<h2 class="heading">New disasters: what transferred, and what’s next</h2>
+<div class="panels">
+<div class="panel">
+<h3>Hurricane Idalia 2023 · drone images, human labels</h3>
+<p class="small">37 of 321 roads flooded · random finds 2.3</p>
+<div class="bar-row rise" style="--i:0"><p class="bar-label">Original CNN</p><div class="track"><div class="fill f-blue" style="width:51px"></div></div><p class="bar-val">3</p></div>
+<div class="bar-row rise" style="--i:1"><p class="bar-label">Foundation probe</p><div class="track"><div class="fill f-orange" style="width:187px"></div></div><p class="bar-val">11</p></div>
+<div class="bar-row rise" style="--i:2"><p class="bar-label">8-encoder ensemble</p><div class="track"><div class="fill f-orange" style="width:0px"></div></div><p class="bar-val">0</p></div>
+<div class="bar-row rise" style="--i:3"><p class="bar-label"><b>Zero-shot, no labels</b></p><div class="track"><div class="fill f-light" style="width:255px"></div></div><p class="bar-val">15</p></div>
+</div>
+<div class="panel">
+<h3>Valencia 2024 · satellite, flood-map labels</h3>
+<p class="small">61 of 3,966 roads flooded · random finds 0.3</p>
+<div class="bar-row rise" style="--i:4"><p class="bar-label">Original CNN</p><div class="track"><div class="fill f-blue" style="width:34px"></div></div><p class="bar-val">2</p></div>
+<div class="bar-row rise" style="--i:5"><p class="bar-label">Foundation probe</p><div class="track"><div class="fill f-orange" style="width:17px"></div></div><p class="bar-val">1</p></div>
+<div class="bar-row rise" style="--i:6"><p class="bar-label">8-encoder ensemble</p><div class="track"><div class="fill f-orange" style="width:102px"></div></div><p class="bar-val">6</p></div>
+<div class="bar-row rise" style="--i:7"><p class="bar-label"><b>Zero-shot, no labels</b></p><div class="track"><div class="fill f-light" style="width:0px"></div></div><p class="bar-val">0</p></div>
+</div>
+</div>
+<div class="two">
+<div class="listcard rise" style="--i:8">
+<h3>What I learned</h3>
+<ul>
+<li>Pretrained features plus a small head beat fine-tuning when labels are scarce.</li>
+<li>Trained heads learn their training event’s look and label rules, so they transfer unevenly.</li>
+<li>Whether labels describe what the image shows mattered more than model size.</li>
+</ul>
+</div>
+<div class="listcard next rise" style="--i:9">
+<h3>What I’d build next</h3>
+<ul>
+<li>Few-shot adaptation: label about 20 roads from each new disaster.</li>
+<li>Fine-tune the Vision Transformer on many disasters with consistent labels.</li>
+<li>Use a diffusion model (wk 9) to generate extra flooded-road training images.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Bars: flooded roads found in the first 20 checks · original model reproduced exactly before every comparison</p>
+<aside>About 50 seconds.
+
+The real test of a disaster tool is a new disaster, so I applied the Germany-trained models unchanged to two new events.
+
+Hurricane Idalia, Florida, drone images with human labels: the original CNN finds 3 of 20 and the foundation probe 11, but the ensemble finds 0. Zero-shot CLIP, with no labels at all, finds 15. Valencia, Spain, is the opposite: satellite images whose labels come from a flood-extent map, not visible water. There the ensemble is best at 6 and zero-shot fails.
+
+What I learned: with scarce labels, good pretrained features plus a small head beat fine-tuning. Trained heads absorb the quirks of their training event, so they transfer unevenly. And whether the labels describe what the image actually shows mattered more than the network.
+
+Next I would add few-shot adaptation with about 20 labels from each new disaster, fine-tune the Vision Transformer on many disasters with consistent labels, and use a diffusion model, like the one from week 9, to generate extra flooded-road training images where real positives are scarce.
+
+Then: let me show the live demo.
+
+If asked whether zero-shot is cherry-picked: it is the prompt setting chosen on Germany validation, and all 12 zero-shot variants found 12 to 20 on Idalia.</aside>
+</section>
