@@ -18,10 +18,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'presentation/demo'
 METHODS = [
-    ('cnn', 'Original CNN', 'MobileNetV3 features + trained head (385 labels)'),
-    ('probe', 'Foundation probe', 'RemoteCLIP B/32 features + trained head, chosen on validation'),
-    ('ensemble', 'Ensemble', 'Average ranking of 8 encoders with trained heads'),
-    ('zeroshot', 'Zero-shot', 'CLIP: “a flooded road” vs “a dry road”, no labels'),
+    ('cnn', 'CNN + classifier', 'MobileNetV3 CNN features + classifier trained on 385 Germany roads'),
+    ('probe', 'ViT + classifier', 'Vision Transformer (RemoteCLIP) features + classifier trained on 385 Germany roads'),
+    ('ensemble', 'Ensemble', 'Average ranking of 8 encoders, each with a trained classifier'),
+    ('zeroshot', 'ViT, no labels', 'CLIP compares each road with the text “a flooded road” vs “a dry road”; no labels used'),
 ]
 
 
@@ -97,15 +97,18 @@ def idalia():
 
 
 def main():
-    data = {'methods': [{'key': k, 'name': n, 'detail': d} for k, n, d in METHODS], 'events': [germany(), idalia()]}
+    # Idalia first: drone photos where the water is visible, so the demo is easy to read.
+    data = {'methods': [{'key': k, 'name': n, 'detail': d} for k, n, d in METHODS], 'events': [idalia(), germany()]}
     # Must agree with the frozen result files.
-    g, i = data['events']
+    i, g = data['events']
     assert [g['methods'][k]['found'] for k in ('cnn', 'probe', 'ensemble', 'zeroshot')] == [15, 17, 17, 11], g['methods']
     assert [i['methods'][k]['found'] for k in ('cnn', 'probe', 'ensemble', 'zeroshot')] == [3, 11, 0, 15], i['methods']
     text = json.dumps(data, separators=(',', ':'))
     (OUT / 'data.json').write_text(text, encoding='utf-8')
     tpl = (OUT / 'template.html').read_text(encoding='utf-8')
-    offline = tpl.replace('<script id="inline-data"></script>',
+    # The published page gets its charset from the artifact skeleton; the offline copy needs its own.
+    offline = '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + tpl
+    offline = offline.replace('<script id="inline-data"></script>',
                           '<script id="inline-data">window.__DEMO_DATA__=' + text.replace('</', '<\\/') + ';</script>')
     (OUT / 'demo.html').write_text(offline, encoding='utf-8')
     print({e['name']: {k: v['found'] for k, v in e['methods'].items()} for e in data['events']},
