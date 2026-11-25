@@ -11,7 +11,7 @@
 | 2. Key result | Foundation models find more flooded roads on the held-out Germany test | Change detector 4, random 7.2, CLIP zero-shot 11, CNN 15, RemoteCLIP probe 17, 8-encoder ensemble 17; AP 0.67 → 0.79 (significant); 6× fewer labels; before-image hurt 8 of 8 encoders. Sources: `results/metrics.json`, `results/foundation_ext/metrics.json` |
 | 3. Generalization and lessons | On new disasters, the labels decide what transfers | Idalia: CNN 3, probe 11, ensemble 0, zero-shot 15; Valencia: 2, 1, 6, 0. Source: `results/transfer_ext/metrics.json` |
 
-Before presenting, replace `[Your name]` in slide 1's eyebrow line.
+Presenter name is on slide 1.
 
 ## Live demo
 
