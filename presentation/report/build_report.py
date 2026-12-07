@@ -71,59 +71,72 @@ def build():
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     add_runs(p, C.ABSTRACT, size=10)
 
-    for b in C.BLOCKS:
-        kind = b[0]
-        if kind == 'h1':
-            doc.add_heading(b[1], level=1)
-        elif kind == 'h2':
-            doc.add_heading(b[1], level=2)
-        elif kind == 'p':
-            p = doc.add_paragraph(); add_runs(p, b[1])
-        elif kind == 'bullets':
-            for item in b[1]:
-                p = doc.add_paragraph(style='List Bullet'); add_runs(p, item)
-                p.paragraph_format.space_after = Pt(3)
-        elif kind == 'numbered':
-            for n, item in enumerate(b[1], 1):
-                p = doc.add_paragraph(); add_runs(p, f'{n}.	' + item)
-                pf = p.paragraph_format; pf.left_indent = Inches(0.3); pf.first_line_indent = Inches(-0.3)
-                pf.tab_stops.add_tab_stop(Inches(0.3)); pf.space_after = Pt(3)
-        elif kind == 'eq':
-            p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            r = p.add_run(b[1]); r.italic = True; r.font.name = 'Cambria Math'
-        elif kind == 'fig':
-            _, f, cap, w = b
-            p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(2)
-            p.add_run().add_picture(str(FIG / f), width=Inches(w))
-            caption(doc, cap)
-        elif kind == 'table':
-            _, cap, header, rows = b
-            cp = doc.add_paragraph(); cp.paragraph_format.keep_with_next = True; cp.paragraph_format.space_after = Pt(3)
-            add_runs(cp, cap, size=9)
-            tbl = doc.add_table(rows=1, cols=len(header)); tbl.style = 'Table Grid'
-            tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-            for i, txt in enumerate(header):
-                cell = tbl.rows[0].cells[i]; cell.text = ''
-                rr = cell.paragraphs[0].add_run(txt); rr.bold = True; rr.font.size = Pt(9)
-                rr.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF); shade(cell, '12233B')
-            for row in rows:
-                cells = tbl.add_row().cells
-                for i, txt in enumerate(row):
-                    cells[i].text = ''
-                    rr = cells[i].paragraphs[0].add_run(txt); rr.font.size = Pt(9)
-            for ri, row in enumerate(tbl.rows):
-                trpr = row._tr.get_or_add_trPr(); cs = OxmlElement('w:cantSplit'); trpr.append(cs)
-                for cell in row.cells:
-                    pf = cell.paragraphs[0].paragraph_format; pf.space_after = Pt(1)
-                    pf.keep_with_next = ri < len(tbl.rows) - 1
-            doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    def render(blocks):
+      for b in blocks:
+          kind = b[0]
+          if kind == 'h1':
+              doc.add_heading(b[1], level=1)
+          elif kind == 'h2':
+              doc.add_heading(b[1], level=2)
+          elif kind == 'p':
+              p = doc.add_paragraph(); add_runs(p, b[1])
+          elif kind == 'bullets':
+              for item in b[1]:
+                  p = doc.add_paragraph(style='List Bullet'); add_runs(p, item)
+                  p.paragraph_format.space_after = Pt(3)
+          elif kind == 'numbered':
+              for n, item in enumerate(b[1], 1):
+                  p = doc.add_paragraph(); add_runs(p, f'{n}.	' + item)
+                  pf = p.paragraph_format; pf.left_indent = Inches(0.3); pf.first_line_indent = Inches(-0.3)
+                  pf.tab_stops.add_tab_stop(Inches(0.3)); pf.space_after = Pt(3)
+          elif kind == 'code':
+              for line in b[1].split(chr(10)):
+                  p = doc.add_paragraph(); pf = p.paragraph_format
+                  pf.space_after = Pt(0); pf.space_before = Pt(0); pf.left_indent = Inches(0.2); pf.line_spacing = 1.0
+                  r = p.add_run(line if line else ' '); r.font.name = 'Consolas'; r.font.size = Pt(8)
+                  r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Consolas')
+                  ppr = p._p.get_or_add_pPr(); sh = OxmlElement('w:shd')
+                  sh.set(qn('w:val'), 'clear'); sh.set(qn('w:color'), 'auto'); sh.set(qn('w:fill'), 'F2F4F7'); ppr.append(sh)
+              doc.add_paragraph().paragraph_format.space_after = Pt(0)
+          elif kind == 'eq':
+              p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+              r = p.add_run(b[1]); r.italic = True; r.font.name = 'Cambria Math'
+          elif kind == 'fig':
+              _, f, cap, w = b
+              p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+              p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(2)
+              p.add_run().add_picture(str(FIG / f), width=Inches(w))
+              caption(doc, cap)
+          elif kind == 'table':
+              _, cap, header, rows = b
+              cp = doc.add_paragraph(); cp.paragraph_format.keep_with_next = True; cp.paragraph_format.space_after = Pt(3)
+              add_runs(cp, cap, size=9)
+              tbl = doc.add_table(rows=1, cols=len(header)); tbl.style = 'Table Grid'
+              tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+              for i, txt in enumerate(header):
+                  cell = tbl.rows[0].cells[i]; cell.text = ''
+                  rr = cell.paragraphs[0].add_run(txt); rr.bold = True; rr.font.size = Pt(9)
+                  rr.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF); shade(cell, '12233B')
+              for row in rows:
+                  cells = tbl.add_row().cells
+                  for i, txt in enumerate(row):
+                      cells[i].text = ''
+                      rr = cells[i].paragraphs[0].add_run(txt); rr.font.size = Pt(9)
+              for ri, row in enumerate(tbl.rows):
+                  trpr = row._tr.get_or_add_trPr(); cs = OxmlElement('w:cantSplit'); trpr.append(cs)
+                  for cell in row.cells:
+                      pf = cell.paragraphs[0].paragraph_format; pf.space_after = Pt(1)
+                      pf.keep_with_next = ri < len(tbl.rows) - 1
+              doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
+    render(C.BLOCKS)
     doc.add_heading('References', level=1)
     for i, ref in enumerate(C.REFERENCES, 1):
         p = doc.add_paragraph(); p.paragraph_format.left_indent = Inches(0.3)
         p.paragraph_format.first_line_indent = Inches(-0.3); p.paragraph_format.space_after = Pt(2)
         add_runs(p, f'[{i}] {ref}', size=9.5)
+
+    render(C.APPENDIX)
 
     # page numbers in footer
     fp = sec.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER

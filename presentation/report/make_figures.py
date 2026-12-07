@@ -98,6 +98,24 @@ def transfer():
     fig.savefig(OUT / 'fig5_transfer.png'); plt.close(fig)
 
 
+def training():
+    import json
+    root = HERE.parent.parent / 'results'
+    runs = [('Fine-tuned encoder', root / 'gpu_analysis/gpu_post/history.json', ORANGE, '-'),
+            ('Frozen-encoder control', root / 'data_experiments/1356789-frozen-2026/history.json', BLUE, '--'),
+            ('FloodNet pre-training + fine-tuning', root / 'data_experiments/1356821-floodnet/history.json', NAVY, '-')]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.0, 2.6))
+    for lab, f, c, ls in runs:
+        h = json.load(open(f))
+        ep = [e['epoch'] for e in h]
+        a.plot(ep, [e['training_loss'] for e in h], color=c, ls=ls, lw=2, label=lab)
+        b.plot(ep, [e['average_precision'] for e in h], color=c, ls=ls, lw=2, label=lab)
+    a.set_xlabel('Epoch'); a.set_ylabel('Training loss (BCE)'); a.set_title('Training loss', fontsize=10)
+    b.set_xlabel('Epoch'); b.set_ylabel('Validation AP'); b.set_title('Germany validation AP', fontsize=10)
+    a.legend(fontsize=7.5, frameon=False)
+    fig.tight_layout(); fig.savefig(OUT / 'fig6_training.png'); plt.close(fig)
+
+
 if __name__ == '__main__':
-    pipeline(); examples(); germany(); labels(); transfer()
+    pipeline(); examples(); germany(); labels(); transfer(); training()
     print(sorted(p.name for p in OUT.iterdir()))
