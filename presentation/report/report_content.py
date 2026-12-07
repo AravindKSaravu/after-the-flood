@@ -315,8 +315,10 @@ BLOCKS = [
           "score, rank) and shows the top 20 roads for each method: "
           "https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au"),
     ('p', "**Code and results:** https://github.com/AravindKSaravu/after-the-flood"),
-    ('p', "**AI use statement.** I used an AI coding assistant to help write and debug code and to draft parts of this "
-          "report. I designed the experiments, checked every result, and can explain each part."),
+    ('p', "**AI use statement.** I used Claude Code throughout this project, working alongside my own thinking. I was "
+          "actively involved at every stage: prompting and meta-prompting, coming up with ideas, and deciding what to try "
+          "next. Claude Code helped me develop those ideas, write and debug the code, and draft this report. I learned "
+          "every part of the work thoroughly, and I can explain all of the results."),
 ]
 
 REFERENCES = [
