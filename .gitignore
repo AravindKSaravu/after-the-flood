@@ -10,3 +10,10 @@ __pycache__/
 /results/overlays/qa/
 /results/matched_roads/heldout/labels/
 /results/matched_roads/heldout/predictions/*.bin
+
+# Local-only: AI-agent handoff and presentation prep (kept on disk, not published)
+AGENTS.md
+PROJECT.md
+PROJECT_HISTORY.md
+PRESENTATION_STORY.md
+presentation/

@@ -6,9 +6,9 @@ Rutgers Deep Learning (Fall 2026) final project by Aravind Saravu.
 
 | | |
 | --- | --- |
-| 📄 **Final report** | [presentation/report/Final_Report.pdf](presentation/report/Final_Report.pdf) |
+| 📄 **Final report** | [report/Final_Report.pdf](report/Final_Report.pdf) |
 | ▶️ **Live demo** | [Flood Road Triage](https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au): replays the saved model scores on Hurricane Idalia |
-| 🖥️ **Slides** | [presentation/](presentation/README.md) (3 slides, speaker notes) |
+| 🖥️ **Slides** | [report/slides.png](report/slides.png) (3-slide class presentation) |
 
 > This is an **inspection aid**: it suggests where a person should look. It does not decide whether a road is passable, plan routes or replace a human check.
 
@@ -35,7 +35,7 @@ All six Vision Transformers scored 16–19, and they matched the CNN's full-data
 | Hurricane Michael 2018, drone (6 flooded roads max) | 1 / 20 | **3, 3, 2** road-focused network vs 1, 0, 1 for its matched control |
 | Valencia 2024, satellite (flood-extent map) | 2 / 20 | **18, 18, 19** road-focused network trained on 3 events with extent-style labels |
 
-<p align="center"><img src="presentation/report/figures/fig5_transfer.png" width="680" alt="Germany-trained models on Hurricane Idalia and Valencia"></p>
+<p align="center"><img src="report/figures/fig5_transfer.png" width="680" alt="Germany-trained models on Hurricane Idalia and Valencia"></p>
 
 **Key findings**
 1. A better *pretrained* encoder helped more than fine-tuning. Fine-tuned and frozen-encoder CNNs tied on every seed (14.67 vs 14.67 validation hits).
@@ -47,12 +47,11 @@ All six Vision Transformers scored 16–19, and they matched the CNN's full-data
 
 | If you are… | Read / run |
 | --- | --- |
-| **Grading or skimming** | The [final report](presentation/report/Final_Report.pdf), then the [demo](https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au) |
+| **Grading or skimming** | The [final report](report/Final_Report.pdf), then the [demo](https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au) |
 | **Checking a specific result** | The result reports in the [documentation index](#documentation-index); every number traces to a JSON file under `results/` |
-| **Reproducing figures from saved results** | `python presentation/report/make_figures.py` (reads frozen results only) |
+| **Reproducing figures from saved results** | `python report/make_figures.py` (reads frozen results only) |
 | **Running the tests** | See [Tests and integrity checks](#tests-and-integrity-checks) |
 | **Extending a model** | The [repo map](#repo-map) shows where each network and pipeline stage lives |
-| **An AI agent continuing the work** | [PROJECT.md](PROJECT.md) (full handoff) and [AGENTS.md](AGENTS.md) |
 
 ## How it works
 
@@ -92,7 +91,8 @@ All scripts sit at the top level because they import each other by module name a
 | **Rutgers iLab GPU launchers** | `rutgers_*.py` (upload code, submit the Slurm job, stream the log, download results; the password is typed into a hidden prompt and never stored), `*_ilab.sbatch` (Slurm job scripts), `*_runtime.py` (cluster environment helpers) |
 | **Tests & checks** | `test_distinct.py`, `test_event_expansion.py`, `test_matched.py`, `test_multievent_recovery.py`, `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` |
 | **Labelling tools** | [road_label_review.py](road_label_review.py) + `road_label_review.html` (local annotation app), `robust_labels.py`, `robust_ai_*.py`, `robust_sources.py`, `review_*.py`, `matched_review.py`, `matched_qa.py` |
-| **Presentation & report** | [presentation/](presentation/README.md): slide sources, speaker notes, demo builder, and [report/](presentation/report) (report text, figure and build scripts) |
+| **Report** | [report/](report): report text, figure and build scripts, final PDF |
+| **Demo** | [demo/](demo): interactive ranking demo and the script that builds it |
 | **Saved results** | `results/` (metrics, predictions, protocols, locks, figures for every study). Raw data (`data/`), caches (`work/`) and model weights are not in Git |
 
 ## Tests and integrity checks
@@ -115,7 +115,7 @@ This builds all four segmentation architectures (1.0M to 22.7M parameters), runs
 Rebuild the report figures from the saved results (works from a fresh clone):
 
 ```powershell
-.\.venv\Scripts\python presentation\report\make_figures.py
+.\.venv\Scripts\python report\make_figures.py
 ```
 
 Re-verify a finished GPU study against its frozen hashes (needs the downloaded checkpoints under `work/`, which are not in Git):
@@ -134,32 +134,32 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
 ```
 
-GPU work ran on Rutgers iLab (NVIDIA RTX A4500, PyTorch 2.13 + CUDA 12.6). Cluster notes are in [ILAB.md](ILAB.md). The full raw-data pipeline (1.36 GB SpaceNet 8 download, split rules, crop sampling, outputs) is documented in [PIPELINE.md](PIPELINE.md).
+GPU work ran on Rutgers iLab (NVIDIA RTX A4500, PyTorch 2.13 + CUDA 12.6). Cluster notes are in [ILAB.md](docs/setup/ILAB.md). The full raw-data pipeline (1.36 GB SpaceNet 8 download, split rules, crop sampling, outputs) is documented in [PIPELINE.md](docs/setup/PIPELINE.md).
 
 > **Do not run `run.py all` or `run.py evaluate` against the existing `results/` folder.** They regenerate the original outputs. Use fresh `--work` / `--output` directories for any new run.
 
 ## Documentation index
 
 **Results**
-- [OVERVIEW.md](OVERVIEW.md): original pipeline at a glance
-- [FOUNDATION_RESULTS.md](FOUNDATION_RESULTS.md) and [VLM_RESULTS.md](VLM_RESULTS.md): ViT / CLIP comparison on Germany
-- [TRANSFER_RESULTS.md](TRANSFER_RESULTS.md): foundation models on Idalia and Valencia
-- [GPU_RESULTS.md](GPU_RESULTS.md), [DATA_EXPERIMENTS.md](DATA_EXPERIMENTS.md), [FLOODNET_REPEATS.md](FLOODNET_REPEATS.md): fine-tuning, controls, FloodNet
-- [MULTIEVENT_RESULTS.md](MULTIEVENT_RESULTS.md), [EVENT_EXPANSION_RESULTS.md](EVENT_EXPANSION_RESULTS.md), [VALENCIA_RESULTS.md](VALENCIA_RESULTS.md): road-focused training and new events
-- [INDEPENDENT_IDALIA.md](INDEPENDENT_IDALIA.md), [DISTINCT_ROADS_RESULTS.md](DISTINCT_ROADS_RESULTS.md), [MATCHED_ROADS_RESULTS.md](MATCHED_ROADS_RESULTS.md): Idalia, Brazil, Francine segmentation
-- [FOLLOWUP.md](FOLLOWUP.md): why the original paired model struggled
+- [OVERVIEW.md](docs/results/OVERVIEW.md): original pipeline at a glance
+- [FOUNDATION_RESULTS.md](docs/results/FOUNDATION_RESULTS.md) and [VLM_RESULTS.md](docs/results/VLM_RESULTS.md): ViT / CLIP comparison on Germany
+- [TRANSFER_RESULTS.md](docs/results/TRANSFER_RESULTS.md): foundation models on Idalia and Valencia
+- [GPU_RESULTS.md](docs/results/GPU_RESULTS.md), [DATA_EXPERIMENTS.md](docs/results/DATA_EXPERIMENTS.md), [FLOODNET_REPEATS.md](docs/results/FLOODNET_REPEATS.md): fine-tuning, controls, FloodNet
+- [MULTIEVENT_RESULTS.md](docs/results/MULTIEVENT_RESULTS.md), [EVENT_EXPANSION_RESULTS.md](docs/results/EVENT_EXPANSION_RESULTS.md), [VALENCIA_RESULTS.md](docs/results/VALENCIA_RESULTS.md): road-focused training and new events
+- [INDEPENDENT_IDALIA.md](docs/results/INDEPENDENT_IDALIA.md), [DISTINCT_ROADS_RESULTS.md](docs/results/DISTINCT_ROADS_RESULTS.md), [MATCHED_ROADS_RESULTS.md](docs/results/MATCHED_ROADS_RESULTS.md): Idalia, Brazil, Francine segmentation
+- [FOLLOWUP.md](docs/results/FOLLOWUP.md): why the original paired model struggled
 
 **Plans and protocols** (written before the corresponding test)
-- [MULTIEVENT_PLAN.md](MULTIEVENT_PLAN.md), [EVENT_EXPANSION_PLAN.md](EVENT_EXPANSION_PLAN.md), [VALENCIA_TEST_PLAN.md](VALENCIA_TEST_PLAN.md), [DISTINCT_ROADS_PLAN.md](DISTINCT_ROADS_PLAN.md), [MATCHED_ROADS_PLAN.md](MATCHED_ROADS_PLAN.md), [ROBUST_ROADS_PLAN.md](ROBUST_ROADS_PLAN.md)
+- [MULTIEVENT_PLAN.md](docs/protocols/MULTIEVENT_PLAN.md), [EVENT_EXPANSION_PLAN.md](docs/protocols/EVENT_EXPANSION_PLAN.md), [VALENCIA_TEST_PLAN.md](docs/protocols/VALENCIA_TEST_PLAN.md), [DISTINCT_ROADS_PLAN.md](docs/protocols/DISTINCT_ROADS_PLAN.md), [MATCHED_ROADS_PLAN.md](docs/protocols/MATCHED_ROADS_PLAN.md), [ROBUST_ROADS_PLAN.md](docs/protocols/ROBUST_ROADS_PLAN.md)
 
 **Audits and decisions**
-- [BRAZIL_AUDIT.md](BRAZIL_AUDIT.md), [FRANCINE_AUDIT.md](FRANCINE_AUDIT.md), [DISTINCT_ROADS_REVIEW.md](DISTINCT_ROADS_REVIEW.md), [ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md), [NEW_AERIAL_TEST_SEARCH.md](NEW_AERIAL_TEST_SEARCH.md)
+- [BRAZIL_AUDIT.md](docs/audits/BRAZIL_AUDIT.md), [FRANCINE_AUDIT.md](docs/audits/FRANCINE_AUDIT.md), [DISTINCT_ROADS_REVIEW.md](docs/audits/DISTINCT_ROADS_REVIEW.md), [ROBUST_GO_NO_GO.md](docs/audits/ROBUST_GO_NO_GO.md), [NEW_AERIAL_TEST_SEARCH.md](docs/audits/NEW_AERIAL_TEST_SEARCH.md)
 
 **Labelling and GPU preparation**
-- [ROAD_LABEL_REVIEW_GUIDE.md](ROAD_LABEL_REVIEW_GUIDE.md), [ROBUST_GPU_PREPARATION.md](ROBUST_GPU_PREPARATION.md), [ILAB.md](ILAB.md)
+- [ROAD_LABEL_REVIEW_GUIDE.md](docs/setup/ROAD_LABEL_REVIEW_GUIDE.md), [ROBUST_GPU_PREPARATION.md](docs/setup/ROBUST_GPU_PREPARATION.md), [ILAB.md](docs/setup/ILAB.md)
 
-**Project handoff and history**
-- [PROJECT.md](PROJECT.md), [PROJECT_HISTORY.md](PROJECT_HISTORY.md), [PRESENTATION_STORY.md](PRESENTATION_STORY.md), [PIPELINE.md](PIPELINE.md)
+**Full pipeline reference**
+- [PIPELINE.md](docs/setup/PIPELINE.md)
 
 ## Data and credits
 
