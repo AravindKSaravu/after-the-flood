@@ -21,3 +21,6 @@
 /rutgers_robust.py -text whitespace=cr-at-eol
 /road_label_review.py -text whitespace=cr-at-eol
 /check_robust*.py -text whitespace=cr-at-eol
+# Built demo page with inlined data; exclude from GitHub language stats.
+/demo/demo.html linguist-generated
+/demo/data.json linguist-generated
