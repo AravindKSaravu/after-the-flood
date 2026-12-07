@@ -350,8 +350,8 @@ BLOCKS = [
     ('bullets', [
         "**Parameter-efficient fine-tuning of the ViTs (LoRA)**, combined with the road-geometry pooling from A4, "
         "which so far has only been tested on the CNN.",
-        "**Stronger segmentation decoders.** I have already implemented U-shaped skip decoders on MobileNetV3, ResNet-34 "
-        "and EfficientNet-B0 and verified them on synthetic data (training, resume and reload paths), but I did not "
+        "**Stronger segmentation decoders.** I have already implemented U-shaped skip decoders on MobileNetV3 (2.1M "
+        "parameters), ResNet-34 (22.7M) and EfficientNet-B0 (5.8M) and verified them on synthetic data (training, resume and reload paths), but I did not "
         "train them: the available weak-label validation set had only five single-class images, so it could not "
         "select a model fairly.",
         "**Few-shot adaptation.** Label about 20 roads from each new disaster; the label-efficiency curve suggests a few "

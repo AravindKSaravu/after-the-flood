@@ -1,106 +1,168 @@
 # After the Flood
 
-Rank known road segments for verification using before-and-after SpaceNet 8 imagery. The experiment compares how many SpaceNet-labeled flooded segments three methods find in the first 20 checks in the same held-out area. The inspection map uses historical imagery and shows possible inundation for verification.
+**Which 20 roads should responders check first after a flood?** This project ranks every known road in a disaster area by how likely it is to be flooded, so that an analyst's first 20 checks find as many flooded roads as possible. It compares trained CNNs with frozen Vision Transformers and CLIP zero-shot prompts, then tests everything on disasters the models never saw.
 
-[Start with the project overview and results](OVERVIEW.md).
+Rutgers Deep Learning (Fall 2026) final project by Aravind Saravu.
 
-**For a fresh AI agent:** read [PROJECT.md](PROJECT.md). It provides the current architecture, data roles, results, limitations, frozen-evaluation rules, execution commands and next steps without needing the chat history. The previous timeline is preserved in [PROJECT_HISTORY.md](PROJECT_HISTORY.md).
+| | |
+| --- | --- |
+| 📄 **Final report** | [presentation/report/Final_Report.pdf](presentation/report/Final_Report.pdf) |
+| ▶️ **Live demo** | [Flood Road Triage](https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au): replays the saved model scores on Hurricane Idalia |
+| 🖥️ **Slides** | [presentation/](presentation/README.md) (3 slides, speaker notes) |
 
-The [acquisition-matched road-pixel experiment](MATCHED_ROADS_RESULTS.md) is complete and frozen. Across three seeds on new Hurricane Francine imagery, fine-tuning raised pixel precision from 24.5% to 30.8%, while recall fell from 10.7% to 9.3% and flooded-road IoU fell from 7.8% to 7.5%. This does not establish robust flood detection. These conditional road-pixel metrics have different units from precision at 20 distinct roads. All 4,400 earlier result/checkpoint hashes matched. [Comparison and limitations](results/matched_roads/review/README.md).
+> This is an **inspection aid**: it suggests where a person should look. It does not decide whether a road is passable, plan routes or replace a human check.
 
-The [Francine error audit](FRANCINE_AUDIT.md) adds 14 saved-prediction examples, training-support counts and score/spatial diagnostics. It identifies narrow positive-event diversity, strong score-transfer failure and unresolved label/visibility disagreements. All evaluations remain frozen.
+## Headline results
 
-The [next aerial-study plan](ROBUST_ROADS_PLAN.md) registered 97 candidate images across six event groups and MobileNet/ResNet/EfficientNet comparisons. The [annotation handoff](ROAD_LABEL_REVIEW_GUIDE.md) distinguishes the initial AI drafts from independent human verification. All 8,231 protected historical files still match.
+**Held-out German region** (SpaceNet 8, 233 roads, 84 flooded; split by region so test roads come from a place never seen in training):
 
-Latest: [AI label review and Rutgers preparation](ROBUST_GPU_PREPARATION.md) are complete for a training-only exploratory study:21usable training images and5weak validation images after conservative QA, with uncertain pixels ignored. The twelve-run GPU package is locally tested and unsubmitted. A [new independently road-labelled aerial test event remains unresolved](NEW_AERIAL_TEST_SEARCH.md); AI validation is not independent accuracy. Existing evaluations remain frozen.
+| Method | Flooded roads in first 20 checks | Average precision |
+| --- | ---: | ---: |
+| Random checking | 7.2 | 0.36 |
+| Pixel-change rule (no learning) | 4 | 0.38 |
+| CLIP ViT-B/32 zero-shot, **no labels** | 11 | 0.41 |
+| MobileNetV3 CNN + logistic regression | 15 | 0.674 |
+| **RemoteCLIP ViT + logistic regression** (chosen on validation) | **17** | **0.759** |
+| Rank ensemble of 8 encoders (no selection) | 17 | 0.786 (gain over CNN: 95% CI +0.040 to +0.175) |
 
-## Latest independent event: Valencia
+All six Vision Transformers scored 16–19, and they matched the CNN's full-data quality with about **64 labelled roads instead of 385**.
 
-[Read the full new-event comparison](VALENCIA_RESULTS.md). All 22 saved post-event checkpoints scored 3,966 untouched Algemesí road segments, including 61 mapped flood exposures. Expanded road-focused seeds found 18/18/19 in 20 checks (91.7% mean), versus 17/18/16 for matched global controls (85.0%) and 10/10/9 for FloodNet-assisted models (48.3%). Restricting the queue to one checked segment per source road gives mean precisions of 68.3%, 55.0% and 26.7%. These are extent-derived exposure targets and correlated 100 m units on one event, not verified passability or universal accuracy.
+**Unseen disasters, no retraining:**
 
-The protocol, inputs and checkpoints were fixed before inference. All 4,008 earlier result hashes matched. [Protocol](VALENCIA_TEST_PLAN.md), [visual error review](results/valencia/review/README.md), and [comparison chart](results/valencia/comparison.png). Audit the completed study using local source/checkpoint caches with `python valencia_test.py audit`; do not rerun completed inference. Optional source-inspection/figure dependencies are in `requirements-analysis.txt`.
+| Event (what "flooded" means) | Germany-trained CNN | Best other result |
+| --- | ---: | --- |
+| Hurricane Idalia 2023, drone (visible water, human labels) | 3 / 20 | **15 / 20** CLIP zero-shot (all 12 zero-shot variants: 12–20) |
+| Hurricane Michael 2018, drone (6 flooded roads max) | 1 / 20 | **3, 3, 2** road-focused network vs 1, 0, 1 for its matched control |
+| Valencia 2024, satellite (flood-extent map) | 2 / 20 | **18, 18, 19** road-focused network trained on 3 events with extent-style labels |
 
-## Run on Windows
+<p align="center"><img src="presentation/report/figures/fig5_transfer.png" width="680" alt="Germany-trained models on Hurricane Idalia and Valencia"></p>
 
-From this folder with Python 3.13:
+**Key findings**
+1. A better *pretrained* encoder helped more than fine-tuning. Fine-tuned and frozen-encoder CNNs tied on every seed (14.67 vs 14.67 validation hits).
+2. A trained classifier learns the look of its training disaster. On a new disaster, a general text prompt can beat it.
+3. What the labels mean matters as much as the network. Zero-shot wins when labels describe visible water and fails on flood-extent maps, unless training included that label type.
+4. Pooling features under the known road geometry is a useful inductive bias: it beat an identical global control on every seed on Michael.
+
+## Start here
+
+| If you are… | Read / run |
+| --- | --- |
+| **Grading or skimming** | The [final report](presentation/report/Final_Report.pdf), then the [demo](https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au) |
+| **Checking a specific result** | The result reports in the [documentation index](#documentation-index); every number traces to a JSON file under `results/` |
+| **Reproducing figures from saved results** | `python presentation/report/make_figures.py` (reads frozen results only) |
+| **Running the tests** | See [Tests and integrity checks](#tests-and-integrity-checks) |
+| **Extending a model** | The [repo map](#repo-map) shows where each network and pipeline stage lives |
+| **An AI agent continuing the work** | [PROJECT.md](PROJECT.md) (full handoff) and [AGENTS.md](AGENTS.md) |
+
+## How it works
+
+```text
+road geometry + post-flood image
+  → ~7 crops of 128×128 px along each road
+  → encoder: trained MobileNetV3 (Track A) or frozen ViT / CLIP (Track B)
+  → one flood score per road (neural head, logistic regression, or CLIP text similarity)
+  → sort all roads → inspect the first 20 → count flooded roads, compute AP
+```
+
+**Track A: trained CNNs on a Rutgers iLab GPU (37 checkpoints, 3 seeds each)**
+
+| Design | What is new | Code |
+| --- | --- | --- |
+| A1 Fine-tuned post-event network | Last 3 MobileNetV3 blocks trained (681,633 / 964,001 params), BatchNorm frozen, matched frozen-encoder control | [finetune.py](finetune.py) |
+| A2 Paired before/after | [after, before, after − before] features | [finetune.py](finetune.py) `--method paired` |
+| A3 Auxiliary pre-training | 2 epochs on 6,492 FloodNet road patches, then Germany fine-tuning | [prepare_floodnet.py](prepare_floodnet.py), [finetune.py](finetune.py) `--aux-work` |
+| A4 Road-focused network | Pools features under a road-geometry mask at two depths; global control uses an all-ones mask | [multievent_train.py](multievent_train.py) |
+| A5 Road bags (multiple-instance) | Top-2 crop pooling + pairwise softplus ranking loss on hardest negatives | [distinct_train.py](distinct_train.py) |
+| A6 Road-pixel segmentation | Multi-scale decoder (24/48/576 channels), BCE + 0.5 Dice on labelled road pixels only | [matched_model.py](matched_model.py), [matched_train.py](matched_train.py) |
+
+**Track B: frozen foundation encoders.** MobileNetV3, CLIP ViT-B/32 and L/14, SigLIP B/16, RemoteCLIP B/32 and L/14, DINOv2 B/14, with PCA + logistic regression, SVM, MLP and rank ensembles, plus CLIP zero-shot from fixed prompt sets. Embeddings are computed on the GPU ([foundation_embed.py](foundation_embed.py)); all fitting and scoring happens locally ([foundation_analysis.py](foundation_analysis.py), [transfer_analysis.py](transfer_analysis.py)).
+
+## Repo map
+
+All scripts sit at the top level because they import each other by module name and are pinned by SHA-256 in the frozen result locks. Moving them would break both. This map groups them by role instead.
+
+| Role | Files |
+| --- | --- |
+| **Data download & preparation** | [fetch.py](fetch.py), [dataset.py](dataset.py) (split, crops, duplicate checks), [road_features.py](road_features.py), [prepare_floodnet.py](prepare_floodnet.py), [fetch_idalia.py](fetch_idalia.py), `multievent_data.py`, `expanded_events.py`, `extent_roads.py`, `distinct_data.py`, `distinct_inventory.py`, `matched_data.py`, `matched_sources.py`, `matched_register.py`, `inventory_expansion.py`, `inspect_inundation_archive.py` |
+| **Original pipeline (frozen CNN baseline)** | [run.py](run.py) (stage CLI), [benchmark.py](benchmark.py) (pixel-change rule, MobileNetV3 features, PCA + logistic head), [followup.py](followup.py), [export_demo.py](export_demo.py) |
+| **Track A: trained networks** | [finetune.py](finetune.py) (A1–A3), [multievent_train.py](multievent_train.py) (A4), [distinct_train.py](distinct_train.py) (A5), [matched_model.py](matched_model.py) + [matched_train.py](matched_train.py) (A6), [robust_model.py](robust_model.py) + `robust_gpu_train.py` (U-Net decoders on MobileNetV3 / ResNet-34 / EfficientNet-B0; built and tested, not trained) |
+| **Track B: foundation models** | [vlm_probe.py](vlm_probe.py), [foundation_embed.py](foundation_embed.py), [foundation_analysis.py](foundation_analysis.py), [transfer_embed.py](transfer_embed.py), [transfer_analysis.py](transfer_analysis.py) |
+| **Evaluation on unseen events** | `louisiana_test.py`, `independent_idalia.py`, `multievent_evaluate.py`, `distinct_evaluate.py`, `matched_test.py`, [valencia_test.py](valencia_test.py) |
+| **Analysis & audits** | `analyze_gpu.py`, `analyze_repeats.py`, `analyze_floodnet_seeds.py`, `analyze_idalia.py`, `analyze_multievent.py`, `analyze_distinct.py`, `analyze_matched.py`, `analyze_valencia.py`, `audit_brazil.py`, `verify_brazil_audit.py`, `francine_audit.py`, `robust_development_audit.py`, `robust_go_no_go.py` |
+| **Rutgers iLab GPU launchers** | `rutgers_*.py` (upload code, submit the Slurm job, stream the log, download results; the password is typed into a hidden prompt and never stored), `*_ilab.sbatch` (Slurm job scripts), `*_runtime.py` (cluster environment helpers) |
+| **Tests & checks** | `test_distinct.py`, `test_event_expansion.py`, `test_matched.py`, `test_multievent_recovery.py`, `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` |
+| **Labelling tools** | [road_label_review.py](road_label_review.py) + `road_label_review.html` (local annotation app), `robust_labels.py`, `robust_ai_*.py`, `robust_sources.py`, `review_*.py`, `matched_review.py`, `matched_qa.py` |
+| **Presentation & report** | [presentation/](presentation/README.md): slide sources, speaker notes, demo builder, and [report/](presentation/report) (report text, figure and build scripts) |
+| **Saved results** | `results/` (metrics, predictions, protocols, locks, figures for every study). Raw data (`data/`), caches (`work/`) and model weights are not in Git |
+
+## Tests and integrity checks
+
+The evaluation rules are part of the code, not just the write-up:
+
+- **Protocols before scores.** Each study writes its variant list and selection rule to a `protocol.json` before any test score exists, and the analysis scripts refuse to overwrite a frozen `metrics.json`.
+- **Matched controls and seeds.** Every trained comparison has a control that differs in one thing (frozen encoder, or all-ones road mask) and runs three seeds (2026, 2027, 2028).
+- **Reproduction checks.** New code must reproduce old results exactly before it reports anything new (e.g., original CNN 15/20, AP 0.674). Downloaded GPU checkpoints are reloaded on CPU and must reproduce the same top-20 lists.
+- **Hash locks.** Over 8,000 earlier result and checkpoint files are checked against SHA-256 references so no evaluation is silently overwritten.
+
+Run the synthetic model checks (CPU, no data needed, about 30 seconds):
+
+```powershell
+.\.venv\Scripts\python check_robust_models.py
+```
+
+This builds all four segmentation architectures (1.0M to 22.7M parameters), runs forward/backward/reload, confirms that ignored pixels get zero gradient, and confirms that the historical files are unchanged. The `test_*.py` scripts are pre-submission checks for each GPU study (gradients, masks, caches, geographic separation) and need the local data caches.
+
+Rebuild the report figures from the saved results (works from a fresh clone):
+
+```powershell
+.\.venv\Scripts\python presentation\report\make_figures.py
+```
+
+Re-verify a finished GPU study against its frozen hashes (needs the downloaded checkpoints under `work/`, which are not in Git):
+
+```powershell
+.\.venv\Scripts\python analyze_multievent.py --job 1357150 --verify-only
+```
+
+## Setup
+
+Python 3.13 on Windows:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python fetch.py
-.\.venv\Scripts\python run.py all --threads 4
 ```
 
-The first download is 1,357,293,885 bytes. Extraction requires about 1.83 GB. Allow additional room for the environment, crop cache, and generated evidence. The encoder weights download on the first evaluation. Set `--data`, `--work`, and `--output` to put the extracted dataset, cache, or results on another drive. `fetch.py` also accepts `--archive`.
+GPU work ran on Rutgers iLab (NVIDIA RTX A4500, PyTorch 2.13 + CUDA 12.6). Cluster notes are in [ILAB.md](ILAB.md). The full raw-data pipeline (1.36 GB SpaceNet 8 download, split rules, crop sampling, outputs) is documented in [PIPELINE.md](PIPELINE.md).
 
-Run stages individually with `run.py overlays`, `run.py prepare`, `run.py evaluate`, or `run.py demo`. `prepare` writes the split before any crops. `evaluate` reuses embeddings tied to the manifest and encoder. Use a fresh work directory for an independent run or after changing preprocessing. The generated demo opens directly from `results/demo/index.html`. Keep that folder together when copying it. It runs with JavaScript enabled and requires no network or Python process.
+> **Do not run `run.py all` or `run.py evaluate` against the existing `results/` folder.** They regenerate the original outputs. Use fresh `--work` / `--output` directories for any new run.
 
-## Dataset and split
+## Documentation index
 
-- Inputs are the public `Germany_Training_Public` archive and its image-to-label mapping. Prefer the first official post-event slot and use the second only when the first is blank. Read RGB channels and warp the chosen post-event raster to the exact pre-event transform, dimensions, and CRS with bilinear resampling.
-- Follow official road selection and labeling where applicable. A road record has a highway attribute and non-null lanes. `"yes"`, numeric 1, and true map to flooded. Other values, including null, map to unflooded. The manifest flags values outside the expected set and records other exclusions. The eligible geometry is a LineString or MultiLineString with a source ID.
-- Fixed longitude bands define west/train, central/validation, and east/test. The two cuts are at 46% and 74% of the mapped longitude extent. Drop tiles that straddle a cut. Check pre-grid footprint overlaps and exclude all otherwise eligible pieces of a source road if it appears in more than one retained split. Remove nearly coincident copies by a symmetric metric-geometry overlap test and exclude conflicting duplicate labels. Adjacent, geometrically distinct annotated pieces can remain separate segments of a single source way in the same split.
-- Sample a 128 × 128 native pre-grid window at the midpoint of each at-most-25 m interval along the road. Shift windows inward at tile edges. Require 85% shared valid pixels and at least 25 valid corridor pixels. Fill jointly invalid pixels with gray in both images. Segments without valid crops are excluded from all methods.
+**Results**
+- [OVERVIEW.md](OVERVIEW.md): original pipeline at a glance
+- [FOUNDATION_RESULTS.md](FOUNDATION_RESULTS.md) and [VLM_RESULTS.md](VLM_RESULTS.md): ViT / CLIP comparison on Germany
+- [TRANSFER_RESULTS.md](TRANSFER_RESULTS.md): foundation models on Idalia and Valencia
+- [GPU_RESULTS.md](GPU_RESULTS.md), [DATA_EXPERIMENTS.md](DATA_EXPERIMENTS.md), [FLOODNET_REPEATS.md](FLOODNET_REPEATS.md): fine-tuning, controls, FloodNet
+- [MULTIEVENT_RESULTS.md](MULTIEVENT_RESULTS.md), [EVENT_EXPANSION_RESULTS.md](EVENT_EXPANSION_RESULTS.md), [VALENCIA_RESULTS.md](VALENCIA_RESULTS.md): road-focused training and new events
+- [INDEPENDENT_IDALIA.md](INDEPENDENT_IDALIA.md), [DISTINCT_ROADS_RESULTS.md](DISTINCT_ROADS_RESULTS.md), [MATCHED_ROADS_RESULTS.md](MATCHED_ROADS_RESULTS.md): Idalia, Brazil, Francine segmentation
+- [FOLLOWUP.md](FOLLOWUP.md): why the original paired model struggled
 
-## Comparison
+**Plans and protocols** (written before the corresponding test)
+- [MULTIEVENT_PLAN.md](MULTIEVENT_PLAN.md), [EVENT_EXPANSION_PLAN.md](EVENT_EXPANSION_PLAN.md), [VALENCIA_TEST_PLAN.md](VALENCIA_TEST_PLAN.md), [DISTINCT_ROADS_PLAN.md](DISTINCT_ROADS_PLAN.md), [MATCHED_ROADS_PLAN.md](MATCHED_ROADS_PLAN.md), [ROBUST_ROADS_PLAN.md](ROBUST_ROADS_PLAN.md)
 
-Image change computes mean absolute RGB change per pixel in the 4 m road corridor, then takes the 90th percentile per crop and the mean across crops. Select raw change or change with a local median RGB offset removed by validation average precision.
+**Audits and decisions**
+- [BRAZIL_AUDIT.md](BRAZIL_AUDIT.md), [FRANCINE_AUDIT.md](FRANCINE_AUDIT.md), [DISTINCT_ROADS_REVIEW.md](DISTINCT_ROADS_REVIEW.md), [ROBUST_GO_NO_GO.md](ROBUST_GO_NO_GO.md), [NEW_AERIAL_TEST_SEARCH.md](NEW_AERIAL_TEST_SEARCH.md)
 
-Both neural methods use a frozen ImageNet MobileNetV3-Small encoder at 128 × 128 with ImageNet RGB normalization. Mean-pool crop embeddings per road and date. The post-event model uses the after embedding. The paired model concatenates before, after, and signed after-minus-before. Both use 64 PCA components, feature standardization, and an equally sized L2 logistic head. Fit PCA and scaling on train only and select the regularization parameter by validation average precision.
+**Labelling and GPU preparation**
+- [ROAD_LABEL_REVIEW_GUIDE.md](ROAD_LABEL_REVIEW_GUIDE.md), [ROBUST_GPU_PREPARATION.md](ROBUST_GPU_PREPARATION.md), [ILAB.md](ILAB.md)
 
-Rank raw scores in descending order, breaking ties by segment ID. Report flooded found, precision, and recall at 20 per held-out area and average precision for the full held-out candidate set. Raw classifier margins and change scores are method-specific ranking values.
+**Project handoff and history**
+- [PROJECT.md](PROJECT.md), [PROJECT_HISTORY.md](PROJECT_HISTORY.md), [PRESENTATION_STORY.md](PRESENTATION_STORY.md), [PIPELINE.md](PIPELINE.md)
 
-## Outputs
+## Data and credits
 
-| Output | Contents |
-| --- | --- |
-| `results/overlays/` | One flooded and one unflooded development example with original road, tile, and image IDs |
-| `results/split.json` | Geographic cuts, tile assignment, and overlapping footprint pairs |
-| `results/manifest.jsonl` | Source IDs, files, geometry, label, split, crop windows, and status per road record |
-| `results/preprocessing.json` | Counts, exclusions, and preprocessing runtime |
-| `results/metrics.json` | Held-out metrics, validation choices, and measured runtimes |
-| `results/predictions.csv` | Shared held-out candidates with scores and ranks from all three methods |
-| `results/evidence/` | Paired overlays for representative held-out cases |
-| `results/demo/index.html` | Offline inspection map, shortlist, evidence, and optional benchmark labels |
-| `work/` | Aligned crops, compact embedding cache, and fitted model heads |
+SpaceNet 8 imagery and annotations (CC BY-SA 4.0); CRASAR-U-DROIDs drone imagery and road annotations (CC BY 4.0); FloodNet; Inundation2Depth (Zenodo 10.5281/zenodo.17308287); Copernicus EMS EMSR773; Maxar Open Data (CC BY-NC 4.0); OpenStreetMap contributors (ODbL). Raw data is not redistributed in this repository.
 
-
-## Paired-model follow-up
-
-[Read the error audit and development comparison](FOLLOWUP.md). After the original pipeline completes, run `python followup.py all --threads 4` using the project environment. The follow-up reads the frozen predictions for diagnosis, trains and selects variants using the existing training and validation areas, and writes separate outputs under `results/followup/`.
-
-
-## Louisiana East external evaluation
-
-Run the Germany pipeline and paired-model follow-up first to produce the two checkpoints. Then download the official Louisiana East archive and run the inference-only evaluation:
-
-```powershell
-.\.venv\Scripts\python -m pip install indexed_gzip==1.10.3
-curl.exe -fL --retry 3 -C - -o data/Louisiana-East_Training_Public.tar.gz https://spacenet-dataset.s3.amazonaws.com/spacenet/SN8_floods/tarballs/Louisiana-East_Training_Public.tar.gz
-.\.venv\Scripts\python louisiana_test.py --threads 4
-```
-
-Keep at least 450 MiB of free scratch space beyond the 3.34 GB archive. Indexed reads stage only one batch of TIFFs and crops at a time under `work/louisiana/`. Both models score the same unique eligible segments. Louisiana East is treated as one inspection area, with one top-20 list per model. The run saves a protocol, full predictions, both shortlists, and metrics in `results/louisiana/`. It records the archive, checkpoint, and original Germany result hashes.
-
-## GPU results
-
-[Read the Rutgers fine-tuning analysis](GPU_RESULTS.md) for validation comparisons, learning curves, and the next controlled experiments. Reproduce the comparison after downloading the GPU run outputs with `python analyze_gpu.py --verify-checkpoints`.
-
-[Repeat controls and additional labeled data](DATA_EXPERIMENTS.md) documents the three-seed comparison and the completed FloodNet auxiliary-training experiment.
-
-[Three-seed FloodNet replication](FLOODNET_REPEATS.md) reports the completed 85%, 80%, and 80% validation runs and their matching baselines.
-
-## Independent Idalia evaluation
-
-[Read the independent Florida test](INDEPENDENT_IDALIA.md). The three frozen FloodNet-assisted models found 0, 3, and 2 flooded roads in 20 checks on 321 previously unused Steinhatchee River roads after Hurricane Idalia. The 80–85% Germany validation range did not transfer. Ten post-event checkpoints were compared without fitting; all historical evaluations remain unchanged. The report includes the frozen protocol, crop evidence, full rankings, source attribution, verification, and reproduction commands.
-
-## Multi-event road-focused experiment
-
-[Read the completed multi-event results](MULTIEVENT_RESULTS.md). Rutgers job 1357150 trained on Germany west plus Harvey and Laura, selected on Ian, and tested once on Michael. Road-focused seeds found 3/3/2 flooded roads in 20 checks, versus 1/0/1 for matched global controls; previous FloodNet seeds found none. Mean focused recall was 44.4% on the six flooded Michael roads. All historical and Michael evaluations remain frozen. [Protocol and training details](MULTIEVENT_PLAN.md). Verify the saved comparison without rerunning training or inference using `python analyze_multievent.py --job 1357150 --verify-only`.
-
-## Expanded validation and new events
-
-[Expanded-event results](EVENT_EXPANSION_RESULTS.md): jobs1358081/1358082 completed training on2,037 segments and expanded validation to17,364 segments with255 positive labels. All22 models found20/20 on Florence, but the test has65 positive candidates and only1negative; a random shortlist finds19.70 positives on average. This result does not establish a best architecture or general100% precision. Florence uses the user-authorized reviewed extent-derived exposure standard and remains separate from direct road-annotation tests. All results are frozen. [Protocol and source details](EVENT_EXPANSION_PLAN.md).
-
-SpaceNet imagery and annotations are licensed CC BY-SA 4.0. [SpaceNet 8 data and license](https://www.spacenet.ai/sn8-challenge/) · [Official label preparation](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/data_prep/geojson_prep.py) · [Official image alignment](https://github.com/SpaceNetChallenge/SpaceNet8/blob/30ca30c2530c6a234d040f60a99a7366ff62d756/baseline/datasets/datasets.py)
+**AI use.** I used Claude Code throughout this project, alongside my own thinking: prompting and meta-prompting, generating ideas and deciding what to try next. It helped write and debug the code and draft documents. I learned every part of the work and can explain all of the results.
