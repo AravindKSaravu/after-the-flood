@@ -372,7 +372,7 @@ BLOCKS = [
           "and a model is only as useful as the match between its labels and its images."),
     ('p', "**Demo.** A small web page replays the saved model scores for Idalia step by step (crop, encode, score, rank) "
           "and shows the top 20 roads for each method: https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au"),
-    ('p', "**Code and results:** https://github.com/AravindKSaravu/after-the-flood (private; access available on request)."),
+    ('p', "**Code and results:** https://github.com/AravindKSaravu/after-the-flood"),
     ('p', "**AI use statement.** I used Claude Code throughout this project, working alongside my own thinking. I was "
           "actively involved at every stage: prompting and meta-prompting, coming up with ideas, and deciding what to try "
           "next. Claude Code helped me develop those ideas, write and debug the code, and draft this report. I learned "
