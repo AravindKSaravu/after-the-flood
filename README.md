@@ -113,7 +113,6 @@ On Linux or macOS use `.venv/bin/python` instead of `.\.venv\Scripts\python`. GP
 ```powershell
 .\.venv\Scripts\python verify_results.py          # 45 checks: every headline number in the report
 .\.venv\Scripts\python report\make_figures.py     # rebuilds the report figures from results/
-.\.venv\Scripts\python check_robust_models.py     # synthetic forward/backward tests of the decoder models (needs torch)
 ```
 
 `verify_results.py` is read-only. Where per-road scores were saved (Germany test and validation, Idalia, Valencia transfer) it recomputes hits@20 and average precision from the CSV files using the project's ranking rule (score descending, ties broken by segment ID). Where only aggregates were saved (Michael, Valencia trained networks, Brazil, Francine pixel counts) it reads the metrics JSON written when the experiment ran. It prints one line per claim and exits with code 1 if anything disagrees with the report.
@@ -143,9 +142,9 @@ The evaluation rules are part of the code, not just the write-up:
 - **Protocols before scores.** Each study writes its variant list and selection rule to a `protocol.json` before any test score exists, and the analysis scripts refuse to overwrite a frozen `metrics.json`.
 - **Matched controls and seeds.** Every trained comparison has a control that differs in one thing (frozen encoder, or all-ones road mask) and runs three seeds (2026, 2027, 2028).
 - **Reproduction checks.** New code must reproduce old results exactly before it reports anything new (e.g., original CNN 15/20, AP 0.674). Downloaded GPU checkpoints are reloaded on CPU and must reproduce the same top-20 lists.
-- **Hash locks.** Over 8,000 earlier result and checkpoint files are checked against SHA-256 references so no evaluation is silently overwritten.
+- **Hash locks.** Over 8,000 earlier result and checkpoint files are checked against SHA-256 references so no evaluation is silently overwritten (the lock files are in `results/`; many referenced caches and checkpoints are local only).
 
-`check_robust_models.py` builds all four segmentation architectures (1.0M to 22.7M parameters), runs forward/backward/reload, confirms that ignored pixels get zero gradient, and confirms that the historical files are unchanged. The `test_*.py` scripts are pre-submission checks for each GPU study (gradients, masks, caches, geographic separation) and need the local data caches.
+`check_robust_models.py` (needs torch, about 30 seconds) builds all four segmentation architectures (1.0M to 22.7M parameters), runs forward/backward/reload and confirms that ignored pixels get zero gradient. Its last step re-hashes the historical result files, and several of those folders are generated locally and not in Git (`results/demo/`, `results/overlays/`, `work/`). On a fresh clone the model checks therefore pass and the final hash step stops with `FileNotFoundError`; the same applies to the `analyze_*.py --verify-only` and `verify_brazil_audit.py` lock checks. The `test_*.py` scripts are pre-submission checks for each GPU study (gradients, masks, caches, geographic separation) and need the local data caches.
 
 Re-verify a finished GPU study against its frozen hashes (needs the downloaded checkpoints under `work/`, which are not in Git):
 
