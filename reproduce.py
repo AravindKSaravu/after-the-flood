@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FLOAT_TOL = 1e-6
+FLOAT32_TOL = 1e-5  # only for the one column computed in float32 (see compare_csv)
 problems = []
 
 
@@ -68,16 +69,28 @@ def compare_csv(new, old, label):
     if not a or set(a[0]) != set(b[0]) or len(a) != len(b):
         problems.append(f'{label}: columns or row count differ')
         return 0, 0.0
-    worst, cells = 0.0, 0
+    # One column, the original pipeline's saved CNN head (work/post.joblib), is evaluated in float32
+    # (about 7 significant digits), so it is compared at float32 precision; everything else at 1e-6.
+    float32_cols = {c for c in a[0] if 'post.joblib' in c}
+    worst, worst32, cells = 0.0, 0.0, 0
     for ra, rb in zip(a, b):
         if (ra['segment_id'], ra['label']) != (rb['segment_id'], rb['label']):
             problems.append(f'{label}: segment/label differ at {ra["segment_id"]}')
             break
         for col in ra:
-            if col not in ('segment_id', 'label'):
-                worst = max(worst, abs(float(ra[col]) - float(rb[col]))); cells += 1
+            if col in ('segment_id', 'label'):
+                continue
+            d = abs(float(ra[col]) - float(rb[col])); cells += 1
+            if col in float32_cols:
+                worst32 = max(worst32, d)
+            else:
+                worst = max(worst, d)
     if worst > FLOAT_TOL:
         problems.append(f'{label}: per-road scores differ by up to {worst:.2e}')
+    if worst32 > FLOAT32_TOL:
+        problems.append(f'{label}: float32 CNN-head scores differ by up to {worst32:.2e}')
+    if float32_cols:
+        print(f'    float32 column {sorted(float32_cols)}: max difference {worst32:.1e} (tolerance {FLOAT32_TOL:.0e})')
     return cells, worst
 
 
@@ -151,7 +164,7 @@ def main():
         for p in problems[:15]:
             print('  ' + p)
         sys.exit(1)
-    print('\nThe rerun reproduces the frozen results exactly (floats within 1e-6).')
+    print('\nThe rerun reproduces the frozen results exactly (floats within 1e-6; the float32 CNN-head column within 1e-5).')
 
 
 if __name__ == '__main__':
