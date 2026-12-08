@@ -371,7 +371,7 @@ BLOCKS = [
           "with matching labels found 18–19. The best model in one place is not automatically the best in the next, "
           "and a model is only as useful as the match between its labels and its images."),
     ('p', "**Demo.** A small web page replays the saved model scores for Idalia step by step (crop, encode, score, rank) "
-          "and shows the top 20 roads for each method: https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au"),
+          "and shows the top 20 roads for each method: https://after-the-flood-ochre.vercel.app"),
     ('p', "**Code and results:** https://github.com/AravindKSaravu/after-the-flood"),
     ('p', "**AI use statement.** I used Claude Code throughout this project, working alongside my own thinking. I was "
           "actively involved at every stage: prompting and meta-prompting, coming up with ideas, and deciding what to try "

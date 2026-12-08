@@ -126,9 +126,8 @@ def main():
     text = json.dumps(data, separators=(',', ':'))
     (OUT / 'data.json').write_text(text, encoding='utf-8')
     tpl = (OUT / 'index.html').read_text(encoding='utf-8')
-    # The published page gets its charset from the artifact skeleton; the offline copy needs its own.
-    offline = '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + tpl
-    offline = offline.replace('<script id="inline-data"></script>',
+    # The offline copy is index.html with the data inlined, so it opens without a server.
+    offline = tpl.replace('<script id="inline-data"></script>',
                           '<script id="inline-data">window.__DEMO_DATA__=' + text.replace('</', '<\\/') + ';</script>')
     (OUT / 'demo.html').write_text(offline, encoding='utf-8')
     print({e['name']: {k: v['found'] for k, v in e['methods'].items()} for e in data['events']},

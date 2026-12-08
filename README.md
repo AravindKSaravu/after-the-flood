@@ -7,7 +7,7 @@ Rutgers Deep Learning (Fall 2026) final project by Aravind Saravu.
 | | |
 | --- | --- |
 | 📄 **Final report** | [report/Final_Report.pdf](report/Final_Report.pdf) |
-| ▶️ **Live demo** | [Flood Road Triage](https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au): replays the saved model scores on Hurricane Idalia |
+| ▶️ **Live demo** | [Flood Road Triage](https://after-the-flood-ochre.vercel.app): replays the saved model scores on Hurricane Idalia |
 | 🖥️ **Slides** | [report/slides.png](report/slides.png) (3-slide class presentation) |
 
 > This is an **inspection aid**: it suggests where a person should look. It does not decide whether a road is passable, plan routes or replace a human check.
@@ -47,7 +47,7 @@ All six Vision Transformers scored 16–19, and they matched the CNN's full-data
 
 | If you are… | Read / run |
 | --- | --- |
-| **Grading or skimming** | The [final report](report/Final_Report.pdf), then the [demo](https://claude.ai/artifact/5CzfTd9MHRABcmedVuN4au) |
+| **Grading or skimming** | The [final report](report/Final_Report.pdf), then the [demo](https://after-the-flood-ochre.vercel.app) |
 | **Checking a specific result** | The result reports in the [documentation index](#documentation-index); every number traces to a JSON file under `results/` |
 | **Reproducing figures from saved results** | `python report/make_figures.py` (reads frozen results only) |
 | **Running the tests** | See [Tests and integrity checks](#tests-and-integrity-checks) |
