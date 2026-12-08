@@ -247,7 +247,7 @@ BLOCKS = [
               'the extended prompts. "Before + after" feeds [before, after, after − before] features to the same classifier.',
      ['Encoder', 'Hits / 20', 'AP', 'Zero-shot hits', 'Before + after: hits (AP)'],
      [['MobileNetV3-Small (CNN)', '15', '0.674', '—', '10 (0.476)'],
-      ['CLIP ViT-B/32', '18', '0.790', '12', '12 (0.564)'],
+      ['CLIP ViT-B/32 (QuickGELU)', '18', '0.790', '12', '12 (0.564)'],
       ['CLIP ViT-L/14', '19', '0.801', '16', '14 (0.603)'],
       ['SigLIP ViT-B/16', '16', '0.711', '11', '15 (0.635)'],
       ['RemoteCLIP ViT-B/32', '18', '0.718', '6', '14 (0.598)'],
@@ -258,7 +258,8 @@ BLOCKS = [
           "over the CNN is +0.085 [−0.005, +0.175], which just touches zero. The selection-free ensemble reaches AP 0.786, "
           "+0.112 [+0.040, +0.175], and that interval excludes zero. So my claim is that ViT features rank flooded roads "
           "better than CNN features, not that one particular ViT is best. CLIP zero-shot, with no labels, found 11 (AP "
-          "0.41)."),
+          "0.41). That is the zero-shot variant with the best validation AP, which was the standard-GELU B/32 load; "
+          "the QuickGELU load in Table 6 found 12 (AP 0.39)."),
     ('p', "**Ablations.** Averaged over the eight encoder configurations, test AP was 0.759 for an RBF-SVM, 0.751 for "
           "logistic regression without PCA, 0.726 with PCA-64, 0.717 class-balanced and 0.699 for an MLP: extra capacity "
           "overfits 385 roads. Adding the before-flood image lowered AP for **all eight** encoders (by 0.03 to 0.23), "

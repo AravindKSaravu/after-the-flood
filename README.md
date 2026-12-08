@@ -48,9 +48,8 @@ All six Vision Transformers scored 16–19, and they matched the CNN's full-data
 | If you are… | Read / run |
 | --- | --- |
 | **Grading or skimming** | The [final report](report/Final_Report.pdf), then the [demo](https://after-the-flood-ochre.vercel.app) |
-| **Checking a specific result** | The result reports in the [documentation index](#documentation-index); every number traces to a JSON file under `results/` |
-| **Reproducing figures from saved results** | `python report/make_figures.py` (reads frozen results only) |
-| **Running the tests** | See [Tests and integrity checks](#tests-and-integrity-checks) |
+| **Checking the reported numbers** | `python verify_results.py`: recomputes all 45 headline numbers in the report from the saved predictions in `results/` (no data or GPU needed). See [Running the code](#running-the-code) |
+| **Re-running an experiment** | The [experiment table](#3-re-run-the-experiments-from-raw-data) maps each report section to its command and output |
 | **Extending a model** | The [repo map](#repo-map) shows where each network and pipeline stage lives |
 
 ## How it works
@@ -89,11 +88,53 @@ All scripts sit at the top level because they import each other by module name a
 | **Evaluation on unseen events** | `louisiana_test.py`, `independent_idalia.py`, `multievent_evaluate.py`, `distinct_evaluate.py`, `matched_test.py`, [valencia_test.py](valencia_test.py) |
 | **Analysis & audits** | `analyze_gpu.py`, `analyze_repeats.py`, `analyze_floodnet_seeds.py`, `analyze_idalia.py`, `analyze_multievent.py`, `analyze_distinct.py`, `analyze_matched.py`, `analyze_valencia.py`, `audit_brazil.py`, `verify_brazil_audit.py`, `francine_audit.py`, `robust_development_audit.py`, `robust_go_no_go.py` |
 | **Rutgers iLab GPU launchers** | `rutgers_*.py` (upload code, submit the Slurm job, stream the log, download results; the password is typed into a hidden prompt and never stored), `*_ilab.sbatch` (Slurm job scripts), `*_runtime.py` (cluster environment helpers) |
-| **Tests & checks** | `test_distinct.py`, `test_event_expansion.py`, `test_matched.py`, `test_multievent_recovery.py`, `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` |
+| **Tests & checks** | [verify_results.py](verify_results.py) (re-checks every reported number), `test_distinct.py`, `test_event_expansion.py`, `test_matched.py`, `test_multievent_recovery.py`, `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` |
 | **Labelling tools** | [road_label_review.py](road_label_review.py) + `road_label_review.html` (local annotation app), `robust_labels.py`, `robust_ai_*.py`, `robust_sources.py`, `review_*.py`, `matched_review.py`, `matched_qa.py` |
 | **Report** | [report/](report): report text, figure and build scripts, final PDF |
 | **Demo** | [demo/](demo): interactive ranking demo and the script that builds it |
 | **Saved results** | `results/` (metrics, predictions, protocols, locks, figures for every study). Raw data (`data/`), caches (`work/`) and model weights are not in Git |
+
+## Running the code
+
+### 1. Setup
+
+Python 3.13 (developed on Windows; the GPU jobs ran on Linux):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt -r requirements-analysis.txt
+.\.venv\Scripts\python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+```
+
+On Linux or macOS use `.venv/bin/python` instead of `.\.venv\Scripts\python`. GPU work ran on the Rutgers iLab cluster (NVIDIA RTX A4500, PyTorch 2.13 + CUDA 12.6); cluster notes are in [ILAB.md](docs/setup/ILAB.md).
+
+### 2. Check the reported results (no data or GPU, under a minute)
+
+```powershell
+.\.venv\Scripts\python verify_results.py          # 45 checks: every headline number in the report
+.\.venv\Scripts\python report\make_figures.py     # rebuilds the report figures from results/
+.\.venv\Scripts\python check_robust_models.py     # synthetic forward/backward tests of the decoder models (needs torch)
+```
+
+`verify_results.py` is read-only. Where per-road scores were saved (Germany test and validation, Idalia, Valencia transfer) it recomputes hits@20 and average precision from the CSV files using the project's ranking rule (score descending, ties broken by segment ID). Where only aggregates were saved (Michael, Valencia trained networks, Brazil, Francine pixel counts) it reads the metrics JSON written when the experiment ran. It prints one line per claim and exits with code 1 if anything disagrees with the report.
+
+### 3. Re-run the experiments from raw data
+
+The raw imagery, crop caches and model weights are not in the repository (several GB). Each study writes its outputs to its own folder; the analysis scripts refuse to overwrite a saved `metrics.json`, so use fresh `--work` / `--output` folders for new runs.
+
+| Report section | What it does | Command | Output |
+| --- | --- | --- | --- |
+| §3, Table 1 | Download SpaceNet 8 Germany (1.36 GB) | `python fetch.py` | `data/Germany/` |
+| §3, §6.2, Table 6 | Region split, road crops, pixel-change rule, MobileNetV3 features + logistic regression | `python run.py all --work work_new --output results_new` | `results_new/metrics.json` (4 and 15 of 20) |
+| §6.1, Tables 4–5 | **A1/A2** fine-tuned and paired CNNs, frozen-encoder control (GPU) | `python finetune.py --method post --output runs/post --seed 2026` (add `--freeze-encoder` for the control, `--method paired` for A2) | `validation_predictions.csv`, `history.json` |
+| §6.1, Table 5 | **A3** FloodNet auxiliary pre-training (GPU) | `python prepare_floodnet.py`, then `finetune.py ... --aux-work <floodnet work dir>` (see `expanded_ilab.sbatch`) | `results/data_experiments/`, `results/floodnet_repeats/` |
+| §6.2, Table 6, Fig. 5 | **Track B** frozen ViT/CLIP embeddings (GPU), then probes, ensembles and zero-shot (CPU) | `python foundation_embed.py`, then `python foundation_analysis.py` | `work/foundation/*.npz`, `results/foundation_ext/` |
+| §6.3, Fig. 6, Table 7 | Germany-trained models on Idalia and Valencia, no retraining | `python transfer_embed.py` (GPU), then `python transfer_analysis.py` | `results/transfer_ext/` |
+| §6.3, Table 7 | **A4** road-focused network vs global control (Michael, Valencia) | `multievent_ilab.sbatch`, `expansion_train_ilab.sbatch` → `multievent_train.py`, `multievent_evaluate.py`; `valencia_test.py` | `results/multievent/`, `results/valencia/` |
+| §6.3, Table 7 | **A5** road bags with ranking loss (Brazil) | `distinct_train_ilab.sbatch` → `distinct_train.py`, `distinct_evaluate.py` | `results/distinct_roads/` |
+| §6.3, Table 7 | **A6** road-pixel segmentation (Francine) | `matched_train_ilab.sbatch` → `matched_train.py`, `matched_test.py` | `results/matched_roads/` |
+
+Each `*_ilab.sbatch` file lists the exact commands and hyperparameters used on the cluster, and the matching `rutgers_*.py` script uploads the code, submits the job and downloads the outputs (the cluster password is typed into a hidden prompt and never stored). The full raw-data pipeline (split rules, crop sampling, cache layout) is documented in [PIPELINE.md](docs/setup/PIPELINE.md).
 
 ## Tests and integrity checks
 
@@ -104,37 +145,13 @@ The evaluation rules are part of the code, not just the write-up:
 - **Reproduction checks.** New code must reproduce old results exactly before it reports anything new (e.g., original CNN 15/20, AP 0.674). Downloaded GPU checkpoints are reloaded on CPU and must reproduce the same top-20 lists.
 - **Hash locks.** Over 8,000 earlier result and checkpoint files are checked against SHA-256 references so no evaluation is silently overwritten.
 
-Run the synthetic model checks (CPU, no data needed, about 30 seconds):
-
-```powershell
-.\.venv\Scripts\python check_robust_models.py
-```
-
-This builds all four segmentation architectures (1.0M to 22.7M parameters), runs forward/backward/reload, confirms that ignored pixels get zero gradient, and confirms that the historical files are unchanged. The `test_*.py` scripts are pre-submission checks for each GPU study (gradients, masks, caches, geographic separation) and need the local data caches.
-
-Rebuild the report figures from the saved results (works from a fresh clone):
-
-```powershell
-.\.venv\Scripts\python report\make_figures.py
-```
+`check_robust_models.py` builds all four segmentation architectures (1.0M to 22.7M parameters), runs forward/backward/reload, confirms that ignored pixels get zero gradient, and confirms that the historical files are unchanged. The `test_*.py` scripts are pre-submission checks for each GPU study (gradients, masks, caches, geographic separation) and need the local data caches.
 
 Re-verify a finished GPU study against its frozen hashes (needs the downloaded checkpoints under `work/`, which are not in Git):
 
 ```powershell
 .\.venv\Scripts\python analyze_multievent.py --job 1357150 --verify-only
 ```
-
-## Setup
-
-Python 3.13 on Windows:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
-```
-
-GPU work ran on Rutgers iLab (NVIDIA RTX A4500, PyTorch 2.13 + CUDA 12.6). Cluster notes are in [ILAB.md](docs/setup/ILAB.md). The full raw-data pipeline (1.36 GB SpaceNet 8 download, split rules, crop sampling, outputs) is documented in [PIPELINE.md](docs/setup/PIPELINE.md).
 
 > **Do not run `run.py all` or `run.py evaluate` against the existing `results/` folder.** They regenerate the original outputs. Use fresh `--work` / `--output` directories for any new run.
 
