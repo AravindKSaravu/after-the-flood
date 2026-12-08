@@ -1,0 +1,72 @@
+{
+  "device": "NVIDIA RTX A4500",
+  "torch": "2.13.0+cu126",
+  "models": {
+    "clip_vitb32": {
+      "ok": true,
+      "seconds": 45.65437258896418,
+      "source": {
+        "pretrained": "openai"
+      }
+    },
+    "siglip_vitb16": {
+      "ok": true,
+      "seconds": 92.13203795393929,
+      "source": {
+        "pretrained": "webli"
+      }
+    },
+    "clip_vitb32_quickgelu": {
+      "ok": true,
+      "seconds": 39.02028958196752,
+      "source": {
+        "pretrained": "openai"
+      }
+    },
+    "clip_vitl14": {
+      "ok": true,
+      "seconds": 299.4453404509695,
+      "source": {
+        "pretrained": "openai"
+      }
+    },
+    "remoteclip_vitb32": {
+      "ok": true,
+      "seconds": 40.011008571018465,
+      "source": {
+        "checkpoint": "chendelong/RemoteCLIP/RemoteCLIP-ViT-B-32.pt",
+        "sha256": "60014e395d930a3f2963d1d89c8522bf4ad56775571e4356e866864789af85c4",
+        "unexpected_keys": 0
+      }
+    },
+    "remoteclip_vitl14": {
+      "ok": true,
+      "seconds": 291.42441081500147,
+      "source": {
+        "checkpoint": "chendelong/RemoteCLIP/RemoteCLIP-ViT-L-14.pt",
+        "sha256": "fcc2a7e21e171f4ffcb7a9c0206b8b74ac0c9eb83c67b576958b7a4ed6c8cecb",
+        "unexpected_keys": 0
+      }
+    },
+    "dinov2_vitb14": {
+      "ok": true,
+      "seconds": 105.39672010508366,
+      "source": {
+        "timm": "vit_base_patch14_dinov2.lvd142m",
+        "data_config": {
+          "input_size": "(3, 224, 224)",
+          "interpolation": "bicubic",
+          "mean": "(0.485, 0.456, 0.406)",
+          "std": "(0.229, 0.224, 0.225)",
+          "crop_pct": "1.0",
+          "crop_mode": "center"
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "results/independent_idalia/manifest.json": "5db0afeadb5de2267bb415059b3dfd003533f09074279c0a2ba832a14516e5bc",
+    "work/valencia/test.json": "005bff82fd2bf354b2df70a16a0979e1883da2be3b054a016dbb5f9438d1c3c2",
+    "work/valencia/inputs.zip": "4f82b91cab2396c10dd80b4cc2419dffb7436b8d5b60e17632a55ca1707cd416"
+  }
+}

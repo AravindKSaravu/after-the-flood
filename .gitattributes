@@ -24,3 +24,5 @@
 # Built demo page with inlined data; exclude from GitHub language stats.
 /demo/demo.html linguist-generated
 /demo/data.json linguist-generated
+# Saved features used by reproduce.py: keep exact bytes (their SHA-256 hashes are checked).
+/work/** -text

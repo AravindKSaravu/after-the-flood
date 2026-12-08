@@ -48,7 +48,7 @@ All six Vision Transformers scored 16–19, and they matched the CNN's full-data
 | If you are… | Read / run |
 | --- | --- |
 | **Grading or skimming** | The [final report](report/Final_Report.pdf), then the [demo](https://after-the-flood-ochre.vercel.app) |
-| **Checking the reported numbers** | `python verify_results.py`: recomputes all 45 headline numbers in the report from the saved predictions in `results/` (no data or GPU needed). See [Running the code](#running-the-code) |
+| **Checking the reported numbers** | `python verify_results.py` (seconds) checks all 45 headline numbers against the saved predictions; `python reproduce.py` (about 3 minutes) retrains the Track B classifiers from the saved features and reproduces the frozen results exactly. Neither needs raw data or a GPU. See [Running the code](#running-the-code) |
 | **Re-running an experiment** | The [experiment table](#3-re-run-the-experiments-from-raw-data) maps each report section to its command and output |
 | **Extending a model** | The [repo map](#repo-map) shows where each network and pipeline stage lives |
 
@@ -88,34 +88,42 @@ All scripts sit at the top level because they import each other by module name a
 | **Evaluation on unseen events** | `louisiana_test.py`, `independent_idalia.py`, `multievent_evaluate.py`, `distinct_evaluate.py`, `matched_test.py`, [valencia_test.py](valencia_test.py) |
 | **Analysis & audits** | `analyze_gpu.py`, `analyze_repeats.py`, `analyze_floodnet_seeds.py`, `analyze_idalia.py`, `analyze_multievent.py`, `analyze_distinct.py`, `analyze_matched.py`, `analyze_valencia.py`, `audit_brazil.py`, `verify_brazil_audit.py`, `francine_audit.py`, `robust_development_audit.py`, `robust_go_no_go.py` |
 | **Rutgers iLab GPU launchers** | `rutgers_*.py` (upload code, submit the Slurm job, stream the log, download results; the password is typed into a hidden prompt and never stored), `*_ilab.sbatch` (Slurm job scripts), `*_runtime.py` (cluster environment helpers) |
-| **Tests & checks** | [verify_results.py](verify_results.py) (re-checks every reported number), `test_distinct.py`, `test_event_expansion.py`, `test_matched.py`, `test_multievent_recovery.py`, `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` |
+| **Tests & checks** | [verify_results.py](verify_results.py) (re-checks every reported number), [reproduce.py](reproduce.py) (retrains Track B from saved features), `test_distinct.py`, `test_event_expansion.py`, `test_matched.py`, `test_multievent_recovery.py`, `check_robust_models.py`, `check_robust_training.py`, `check_robust_package.py`, `check_robust_review.py` |
 | **Labelling tools** | [road_label_review.py](road_label_review.py) + `road_label_review.html` (local annotation app), `robust_labels.py`, `robust_ai_*.py`, `robust_sources.py`, `review_*.py`, `matched_review.py`, `matched_qa.py` |
 | **Report** | [report/](report): report text, figure and build scripts, final PDF |
 | **Demo** | [demo/](demo): interactive ranking demo and the script that builds it |
-| **Saved results** | `results/` (metrics, predictions, protocols, locks, figures for every study). Raw data (`data/`), caches (`work/`) and model weights are not in Git |
+| **Saved results** | `results/` (metrics, predictions, protocols, locks, figures for every study). `work/` holds only the 39 MB of saved features that `reproduce.py` needs (Germany embeddings for all 8 encoders, Idalia embeddings, the original CNN head); raw imagery, other caches and model checkpoints are not included |
 
 ## Running the code
 
 ### 1. Setup
 
-Python 3.13 (developed on Windows; the GPU jobs ran on Linux):
+Tested with Python 3.13 (developed on Windows; the GPU jobs ran on Linux):
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt -r requirements-analysis.txt
+```
+
+That is all the checks in step 2 need. Training, embedding and the model tests also need PyTorch:
+
+```powershell
 .\.venv\Scripts\python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
 ```
 
 On Linux or macOS use `.venv/bin/python` instead of `.\.venv\Scripts\python`. GPU work ran on the Rutgers iLab cluster (NVIDIA RTX A4500, PyTorch 2.13 + CUDA 12.6); cluster notes are in [ILAB.md](docs/setup/ILAB.md).
 
-### 2. Check the reported results (no data or GPU, under a minute)
+### 2. Check the reported results (no raw data or GPU needed)
 
 ```powershell
-.\.venv\Scripts\python verify_results.py          # 45 checks: every headline number in the report
+.\.venv\Scripts\python verify_results.py          # seconds: 45 checks, every headline number in the report
+.\.venv\Scripts\python reproduce.py               # ~3 minutes: retrains Track B from saved features, diffs against results/
 .\.venv\Scripts\python report\make_figures.py     # rebuilds the report figures from results/
 ```
 
 `verify_results.py` is read-only. Where per-road scores were saved (Germany test and validation, Idalia, Valencia transfer) it recomputes hits@20 and average precision from the CSV files using the project's ranking rule (score descending, ties broken by segment ID). Where only aggregates were saved (Michael, Valencia trained networks, Brazil, Francine pixel counts) it reads the metrics JSON written when the experiment ran. It prints one line per claim and exits with code 1 if anything disagrees with the report.
+
+`reproduce.py` goes further and reruns the computation. It first checks that the feature files in `work/` have the SHA-256 hashes recorded in `results/foundation_ext/protocol.json`, which was written before any test score existed. It then runs the project's own `foundation_analysis.py` and `transfer_analysis.py`, unmodified, with only the output folder redirected to a temporary directory: every classifier is refitted, the zero-shot prompts are rescored, the bootstrap and label-efficiency curve are rerun, and the Germany-trained models are applied to Idalia. Every number and every per-road score is then compared with the frozen files (1,191 values for Germany, all matching to within 1e-6). Valencia is not rerun because its features (81 MB) are not included; `verify_results.py` covers it from the saved predictions. Expected final line: `The rerun reproduces the frozen results exactly (floats within 1e-6).`
 
 ### 3. Re-run the experiments from raw data
 
