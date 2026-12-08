@@ -5,7 +5,7 @@ road's rank, each method's first-20 list, and small JPEG crops for every road th
 appears in any first-20 list. Writes:
   demo/data.json      (published beside the demo page)
   demo/demo.html      (offline copy with the data inlined; open by double-click)
-The page template is demo/template.html.
+The page template is demo/index.html.
 
 Usage:  .venv/Scripts/python.exe demo/build_demo.py
 """
@@ -125,7 +125,7 @@ def main():
     assert [i['methods'][k]['found'] for k in ('cnn', 'probe', 'ensemble', 'zeroshot')] == [3, 11, 0, 15], i['methods']
     text = json.dumps(data, separators=(',', ':'))
     (OUT / 'data.json').write_text(text, encoding='utf-8')
-    tpl = (OUT / 'template.html').read_text(encoding='utf-8')
+    tpl = (OUT / 'index.html').read_text(encoding='utf-8')
     # The published page gets its charset from the artifact skeleton; the offline copy needs its own.
     offline = '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + tpl
     offline = offline.replace('<script id="inline-data"></script>',
